@@ -219,6 +219,7 @@ declare class Logger {
 declare class AIStudioApi {
 	constructor(apiClient?: ApiClientClass);
   	deleteAgenticVirtualagentJobs(virtualAgentId: string, opts?: AIStudioApi.deleteAgenticVirtualagentJobsOptions): Promise<Models.AgenticVirtualAgentJob>;
+  	deleteConversationsEmailsSummariesSetting(summarySettingId: string, opts?: AIStudioApi.deleteConversationsEmailsSummariesSettingOptions): Promise<void>;
   	deleteConversationsSummariesSetting(summarySettingId: string, opts?: AIStudioApi.deleteConversationsSummariesSettingOptions): Promise<void>;
   	deleteGuideJobs(guideId: string, opts?: AIStudioApi.deleteGuideJobsOptions): Promise<Models.GuideJob>;
   	getAgenticVirtualagent(virtualAgentId: string, opts?: AIStudioApi.getAgenticVirtualagentOptions): Promise<Models.AgenticVirtualAgent>;
@@ -226,6 +227,9 @@ declare class AIStudioApi {
   	getAgenticVirtualagentVersion(virtualAgentId: string, versionId: string, opts?: AIStudioApi.getAgenticVirtualagentVersionOptions): Promise<Models.AgenticVirtualAgentVersion>;
   	getAgenticVirtualagentVersionJob(virtualAgentId: string, versionId: string, jobId: string, opts?: AIStudioApi.getAgenticVirtualagentVersionJobOptions): Promise<Models.AgenticVirtualAgentVersionJob>;
   	getAgenticVirtualagents(opts?: AIStudioApi.getAgenticVirtualagentsOptions): Promise<Models.AgenticVirtualAgentEntityListing>;
+  	getConversationsAllSummariesSettings(opts?: AIStudioApi.getConversationsAllSummariesSettingsOptions): Promise<Models.SummarySettingsList>;
+  	getConversationsEmailsSummariesSetting(summarySettingId: string, opts?: AIStudioApi.getConversationsEmailsSummariesSettingOptions): Promise<Models.EmailSummarySetting>;
+  	getConversationsEmailsSummariesSettings(opts?: AIStudioApi.getConversationsEmailsSummariesSettingsOptions): Promise<Models.EmailSummarySettingEntityListing>;
   	getConversationsSummariesSetting(summarySettingId: string, opts?: AIStudioApi.getConversationsSummariesSettingOptions): Promise<Models.SummarySetting>;
   	getConversationsSummariesSettings(opts?: AIStudioApi.getConversationsSummariesSettingsOptions): Promise<Models.SummarySettingEntityListing>;
   	getGuide(guideId: string, opts?: AIStudioApi.getGuideOptions): Promise<Models.Guide>;
@@ -243,6 +247,8 @@ declare class AIStudioApi {
   	postAgenticVirtualagentVersionJobs(virtualAgentId: string, versionId: string, body: Models.AgenticVirtualAgentVersionPublishJobRequest, opts?: AIStudioApi.postAgenticVirtualagentVersionJobsOptions): Promise<Models.AgenticVirtualAgentVersionPublishJob>;
   	postAgenticVirtualagentVersions(virtualAgentId: string, body: Models.CreateAgenticVirtualAgentVersion, opts?: AIStudioApi.postAgenticVirtualagentVersionsOptions): Promise<Models.AgenticVirtualAgentVersion>;
   	postAgenticVirtualagents(body: Models.CreateAgenticVirtualAgent, opts?: AIStudioApi.postAgenticVirtualagentsOptions): Promise<Models.AgenticVirtualAgent>;
+  	postConversationsEmailsSummariesPreview(body: Models.EmailSummarySettingWithTranscript, opts?: AIStudioApi.postConversationsEmailsSummariesPreviewOptions): Promise<void>;
+  	postConversationsEmailsSummariesSettings(body: Models.EmailSummarySetting, opts?: AIStudioApi.postConversationsEmailsSummariesSettingsOptions): Promise<Models.EmailSummarySetting>;
   	postConversationsSummariesPreview(body: Models.SummarySettingWithTranscript, opts?: AIStudioApi.postConversationsSummariesPreviewOptions): Promise<void>;
   	postConversationsSummariesSettings(body: Models.SummarySetting, opts?: AIStudioApi.postConversationsSummariesSettingsOptions): Promise<Models.SummarySetting>;
   	postGuideSessionTurns(guideId: string, guideSessionId: string, body: Models.GuideSessionTurnRequest, opts?: AIStudioApi.postGuideSessionTurnsOptions): Promise<Models.GuideSessionTurnResponse>;
@@ -253,11 +259,15 @@ declare class AIStudioApi {
   	postGuidesTranscriptsDiscovery(body: Models.DiscoveryRequest, opts?: AIStudioApi.postGuidesTranscriptsDiscoveryOptions): Promise<Models.DiscoveryResponse>;
   	postGuidesTranscriptsSnapshotGenerate(snapshotId: string, body: Models.GenerateEntryRequest, opts?: AIStudioApi.postGuidesTranscriptsSnapshotGenerateOptions): Promise<Models.GenerateEntryResponse>;
   	postGuidesUploads(body: Models.UploadUrlRequest, opts?: AIStudioApi.postGuidesUploadsOptions): Promise<Models.UploadUrlResponse>;
+  	putConversationsEmailsSummariesSetting(summarySettingId: string, body: Models.EmailSummarySetting, opts?: AIStudioApi.putConversationsEmailsSummariesSettingOptions): Promise<Models.EmailSummarySetting>;
   	putConversationsSummariesSetting(summarySettingId: string, body: Models.SummarySetting, opts?: AIStudioApi.putConversationsSummariesSettingOptions): Promise<Models.SummarySetting>;
 }
 
 declare namespace AIStudioApi { 
 	export interface deleteAgenticVirtualagentJobsOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface deleteConversationsEmailsSummariesSettingOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface deleteConversationsSummariesSettingOptions { 
@@ -286,6 +296,26 @@ declare namespace AIStudioApi {
 		"sortOrder"?: string;
 		"pageNumber"?: number;
 		"pageSize"?: number;
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface getConversationsAllSummariesSettingsOptions { 
+		"pageNumber"?: number;
+		"pageSize"?: number;
+		"name"?: string;
+		"sortOrder"?: string;
+		"sortBy"?: string;
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface getConversationsEmailsSummariesSettingOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface getConversationsEmailsSummariesSettingsOptions { 
+		"pageNumber"?: number;
+		"pageSize"?: number;
+		"name"?: string;
+		"sortOrder"?: string;
+		"language"?: string;
+		"sortBy"?: string;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getConversationsSummariesSettingOptions { 
@@ -354,6 +384,12 @@ declare namespace AIStudioApi {
 	export interface postAgenticVirtualagentsOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
+	export interface postConversationsEmailsSummariesPreviewOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface postConversationsEmailsSummariesSettingsOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
 	export interface postConversationsSummariesPreviewOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
@@ -383,6 +419,9 @@ declare namespace AIStudioApi {
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postGuidesUploadsOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface putConversationsEmailsSummariesSettingOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface putConversationsSummariesSettingOptions { 
@@ -1445,6 +1484,7 @@ declare class ArchitectApi {
   	getFlowVersionIntentUtteranceHealth(flowId: string, versionId: string, intentId: string, utteranceId: string, language: string, opts?: ArchitectApi.getFlowVersionIntentUtteranceHealthOptions): Promise<Models.FlowHealthUtterance>;
   	getFlowVersions(flowId: string, opts?: ArchitectApi.getFlowVersionsOptions): Promise<Models.FlowVersionEntityListing>;
   	getFlows(opts?: ArchitectApi.getFlowsOptions): Promise<Models.FlowEntityListing>;
+  	getFlowsBusinessprocessExecution(flowExecutionId: string, opts?: ArchitectApi.getFlowsBusinessprocessExecutionOptions): Promise<Models.BusinessProcessFlowExecution>;
   	getFlowsDatatable(datatableId: string, opts?: ArchitectApi.getFlowsDatatableOptions): Promise<Models.DataTable>;
   	getFlowsDatatableExportJob(datatableId: string, exportJobId: string, opts?: ArchitectApi.getFlowsDatatableExportJobOptions): Promise<Models.DataTableExportJob>;
   	getFlowsDatatableImportJob(datatableId: string, importJobId: string, opts?: ArchitectApi.getFlowsDatatableImportJobOptions): Promise<Models.DataTableImportJob>;
@@ -1502,6 +1542,7 @@ declare class ArchitectApi {
   	postFlowsActionsPublish(flow: string, opts?: ArchitectApi.postFlowsActionsPublishOptions): Promise<Models.Operation>;
   	postFlowsActionsRevert(flow: string, opts?: ArchitectApi.postFlowsActionsRevertOptions): Promise<Models.Flow>;
   	postFlowsActionsUnlock(flow: string, opts?: ArchitectApi.postFlowsActionsUnlockOptions): Promise<Models.Flow>;
+  	postFlowsBusinessprocessExecutions(launchRequest: Models.BusinessProcessFlowLaunchRequest, opts?: ArchitectApi.postFlowsBusinessprocessExecutionsOptions): Promise<Models.BusinessProcessFlowLaunchResponse>;
   	postFlowsDatatableExportJobs(datatableId: string, opts?: ArchitectApi.postFlowsDatatableExportJobsOptions): Promise<Models.DataTableExportJob>;
   	postFlowsDatatableImportCsvJobs(datatableId: string, body: Models.DataTableImportJob, opts?: ArchitectApi.postFlowsDatatableImportCsvJobsOptions): Promise<Models.DataTableImportJob>;
   	postFlowsDatatableImportJobs(datatableId: string, body: Models.DataTableImportJob, opts?: ArchitectApi.postFlowsDatatableImportJobsOptions): Promise<Models.DataTableImportJob>;
@@ -1916,6 +1957,9 @@ declare namespace ArchitectApi {
 		"divisionId"?: Array<string>;
 		"customHeaders"?: Record<string, string>;
 	}
+	export interface getFlowsBusinessprocessExecutionOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
 	export interface getFlowsDatatableOptions { 
 		"expand"?: string;
 		"customHeaders"?: Record<string, string>;
@@ -2170,6 +2214,9 @@ declare namespace ArchitectApi {
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postFlowsActionsUnlockOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface postFlowsBusinessprocessExecutionsOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postFlowsDatatableExportJobsOptions { 
@@ -2693,10 +2740,12 @@ declare class BillingApi {
   	getBillingContractsInvoices(opts?: BillingApi.getBillingContractsInvoicesOptions): Promise<Models.BillingInvoiceListing>;
   	getBillingReportsBillableusage(startDate: string, endDate: string, opts?: BillingApi.getBillingReportsBillableusageOptions): Promise<Models.BillingUsageReport>;
   	getBillingTrusteebillingoverviewTrustorOrgId(trustorOrgId: string, opts?: BillingApi.getBillingTrusteebillingoverviewTrustorOrgIdOptions): Promise<Models.TrusteeBillingOverview>;
+  	postBillingVendorusageOrganization(organizationId: string, opts?: BillingApi.postBillingVendorusageOrganizationOptions): Promise<Models.MeteredAppUsageCreate>;
 }
 
 declare namespace BillingApi { 
 	export interface getBillingContractOptions { 
+		"includeAiSubItemCharges"?: boolean;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getBillingContractBillingperiodOptions { 
@@ -2736,6 +2785,10 @@ declare namespace BillingApi {
 	}
 	export interface getBillingTrusteebillingoverviewTrustorOrgIdOptions { 
 		"billingPeriodIndex"?: number;
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface postBillingVendorusageOrganizationOptions { 
+		"body"?: Models.MeteredAppUsageCreate;
 		"customHeaders"?: Record<string, string>;
 	}
 }
@@ -3749,6 +3802,7 @@ declare class ConversationsApi {
   	getConversationSuggestion(conversationId: string, suggestionId: string, opts?: ConversationsApi.getConversationSuggestionOptions): Promise<Models.Suggestion>;
   	getConversationSuggestions(conversationId: string, opts?: ConversationsApi.getConversationSuggestionsOptions): Promise<Models.SuggestionListing>;
   	getConversationSummaries(conversationId: string, opts?: ConversationsApi.getConversationSummariesOptions): Promise<Models.ConversationSummariesGetResponse>;
+  	getConversationSummary(conversationId: string, summaryId: string, opts?: ConversationsApi.getConversationSummaryOptions): Promise<Models.ConversationSummary>;
   	getConversations(opts?: ConversationsApi.getConversationsOptions): Promise<Models.ConversationEntityListing>;
   	getConversationsCall(conversationId: string, opts?: ConversationsApi.getConversationsCallOptions): Promise<Models.CallConversation>;
   	getConversationsCallParticipantCommunicationWrapup(conversationId: string, participantId: string, communicationId: string, opts?: ConversationsApi.getConversationsCallParticipantCommunicationWrapupOptions): Promise<Models.AssignedWrapupCode>;
@@ -3955,6 +4009,7 @@ declare class ConversationsApi {
   	postConversationsEmailParticipantCommunicationWrapup(conversationId: string, participantId: string, communicationId: string, opts?: ConversationsApi.postConversationsEmailParticipantCommunicationWrapupOptions): Promise<void>;
   	postConversationsEmailParticipantReplace(conversationId: string, participantId: string, body: Models.TransferRequest, opts?: ConversationsApi.postConversationsEmailParticipantReplaceOptions): Promise<void>;
   	postConversationsEmailReconnect(conversationId: string, opts?: ConversationsApi.postConversationsEmailReconnectOptions): Promise<void>;
+  	postConversationsEmailSummaries(conversationId: string, opts?: ConversationsApi.postConversationsEmailSummariesOptions): Promise<Models.OnDemandEmailSummaryAcceptedResponse>;
   	postConversationsEmails(body: Models.CreateEmailRequest, opts?: ConversationsApi.postConversationsEmailsOptions): Promise<Models.EmailConversation>;
   	postConversationsEmailsAgentless(body: Models.AgentlessEmailSendRequestDto, opts?: ConversationsApi.postConversationsEmailsAgentlessOptions): Promise<Models.AgentlessEmailSendResponseDto>;
   	postConversationsFaxes(body: Models.FaxSendRequest, opts?: ConversationsApi.postConversationsFaxesOptions): Promise<Models.FaxSendResponse>;
@@ -4172,6 +4227,9 @@ declare namespace ConversationsApi {
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getConversationSummariesOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface getConversationSummaryOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getConversationsOptions { 
@@ -4887,6 +4945,10 @@ declare namespace ConversationsApi {
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postConversationsEmailReconnectOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface postConversationsEmailSummariesOptions { 
+		"body"?: Models.OnDemandConversationSummaryRequest;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postConversationsEmailsOptions { 
@@ -7533,7 +7595,6 @@ declare class JourneyApi {
   	deleteJourneyActiontemplate(actionTemplateId: string, opts?: JourneyApi.deleteJourneyActiontemplateOptions): Promise<void>;
   	deleteJourneyExternaleventsConfiguration(configId: string, opts?: JourneyApi.deleteJourneyExternaleventsConfigurationOptions): Promise<void>;
   	deleteJourneyExternaleventsSchema(schemaId: string, opts?: JourneyApi.deleteJourneyExternaleventsSchemaOptions): Promise<void>;
-  	deleteJourneyOutcome(outcomeId: string, opts?: JourneyApi.deleteJourneyOutcomeOptions): Promise<void>;
   	deleteJourneyOutcomesPredictor(predictorId: string, opts?: JourneyApi.deleteJourneyOutcomesPredictorOptions): Promise<void>;
   	deleteJourneySegment(segmentId: string, opts?: JourneyApi.deleteJourneySegmentOptions): Promise<void>;
   	deleteJourneyView(viewId: string, opts?: JourneyApi.deleteJourneyViewOptions): Promise<void>;
@@ -7560,8 +7621,6 @@ declare class JourneyApi {
   	getJourneyExternaleventsSchemasCoretype(coreTypeName: string, opts?: JourneyApi.getJourneyExternaleventsSchemasCoretypeOptions): Promise<Models.Coretype>;
   	getJourneyExternaleventsSchemasCoretypes(opts?: JourneyApi.getJourneyExternaleventsSchemasCoretypesOptions): Promise<Models.CoretypeListing>;
   	getJourneyExternaleventsSchemasLimits(opts?: JourneyApi.getJourneyExternaleventsSchemasLimitsOptions): Promise<Models.SchemaQuantityLimits>;
-  	getJourneyOutcome(outcomeId: string, opts?: JourneyApi.getJourneyOutcomeOptions): Promise<Models.Outcome>;
-  	getJourneyOutcomes(opts?: JourneyApi.getJourneyOutcomesOptions): Promise<Models.OutcomeListing>;
   	getJourneyOutcomesAttributionsJob(jobId: string, opts?: JourneyApi.getJourneyOutcomesAttributionsJobOptions): Promise<Models.OutcomeAttributionJobStateResponse>;
   	getJourneyOutcomesAttributionsJobResults(jobId: string, opts?: JourneyApi.getJourneyOutcomesAttributionsJobResultsOptions): Promise<Models.OutcomeAttributionResponseListing>;
   	getJourneyOutcomesPredictor(predictorId: string, opts?: JourneyApi.getJourneyOutcomesPredictorOptions): Promise<Models.OutcomePredictor>;
@@ -7582,6 +7641,7 @@ declare class JourneyApi {
   	getJourneyViewVersionJobsLatest(viewId: string, journeyVersionId: string, opts?: JourneyApi.getJourneyViewVersionJobsLatestOptions): Promise<Models.JourneyViewJob>;
   	getJourneyViews(opts?: JourneyApi.getJourneyViewsOptions): Promise<Models.JourneyViewListing>;
   	getJourneyViewsDataDetails(opts?: JourneyApi.getJourneyViewsDataDetailsOptions): Promise<Models.DataRange>;
+  	getJourneyViewsEffortScores(opts?: JourneyApi.getJourneyViewsEffortScoresOptions): Promise<Models.EffortScoreResponse>;
   	getJourneyViewsEventdefinition(eventDefinitionId: string, opts?: JourneyApi.getJourneyViewsEventdefinitionOptions): Promise<Models.JourneyEventDefinition>;
   	getJourneyViewsEventdefinitions(opts?: JourneyApi.getJourneyViewsEventdefinitionsOptions): Promise<Models.JourneyEventDefinitionListing>;
   	getJourneyViewsEventdefinitionsExternal(opts?: JourneyApi.getJourneyViewsEventdefinitionsExternalOptions): Promise<Models.GetExternalEventsResponse>;
@@ -7592,7 +7652,6 @@ declare class JourneyApi {
   	patchJourneyActionmap(actionMapId: string, opts?: JourneyApi.patchJourneyActionmapOptions): Promise<Models.ActionMap>;
   	patchJourneyActiontemplate(actionTemplateId: string, opts?: JourneyApi.patchJourneyActiontemplateOptions): Promise<Models.ActionTemplate>;
   	patchJourneyExternaleventsConfiguration(configId: string, opts?: JourneyApi.patchJourneyExternaleventsConfigurationOptions): Promise<Models.ExternalEventsConfiguration>;
-  	patchJourneyOutcome(outcomeId: string, opts?: JourneyApi.patchJourneyOutcomeOptions): Promise<Models.Outcome>;
   	patchJourneySegment(segmentId: string, opts?: JourneyApi.patchJourneySegmentOptions): Promise<Models.JourneySegment>;
   	patchJourneyViewVersionJob(viewId: string, journeyVersionId: string, jobId: string, body: Models.JourneyViewJob, opts?: JourneyApi.patchJourneyViewVersionJobOptions): Promise<Models.JourneyViewJob>;
   	postAnalyticsJourneysAggregatesJobs(body: Models.JourneyAsyncAggregationQuery, opts?: JourneyApi.postAnalyticsJourneysAggregatesJobsOptions): Promise<Models.AsyncQueryResponse>;
@@ -7608,7 +7667,6 @@ declare class JourneyApi {
   	postJourneyExternaleventsConfigurations(opts?: JourneyApi.postJourneyExternaleventsConfigurationsOptions): Promise<Models.ExternalEventsConfiguration>;
   	postJourneyExternaleventsSchemas(body: Models.JourneyJsonSchemaRequest, opts?: JourneyApi.postJourneyExternaleventsSchemasOptions): Promise<Models.JourneyExternalEventsSchema>;
   	postJourneyFlowsPathsQuery(opts?: JourneyApi.postJourneyFlowsPathsQueryOptions): Promise<Models.FlowPaths>;
-  	postJourneyOutcomes(opts?: JourneyApi.postJourneyOutcomesOptions): Promise<Models.Outcome>;
   	postJourneyOutcomesAttributionsJobs(opts?: JourneyApi.postJourneyOutcomesAttributionsJobsOptions): Promise<Models.OutcomeAttributionAsyncResponse>;
   	postJourneyOutcomesPredictors(opts?: JourneyApi.postJourneyOutcomesPredictorsOptions): Promise<Models.OutcomePredictor>;
   	postJourneySegments(opts?: JourneyApi.postJourneySegmentsOptions): Promise<Models.JourneySegment>;
@@ -7639,9 +7697,6 @@ declare namespace JourneyApi {
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface deleteJourneyExternaleventsSchemaOptions { 
-		"customHeaders"?: Record<string, string>;
-	}
-	export interface deleteJourneyOutcomeOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface deleteJourneyOutcomesPredictorOptions { 
@@ -7754,18 +7809,6 @@ declare namespace JourneyApi {
 	export interface getJourneyExternaleventsSchemasLimitsOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
-	export interface getJourneyOutcomeOptions { 
-		"customHeaders"?: Record<string, string>;
-	}
-	export interface getJourneyOutcomesOptions { 
-		"pageNumber"?: number;
-		"pageSize"?: number;
-		"sortBy"?: string;
-		"outcomeIds"?: Array<string>;
-		"queryFields"?: Array<string>;
-		"queryValue"?: string;
-		"customHeaders"?: Record<string, string>;
-	}
 	export interface getJourneyOutcomesAttributionsJobOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
@@ -7842,6 +7885,11 @@ declare namespace JourneyApi {
 	export interface getJourneyViewsDataDetailsOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
+	export interface getJourneyViewsEffortScoresOptions { 
+		"days"?: number;
+		"band"?: string;
+		"customHeaders"?: Record<string, string>;
+	}
 	export interface getJourneyViewsEventdefinitionOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
@@ -7883,10 +7931,6 @@ declare namespace JourneyApi {
 	}
 	export interface patchJourneyExternaleventsConfigurationOptions { 
 		"body"?: Models.UpdateExternalEventsConfigurationRequest;
-		"customHeaders"?: Record<string, string>;
-	}
-	export interface patchJourneyOutcomeOptions { 
-		"body"?: Models.PatchOutcome;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface patchJourneySegmentOptions { 
@@ -7941,10 +7985,6 @@ declare namespace JourneyApi {
 	}
 	export interface postJourneyFlowsPathsQueryOptions { 
 		"body"?: Models.FlowPathsQuery;
-		"customHeaders"?: Record<string, string>;
-	}
-	export interface postJourneyOutcomesOptions { 
-		"body"?: Models.OutcomeRequest;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postJourneyOutcomesAttributionsJobsOptions { 
@@ -9960,6 +10000,7 @@ declare class OutboundApi {
   	getOutboundContactlistsDivisionviews(opts?: OutboundApi.getOutboundContactlistsDivisionviewsOptions): Promise<Models.ContactListDivisionViewListing>;
   	getOutboundContactlisttemplate(contactListTemplateId: string, opts?: OutboundApi.getOutboundContactlisttemplateOptions): Promise<Models.ContactListTemplate>;
   	getOutboundContactlisttemplates(opts?: OutboundApi.getOutboundContactlisttemplatesOptions): Promise<Models.ContactListTemplateEntityListing>;
+  	getOutboundDiagnosticsCampaignCurrentstate(campaignId: string, opts?: OutboundApi.getOutboundDiagnosticsCampaignCurrentstateOptions): Promise<Models.CampaignDiagnosticCurrentState>;
   	getOutboundDiagnosticsCampaignSummary(campaignId: string, start: string, end: string, opts?: OutboundApi.getOutboundDiagnosticsCampaignSummaryOptions): Promise<Models.CampaignDiagnosticSummary>;
   	getOutboundDigitalruleset(digitalRuleSetId: string, opts?: OutboundApi.getOutboundDigitalrulesetOptions): Promise<Models.DigitalRuleSet>;
   	getOutboundDigitalrulesets(opts?: OutboundApi.getOutboundDigitalrulesetsOptions): Promise<Models.DigitalRuleSetEntityListing>;
@@ -10021,6 +10062,7 @@ declare class OutboundApi {
   	postOutboundContactlistContactsBulkRemove(contactListId: string, body: Models.ContactBulkSearchParameters, opts?: OutboundApi.postOutboundContactlistContactsBulkRemoveOptions): Promise<Models.ContactsBulkOperationJob>;
   	postOutboundContactlistContactsBulkUpdate(contactListId: string, body: Models.ContactBulkEditRequest, opts?: OutboundApi.postOutboundContactlistContactsBulkUpdateOptions): Promise<Models.ContactsBulkOperationJob>;
   	postOutboundContactlistContactsSearch(contactListId: string, body: Models.ContactListingRequest, opts?: OutboundApi.postOutboundContactlistContactsSearchOptions): Promise<Models.ContactListingResponse>;
+  	postOutboundContactlistContactsSearchCounts(contactListId: string, body: Models.ContactSearchCountRequest, opts?: OutboundApi.postOutboundContactlistContactsSearchCountsOptions): Promise<Models.ContactSearchCountResponse>;
   	postOutboundContactlistExport(contactListId: string, opts?: OutboundApi.postOutboundContactlistExportOptions): Promise<Models.DomainEntityRef>;
   	postOutboundContactlistfilters(body: Models.ContactListFilter, opts?: OutboundApi.postOutboundContactlistfiltersOptions): Promise<Models.ContactListFilter>;
   	postOutboundContactlistfiltersBulkRetrieve(body: Models.ContactListFilterBulkRetrieveBody, opts?: OutboundApi.postOutboundContactlistfiltersBulkRetrieveOptions): Promise<Models.ContactListFilterEntityListing>;
@@ -10032,6 +10074,7 @@ declare class OutboundApi {
   	postOutboundContactlisttemplatesBulkAdd(body: Array<Models.ContactListTemplate>, opts?: OutboundApi.postOutboundContactlisttemplatesBulkAddOptions): Promise<Models.ContactListTemplateEntityListing>;
   	postOutboundContactlisttemplatesBulkRetrieve(body: Models.ContactListTemplateBulkRetrieveBody, opts?: OutboundApi.postOutboundContactlisttemplatesBulkRetrieveOptions): Promise<Models.ContactListTemplateEntityListing>;
   	postOutboundConversationDnc(conversationId: string, opts?: OutboundApi.postOutboundConversationDncOptions): Promise<void>;
+  	postOutboundDiagnosticsCampaignsCurrentstateBulk(body: Models.CampaignDiagnosticCurrentStateBulkRetrieveBody, opts?: OutboundApi.postOutboundDiagnosticsCampaignsCurrentstateBulkOptions): Promise<Models.CampaignDiagnosticCurrentStateEntityListing>;
   	postOutboundDigitalrulesets(body: Models.DigitalRuleSet, opts?: OutboundApi.postOutboundDigitalrulesetsOptions): Promise<Models.DigitalRuleSet>;
   	postOutboundDnclistEmailaddresses(dncListId: string, body: Array<string>, opts?: OutboundApi.postOutboundDnclistEmailaddressesOptions): Promise<void>;
   	postOutboundDnclistExport(dncListId: string, opts?: OutboundApi.postOutboundDnclistExportOptions): Promise<Models.DomainEntityRef>;
@@ -10391,6 +10434,9 @@ declare namespace OutboundApi {
 		"sortOrder"?: string;
 		"customHeaders"?: Record<string, string>;
 	}
+	export interface getOutboundDiagnosticsCampaignCurrentstateOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
 	export interface getOutboundDiagnosticsCampaignSummaryOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
@@ -10672,6 +10718,9 @@ declare namespace OutboundApi {
 	export interface postOutboundContactlistContactsSearchOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
+	export interface postOutboundContactlistContactsSearchCountsOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
 	export interface postOutboundContactlistExportOptions { 
 		"body"?: Models.ContactsExportRequest;
 		"customHeaders"?: Record<string, string>;
@@ -10704,6 +10753,9 @@ declare namespace OutboundApi {
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postOutboundConversationDncOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface postOutboundDiagnosticsCampaignsCurrentstateBulkOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postOutboundDigitalrulesetsOptions { 
@@ -11252,6 +11304,7 @@ declare namespace QualityApi {
 		"expand"?: string;
 		"name"?: string;
 		"sortOrder"?: string;
+		"evaluationFormType"?: string;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getQualityFormsEvaluationOptions { 
@@ -11272,6 +11325,7 @@ declare namespace QualityApi {
 		"expand"?: string;
 		"name"?: string;
 		"sortOrder"?: string;
+		"evaluationFormType"?: string;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getQualityFormsEvaluationsBulkOptions { 
@@ -11321,6 +11375,7 @@ declare namespace QualityApi {
 		"pageNumber"?: number;
 		"name"?: string;
 		"onlyLatestPerContext"?: boolean;
+		"evaluationFormType"?: string;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getQualityPublishedformsEvaluationOptions { 
@@ -11331,6 +11386,7 @@ declare namespace QualityApi {
 		"pageNumber"?: number;
 		"name"?: string;
 		"onlyLatestPerContext"?: boolean;
+		"evaluationFormType"?: string;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getQualityPublishedformsEvaluationsDivisionviewOptions { 
@@ -11340,6 +11396,7 @@ declare namespace QualityApi {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"name"?: string;
+		"evaluationFormType"?: string;
 		"divisionId"?: string;
 		"customHeaders"?: Record<string, string>;
 	}
@@ -18576,9 +18633,6 @@ declare namespace Models {
 		"displayName": string;
 		"triggerWithSegments"?: Array<string>;
 		"triggerWithEventConditions"?: Array<Models.EventCondition>;
-		"triggerWithOutcomeProbabilityConditions"?: Array<Models.OutcomeProbabilityCondition>;
-		"triggerWithOutcomePercentileConditions"?: Array<Models.OutcomePercentileCondition>;
-		"triggerWithOutcomeQuantileConditions"?: Array<Models.OutcomeQuantileCondition>;
 		"pageUrlConditions"?: Array<Models.UrlCondition>;
 		"activation"?: Models.Activation;
 		"weight"?: number;
@@ -19976,6 +20030,12 @@ declare namespace Models {
 		"selfUri"?: string;
 	}
 
+	export interface AgentScoringRuleActions { 
+	}
+
+	export interface AgentScoringRuleCreateEvaluationAction { 
+	}
+
 	export interface AgentScoringRuleEntityListing { 
 		"entities"?: Array<Models.AgentScoringRule>;
 		"pageSize"?: number;
@@ -19987,6 +20047,9 @@ declare namespace Models {
 		"firstUri"?: string;
 		"selfUri"?: string;
 		"pageCount"?: number;
+	}
+
+	export interface AgentScoringRulePublishEventAction { 
 	}
 
 	export interface AgentStateActivityCategoryCount { 
@@ -20012,6 +20075,7 @@ declare namespace Models {
 	export interface AgentStateCountsRequest { 
 		"userFilter"?: Models.AgentStateUserFilter;
 		"sessionFilter"?: Models.AgentStateSessionFilter;
+		"workitemFilter"?: Models.AgentStateWorkitemFilter;
 	}
 
 	export interface AgentStateEventTopicAgentStateEventNotification { 
@@ -20046,6 +20110,9 @@ declare namespace Models {
 		"userOrder"?: string;
 		"sessionOrderBy"?: string;
 		"sessionOrder"?: string;
+		"workitemFilter"?: Models.AgentStateWorkitemFilter;
+		"workitemOrderBy"?: string;
+		"workitemOrder"?: string;
 	}
 
 	export interface AgentStateRoutingStatusCount { 
@@ -20471,7 +20538,6 @@ declare namespace Models {
 	}
 
 	export interface AgenticVirtualAgentGuardrailsSettingsAllOf { 
-		"message"?: string;
 		"violationThreshold": number;
 		"violationThresholdCrossedMessage": string;
 	}
@@ -20989,6 +21055,7 @@ declare namespace Models {
 		"conversation"?: Models.AddressableEntityRef;
 		"metricType": string;
 		"entitiesAreTeamMembers": boolean;
+		"anomalyEvent"?: Models.AnomalyEventSummary;
 	}
 
 	export interface AlertSummaryEntity { 
@@ -21183,6 +21250,8 @@ declare namespace Models {
 		"scheduledActivityCodeId"?: string;
 		"scheduledActivityCategory"?: string;
 		"actualActivityCategory"?: string;
+		"workitemCount"?: number;
+		"workitems"?: Array<Models.AnalyticsAgentStateAgentWorkitemResult>;
 	}
 
 	export interface AnalyticsAgentStateAgentSessionResult { 
@@ -21223,6 +21292,8 @@ declare namespace Models {
 		"adherenceStateCounts"?: Array<Models.AgentStateAdherenceStateCount>;
 		"scheduledActivityCategoryCounts"?: Array<Models.AgentStateActivityCategoryCount>;
 		"actualActivityCategoryCounts"?: Array<Models.AgentStateActivityCategoryCount>;
+		"workitemStatusCategoryCounts"?: Array<Models.AgentStateWorkitemStatusCategoryCount>;
+		"workitemAssignmentStateCounts"?: Array<Models.AgentStateWorkitemAssignmentStateCount>;
 	}
 
 	export interface AnalyticsAgentStateQueryResponse { 
@@ -21699,6 +21770,16 @@ declare namespace Models {
 		"expectedValue": number;
 		"lowerBound": number;
 		"upperBound": number;
+	}
+
+	export interface AnomalyEventSummary { 
+		"metricName": string;
+		"queueName": string;
+		"mediaType": string;
+		"expectedValue": number;
+		"actualValue": number;
+		"anomalyScore": number;
+		"metricValueType": string;
 	}
 
 	export interface AnomalyFilterRequest { 
@@ -22581,11 +22662,6 @@ declare namespace Models {
 		"users"?: Array<Models.UserReference>;
 	}
 
-	export interface AssociatedValueField { 
-		"dataType": string;
-		"name": string;
-	}
-
 	export interface AsyncConversationQuery { 
 		"conversationFilters"?: Array<Models.ConversationDetailQueryFilter>;
 		"segmentFilters"?: Array<Models.SegmentDetailQueryFilter>;
@@ -23097,6 +23173,8 @@ declare namespace Models {
 	}
 
 	export interface AutomatedAnswer { 
+		"answerId"?: string;
+		"type"?: string;
 	}
 
 	export interface AutomaticTimeZoneMappingSettings { 
@@ -23348,15 +23426,13 @@ declare namespace Models {
 		"product"?: Models.BillingProduct;
 		"organizations"?: Array<Models.NamedEntity>;
 		"prepaidQuantity"?: number;
-		"fairuseAllocation"?: number;
-		"fairuseAmount"?: number;
+		"freeAllocationQuantity"?: number;
+		"fairUseAllocationQuantity"?: number;
 		"actualQuantity"?: number;
 		"overageQuantity"?: number;
 		"overageRate"?: number;
 		"overageCharge"?: number;
 		"overageCurrency"?: string;
-		"convertedTokenCount"?: number;
-		"tokenConversionRate"?: number;
 		"aiSubItems"?: Array<Models.BillingAiSubItem>;
 	}
 
@@ -23484,6 +23560,7 @@ declare namespace Models {
 		"discountAmount"?: number;
 		"dateEffectiveStart"?: string;
 		"dateEffectiveEnd"?: string;
+		"dateFreeUntil"?: string;
 		"overagePrice"?: number;
 		"price"?: number;
 		"quantity"?: number;
@@ -25256,6 +25333,42 @@ declare namespace Models {
 		"rings"?: Array<Models.Ring>;
 	}
 
+	export interface BusinessProcessFlowExecution { 
+		"id"?: string;
+		"name"?: string;
+		"flowVersion"?: Models.DomainEntityRef;
+		"flowIsDebug"?: boolean;
+		"invokingUser"?: Models.DomainEntityRef;
+		"invokingOauthClient"?: Models.DomainEntityRef;
+		"flowInstanceName"?: string;
+		"conversation"?: Models.DomainEntityRef;
+		"dateStarted"?: string;
+		"flowStatus"?: string;
+		"dateEnded"?: string;
+		"flowOutcomeValue"?: string;
+		"flowErrorInfo"?: Models.ErrorBody;
+		"outputData"?: { [key: string]: object; };
+		"selfUri"?: string;
+	}
+
+	export interface BusinessProcessFlowLaunchRequest { 
+		"flowId": string;
+		"flowVersion"?: string;
+		"inputData"?: { [key: string]: object; };
+		"flowInstanceName"?: string;
+		"conversationId"?: string;
+		"language"?: string;
+	}
+
+	export interface BusinessProcessFlowLaunchResponse { 
+		"id"?: string;
+		"name"?: string;
+		"flowVersion"?: Models.DomainEntityRef;
+		"flowInstanceName"?: string;
+		"conversation"?: Models.DomainEntityRef;
+		"selfUri"?: string;
+	}
+
 	export interface BusinessRulesDataSchema { 
 		"id"?: string;
 		"name"?: string;
@@ -26068,6 +26181,40 @@ declare namespace Models {
 		"action"?: string;
 	}
 
+	export interface CampaignDiagnosticCurrentState { 
+		"campaign"?: Models.AddressableEntityRef;
+		"date"?: string;
+		"division"?: Models.AddressableEntityRef;
+		"campaignStatus"?: string;
+		"dialingMode"?: string;
+		"alwaysRunning"?: boolean;
+		"configuredAbandonRate"?: number;
+		"inSchedule"?: boolean;
+		"inSequence"?: boolean;
+		"waitingForAgents"?: boolean;
+		"waitingForContacts"?: boolean;
+		"waitingForLines"?: boolean;
+		"warnThresholdCPS"?: boolean;
+		"warnMaxCallsPerAgentAlarm"?: boolean;
+		"configuredCallsPerAgent"?: number;
+		"sharedList"?: boolean;
+		"operationalAlert"?: boolean;
+		"configurationAlert"?: boolean;
+		"relativeWeight"?: number;
+		"outboundLineCount"?: number;
+		"validationReport"?: Models.CampaignDiagnosticValidationReport;
+	}
+
+	export interface CampaignDiagnosticCurrentStateBulkRetrieveBody { 
+		"campaignIds": Array<string>;
+		"divisionIds"?: Array<string>;
+	}
+
+	export interface CampaignDiagnosticCurrentStateEntityListing { 
+		"entities"?: Array<Models.CampaignDiagnosticCurrentState>;
+		"total"?: number;
+	}
+
 	export interface CampaignDiagnosticSummary { 
 		"campaignId"?: string;
 		"dateStart"?: string;
@@ -26076,6 +26223,22 @@ declare namespace Models {
 		"campaignInfo"?: Array<Models.CampaignDiagnosticWindow>;
 		"campaignHealthStates"?: Array<Models.CampaignDiagnosticCampaignHealthState>;
 		"configChanges"?: Array<Models.CampaignDiagnosticConfigChange>;
+	}
+
+	export interface CampaignDiagnosticUserParam { 
+		"key"?: string;
+		"value"?: string;
+	}
+
+	export interface CampaignDiagnosticValidationReport { 
+		"infoMessageItems"?: Array<Models.CampaignDiagnosticValidationReportItem>;
+		"operationalAlertItems"?: Array<Models.CampaignDiagnosticValidationReportItem>;
+		"configurationAlertItems"?: Array<Models.CampaignDiagnosticValidationReportItem>;
+	}
+
+	export interface CampaignDiagnosticValidationReportItem { 
+		"errorCode"?: string;
+		"userParams"?: Array<Models.CampaignDiagnosticUserParam>;
 	}
 
 	export interface CampaignDiagnosticWindow { 
@@ -29300,6 +29463,15 @@ declare namespace Models {
 		"callableTimeColumn"?: string;
 	}
 
+	export interface ContactSearchCountRequest { 
+		"contactListFilterId"?: string;
+		"criteria"?: Models.ContactBulkSearchCriteria;
+	}
+
+	export interface ContactSearchCountResponse { 
+		"filteredContacts"?: number;
+	}
+
 	export interface ContactSearchOperation { 
 		"simpleSearch"?: Models.ContactSimpleSearch;
 	}
@@ -31185,6 +31357,15 @@ declare namespace Models {
 		"type"?: string;
 		"url"?: string;
 		"replyToId"?: string;
+	}
+
+	export interface ConversationContentSurvey { 
+		"surveyId": string;
+		"surveyFormId": string;
+		"dateExpires": string;
+		"invitationTitle": string;
+		"invitationButtonText": string;
+		"invitationMedia"?: Models.ConversationContentAttachment;
 	}
 
 	export interface ConversationContentText { 
@@ -39219,6 +39400,64 @@ declare namespace Models {
 		"credentials": { [key: string]: Models.CredentialInfo; };
 	}
 
+	export interface EffortScoreBands { 
+		"min"?: number;
+		"veryLow"?: number;
+		"low"?: number;
+		"high"?: number;
+		"veryHigh"?: number;
+	}
+
+	export interface EffortScoreChange { 
+		"value"?: number;
+		"direction"?: string;
+	}
+
+	export interface EffortScoreContributors { 
+		"elapsedTime"?: number;
+		"waitTime"?: number;
+		"wastedEffort"?: number;
+		"switchTransfers"?: number;
+	}
+
+	export interface EffortScoreFlow { 
+		"flow"?: Models.AddressableEntityRef;
+		"schemaFlowType"?: string;
+		"count"?: number;
+	}
+
+	export interface EffortScoreResponse { 
+		"effortScore"?: number;
+		"change"?: Models.EffortScoreChange;
+		"conversationCount"?: number;
+		"customerCount"?: number;
+		"customerBandRatio"?: number;
+		"bands"?: Models.EffortScoreBands;
+		"trends"?: Models.EffortScoreTrends;
+		"contributors"?: Models.EffortScoreContributors;
+		"dateWindowStart"?: string;
+		"dateWindowEnd"?: string;
+		"topFlowsByConversation"?: Models.EffortScoreTopFlows;
+		"topFlowsByCustomer"?: Models.EffortScoreTopFlows;
+	}
+
+	export interface EffortScoreTopFlows { 
+		"digital"?: Array<Models.EffortScoreFlow>;
+		"voice"?: Array<Models.EffortScoreFlow>;
+		"digitalBot"?: Array<Models.EffortScoreFlow>;
+		"meta"?: Models.EffortScoreTopFlowsMeta;
+	}
+
+	export interface EffortScoreTopFlowsMeta { 
+		"limit"?: number;
+		"truncated"?: boolean;
+	}
+
+	export interface EffortScoreTrends { 
+		"dates"?: Array<string>;
+		"score"?: Array<number>;
+	}
+
 	export interface Email { 
 		"state"?: string;
 		"initialState"?: string;
@@ -39712,9 +39951,54 @@ declare namespace Models {
 		"rootDomain"?: string;
 	}
 
+	export interface EmailSummaryCustomLabel { 
+		"label"?: string;
+		"description"?: string;
+	}
+
 	export interface EmailSummaryGenerationConfig { 
 		"enabled": boolean;
 		"summarySetting"?: Models.EmailSummarySettingsEntity;
+	}
+
+	export interface EmailSummarySetting { 
+		"id"?: string;
+		"name": string;
+		"dateModified"?: string;
+		"interactionType"?: string;
+		"language": string;
+		"summaryType"?: string;
+		"format"?: string;
+		"maskPII"?: Models.SummarySettingPII;
+		"dateCreated"?: string;
+		"predefinedInsights"?: Array<string>;
+		"customLabels"?: Array<Models.EmailSummaryCustomLabel>;
+		"participantLabels"?: Models.EmailSummarySettingParticipantLabels;
+		"selfUri"?: string;
+	}
+
+	export interface EmailSummarySettingEntityListing { 
+		"entities"?: Array<Models.EmailSummarySetting>;
+		"pageSize"?: number;
+		"pageNumber"?: number;
+		"total"?: number;
+		"nextUri"?: string;
+		"previousUri"?: string;
+		"lastUri"?: string;
+		"firstUri"?: string;
+		"selfUri"?: string;
+		"pageCount"?: number;
+	}
+
+	export interface EmailSummarySettingParticipantLabels { 
+		"internal"?: string;
+		"external"?: string;
+	}
+
+	export interface EmailSummarySettingWithTranscript { 
+		"transcript": string;
+		"summaryPreviewSessionId": string;
+		"summarySetting": Models.EmailSummarySetting;
 	}
 
 	export interface EmailSummarySettingsEntity { 
@@ -40178,6 +40462,7 @@ declare namespace Models {
 		"evaluationContextId"?: string;
 		"retractedEvaluation"?: Models.EvaluationReference;
 		"aiScoring"?: Models.AiScoring;
+		"systemSubmitted"?: boolean;
 		"selfUri"?: string;
 	}
 
@@ -40352,6 +40637,7 @@ declare namespace Models {
 		"evaluationSettings"?: Models.EvaluationSettings;
 		"latestVersionFormName"?: string;
 		"aiScoring"?: Models.AiScoringSettings;
+		"evaluationFormType"?: string;
 		"redacted"?: boolean;
 		"dialect"?: string;
 		"selfUri"?: string;
@@ -40398,6 +40684,7 @@ declare namespace Models {
 		"publishedVersions"?: Models.DomainEntityListingEvaluationForm;
 		"latestVersionFormName"?: string;
 		"aiScoring"?: Models.AiScoringSettings;
+		"evaluationFormType"?: string;
 		"dialect"?: string;
 		"selfUri"?: string;
 	}
@@ -40427,6 +40714,7 @@ declare namespace Models {
 		"publishedVersions"?: Models.DomainEntityListingEvaluationForm;
 		"latestVersionFormName"?: string;
 		"aiScoring"?: Models.AiScoringSettings;
+		"evaluationFormType"?: string;
 		"dialect"?: string;
 		"selfUri"?: string;
 	}
@@ -40557,6 +40845,7 @@ declare namespace Models {
 		"comments"?: string;
 		"aiAnswer"?: Models.AiAnswer;
 		"multipleSelectQuestionOptionScores"?: Array<Models.EvaluationQuestionScore>;
+		"automatedAnswer"?: Models.AutomatedAnswer;
 	}
 
 	export interface EvaluationReference { 
@@ -40606,6 +40895,7 @@ declare namespace Models {
 		"evaluationContextId"?: string;
 		"retractedEvaluation"?: Models.EvaluationReference;
 		"aiScoring"?: Models.AiScoring;
+		"systemSubmitted"?: boolean;
 		"selfUri"?: string;
 	}
 
@@ -40714,6 +41004,7 @@ declare namespace Models {
 		"evaluationContextId"?: string;
 		"retractedEvaluation"?: Models.EvaluationReference;
 		"aiScoring"?: Models.AiScoring;
+		"systemSubmitted"?: boolean;
 		"selfUri"?: string;
 	}
 
@@ -46952,6 +47243,7 @@ declare namespace Models {
 		"aggregate"?: string;
 		"displayLabel"?: string;
 		"attribute"?: string;
+		"isSecondaryAxis"?: boolean;
 	}
 
 	export interface JourneyViewChartMetricResult { 
@@ -51554,6 +51846,16 @@ declare namespace Models {
 		"required"?: Array<string>;
 	}
 
+	export interface MeteredAppUsageCreate { 
+		"id"?: string;
+		"name"?: string;
+		"appId": string;
+		"usageQuantity": number;
+		"dateOccurred": string;
+		"confirmation"?: string;
+		"selfUri"?: string;
+	}
+
 	export interface MeteredAssignmentByAgent { 
 		"evaluationContextId"?: string;
 		"evaluators"?: Array<Models.User>;
@@ -52190,6 +52492,7 @@ declare namespace Models {
 	export interface NotificationsSettings { 
 		"enabled"?: boolean;
 		"notificationContentType"?: string;
+		"icon"?: Models.Icon;
 	}
 
 	export interface NuanceApplication { 
@@ -52530,6 +52833,12 @@ declare namespace Models {
 
 	export interface OnDemandConversationSummaryRequest { 
 		"locale"?: string;
+	}
+
+	export interface OnDemandEmailSummaryAcceptedResponse { 
+		"id"?: string;
+		"status": string;
+		"selfUri"?: string;
 	}
 
 	export interface OnDemandSummaryAcceptedResponse { 
@@ -54271,21 +54580,6 @@ declare namespace Models {
 		"isDeliveredAsPreview"?: boolean;
 	}
 
-	export interface Outcome { 
-		"id": string;
-		"isActive": boolean;
-		"displayName": string;
-		"version": number;
-		"description"?: string;
-		"isPositive": boolean;
-		"context": Models.Context;
-		"journey": Models.Journey;
-		"associatedValueField"?: Models.AssociatedValueField;
-		"selfUri"?: string;
-		"createdDate": string;
-		"modifiedDate": string;
-	}
-
 	export interface OutcomeAchievedEvent { 
 		"outcome": Models.OutcomeAchievedEventOutcome;
 		"userAgentString"?: string;
@@ -54358,25 +54652,6 @@ declare namespace Models {
 		"values"?: Array<string>;
 	}
 
-	export interface OutcomeListing { 
-		"entities"?: Array<Models.Outcome>;
-		"pageSize"?: number;
-		"pageNumber"?: number;
-		"total"?: number;
-		"nextUri"?: string;
-		"previousUri"?: string;
-		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
-		"pageCount"?: number;
-	}
-
-	export interface OutcomePercentileCondition { 
-		"outcomeId": string;
-		"maximumPercentile": number;
-		"fallbackPercentile"?: number;
-	}
-
 	export interface OutcomePredictor { 
 		"id"?: string;
 		"outcome"?: Models.OutcomeRef;
@@ -54391,18 +54666,6 @@ declare namespace Models {
 		"outcome": Models.OutcomeRefRequest;
 	}
 
-	export interface OutcomeProbabilityCondition { 
-		"outcomeId": string;
-		"maximumProbability": number;
-		"probability"?: number;
-	}
-
-	export interface OutcomeQuantileCondition { 
-		"outcomeId": string;
-		"maxQuantileThreshold": number;
-		"fallbackQuantileThreshold"?: number;
-	}
-
 	export interface OutcomeRef { 
 		"id"?: string;
 		"selfUri"?: string;
@@ -54410,17 +54673,6 @@ declare namespace Models {
 
 	export interface OutcomeRefRequest { 
 		"id": string;
-	}
-
-	export interface OutcomeRequest { 
-		"isActive"?: boolean;
-		"displayName": string;
-		"version"?: number;
-		"description"?: string;
-		"isPositive"?: boolean;
-		"context"?: Models.RequestContext;
-		"journey"?: Models.RequestJourney;
-		"associatedValueField"?: Models.AssociatedValueField;
 	}
 
 	export interface OutcomeScore { 
@@ -54546,6 +54798,12 @@ declare namespace Models {
 	export interface PagingSpec { 
 		"pageSize": number;
 		"pageNumber": number;
+	}
+
+	export interface ParkedSettings { 
+		"enabled"?: boolean;
+		"maxDurationSeconds"?: number;
+		"onParkedTimerElapsed"?: string;
 	}
 
 	export interface ParkingStateRequest { 
@@ -54709,9 +54967,6 @@ declare namespace Models {
 		"displayName": string;
 		"triggerWithSegments": Array<string>;
 		"triggerWithEventConditions"?: Array<Models.EventCondition>;
-		"triggerWithOutcomeProbabilityConditions"?: Array<Models.OutcomeProbabilityCondition>;
-		"triggerWithOutcomePercentileConditions"?: Array<Models.OutcomePercentileCondition>;
-		"triggerWithOutcomeQuantileConditions"?: Array<Models.OutcomeQuantileCondition>;
 		"pageUrlConditions": Array<Models.UrlCondition>;
 		"activation"?: Models.Activation;
 		"weight"?: number;
@@ -54737,11 +54992,6 @@ declare namespace Models {
 		"mediaType"?: string;
 		"state"?: string;
 		"contentOffer"?: Models.PatchContentOffer;
-	}
-
-	export interface PatchAssociatedValueField { 
-		"dataType"?: string;
-		"name"?: string;
 	}
 
 	export interface PatchBuReschedulingOptionsManagementUnitRequest { 
@@ -54898,17 +55148,6 @@ declare namespace Models {
 		"capacity"?: number;
 		"agentIds"?: Models.ListWrapperString;
 		"metadata": Models.WfmVersionedEntityMetadata;
-	}
-
-	export interface PatchOutcome { 
-		"isActive"?: boolean;
-		"displayName": string;
-		"version"?: number;
-		"description"?: string;
-		"isPositive"?: boolean;
-		"context"?: Models.PatchContext;
-		"journey"?: Models.PatchJourney;
-		"associatedValueField"?: Models.PatchAssociatedValueField;
 	}
 
 	export interface PatchPredictorRequest { 
@@ -61032,6 +61271,9 @@ declare namespace Models {
 		"executionFrameId"?: string;
 	}
 
+	export interface ReportingTurnA2AMetadata { 
+	}
+
 	export interface ReportingTurnAction { 
 		"actionId"?: string;
 		"actionName"?: string;
@@ -61137,6 +61379,13 @@ declare namespace Models {
 		"documents"?: Array<Models.ReportingTurnKnowledgeDocument>;
 		"searchQuery"?: string;
 		"answerDocumentId"?: string;
+	}
+
+	export interface ReportingTurnRepetitionCheckEvent { 
+		"type"?: string;
+		"similarity"?: string;
+		"instruction"?: string;
+		"comparisonMethod"?: string;
 	}
 
 	export interface ReportingTurnToolCall { 
@@ -63349,6 +63598,11 @@ declare namespace Models {
 
 	export interface SentimentData { 
 		"insights"?: Models.SentimentInsights;
+		"sentiments"?: Array<Models.SentimentItem>;
+		"score"?: number;
+		"trend"?: number;
+		"trendClass"?: string;
+		"mediaType"?: string;
 	}
 
 	export interface SentimentFeedback { 
@@ -63372,6 +63626,27 @@ declare namespace Models {
 	export interface SentimentInsights { 
 		"positiveSentimentReasons"?: Array<Models.SentimentInsightEntry>;
 		"negativeSentimentReasons"?: Array<Models.SentimentInsightEntry>;
+	}
+
+	export interface SentimentItem { 
+		"transcriptId"?: string;
+		"duration"?: Models.SentimentItemDuration;
+		"score"?: number;
+		"phrase"?: string;
+		"startTimeMs"?: number;
+		"offset"?: Models.SentimentItemOffset;
+		"type"?: string;
+	}
+
+	export interface SentimentItemDuration { 
+		"milliseconds"?: number;
+		"wordCount"?: number;
+		"characterCount"?: number;
+	}
+
+	export interface SentimentItemOffset { 
+		"wordCount"?: number;
+		"characterCount"?: number;
 	}
 
 	export interface SequenceSchedule { 
@@ -65649,6 +65924,27 @@ declare namespace Models {
 		"transcript": string;
 		"summaryPreviewSessionId": string;
 		"summarySetting": Models.SummarySetting;
+	}
+
+	export interface SummarySettingsList { 
+		"entities"?: Array<Models.SummarySettingsListItem>;
+		"pageSize"?: number;
+		"pageNumber"?: number;
+		"total"?: number;
+		"nextUri"?: string;
+		"previousUri"?: string;
+		"lastUri"?: string;
+		"firstUri"?: string;
+		"selfUri"?: string;
+		"pageCount"?: number;
+	}
+
+	export interface SummarySettingsListItem { 
+		"id"?: string;
+		"name": string;
+		"dateModified"?: string;
+		"interactionType"?: string;
+		"selfUri"?: string;
 	}
 
 	export interface SummaryTransferConfig { 
@@ -71009,7 +71305,6 @@ declare namespace Models {
 	}
 
 	export interface V2StaRealtimeCustomerSentimentTopicRealTimeCustomerSentimentMessage { 
-		"organizationId"?: string;
 		"conversationId"?: string;
 		"communicationId"?: string;
 		"programId"?: string;
@@ -71043,7 +71338,6 @@ declare namespace Models {
 		"participant"?: string;
 		"topicPhrase"?: string;
 		"matchedTranscript"?: string;
-		"confidence"?: number;
 	}
 
 	export interface V2StaTopicsDetectedRealtimeTopicTopicSpottingRealTimeNotification { 
@@ -75707,6 +76001,12 @@ declare namespace Models {
 		"pageCount"?: number;
 	}
 
+	export interface WorkitemParkDetail { 
+		"dateUnpark"?: string;
+		"dateParked"?: string;
+		"parkedBy"?: Models.UserReference;
+	}
+
 	export interface WorkitemPostQueryEntityListing { 
 		"entities"?: Array<Models.Workitem>;
 		"nextUri"?: string;
@@ -76038,6 +76338,11 @@ declare namespace Models {
 	export interface WorkitemsAttributeChangeMap { 
 		"newValue"?: { [key: string]: object; };
 		"oldValue"?: { [key: string]: object; };
+	}
+
+	export interface WorkitemsAttributeChangeParkedSettings { 
+		"newValue"?: Models.ParkedSettings;
+		"oldValue"?: Models.ParkedSettings;
 	}
 
 	export interface WorkitemsAttributeChangeString { 

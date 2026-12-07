@@ -73,6 +73,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**getFlowVersionIntentUtteranceHealth**](ArchitectApi#getFlowVersionIntentUtteranceHealth) | **GET** /api/v2/flows/{flowId}/versions/{versionId}/intents/{intentId}/utterances/{utteranceId}/health | Get health metrics associated with a specific utterance of an intent.
 [**getFlowVersions**](ArchitectApi#getFlowVersions) | **GET** /api/v2/flows/{flowId}/versions | Get flow version list
 [**getFlows**](ArchitectApi#getFlows) | **GET** /api/v2/flows | Get a pageable list of flows, filtered by query parameters
+[**getFlowsBusinessprocessExecution**](ArchitectApi#getFlowsBusinessprocessExecution) | **GET** /api/v2/flows/businessprocess/executions/{flowExecutionId} | Get the details of a business process flow execution.
 [**getFlowsDatatable**](ArchitectApi#getFlowsDatatable) | **GET** /api/v2/flows/datatables/{datatableId} | Returns a specific datatable by id
 [**getFlowsDatatableExportJob**](ArchitectApi#getFlowsDatatableExportJob) | **GET** /api/v2/flows/datatables/{datatableId}/export/jobs/{exportJobId} | Returns the state information about an export job
 [**getFlowsDatatableImportJob**](ArchitectApi#getFlowsDatatableImportJob) | **GET** /api/v2/flows/datatables/{datatableId}/import/jobs/{importJobId} | Returns the state information about an import job
@@ -130,6 +131,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**postFlowsActionsPublish**](ArchitectApi#postFlowsActionsPublish) | **POST** /api/v2/flows/actions/publish | Publish flow
 [**postFlowsActionsRevert**](ArchitectApi#postFlowsActionsRevert) | **POST** /api/v2/flows/actions/revert | Revert flow
 [**postFlowsActionsUnlock**](ArchitectApi#postFlowsActionsUnlock) | **POST** /api/v2/flows/actions/unlock | Unlock flow
+[**postFlowsBusinessprocessExecutions**](ArchitectApi#postFlowsBusinessprocessExecutions) | **POST** /api/v2/flows/businessprocess/executions | Launch an instance of a business process flow.
 [**postFlowsDatatableExportJobs**](ArchitectApi#postFlowsDatatableExportJobs) | **POST** /api/v2/flows/datatables/{datatableId}/export/jobs | Begin an export process for exporting all rows from a datatable
 [**postFlowsDatatableImportCsvJobs**](ArchitectApi#postFlowsDatatableImportCsvJobs) | **POST** /api/v2/flows/datatables/{datatableId}/import/csv/jobs | Begin an import process for importing rows from a CSV file into a datatable. CSV file is uploaded by performing a PUT request against the URL in the returned 'uploadURI' field. Headers for the PUT request must contain all headers contained in the returned 'uploadHeaders' field.
 [**postFlowsDatatableImportJobs**](ArchitectApi#postFlowsDatatableImportJobs) | **POST** /api/v2/flows/datatables/{datatableId}/import/jobs | Begin an import process for importing rows into a datatable. Apps should migrate to use POST /api/v2/flows/datatables/{datatableId}/import/csv/jobs instead
@@ -4386,6 +4388,67 @@ apiInstance.getFlows(opts)
 **FlowEntityListing**
 
 
+## getFlowsBusinessprocessExecution
+
+> BusinessProcessFlowExecution getFlowsBusinessprocessExecution(flowExecutionId, opts)
+
+
+GET /api/v2/flows/businessprocess/executions/{flowExecutionId}
+
+Get the details of a business process flow execution.
+
+Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+
+getFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions:
+
+* architect:businessProcessFlowExecutionDetails:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.ArchitectApi();
+
+let flowExecutionId = "flowExecutionId_example"; // String | flow execution ID
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getFlowsBusinessprocessExecution(flowExecutionId, opts)
+  .then((data) => {
+    console.log(`getFlowsBusinessprocessExecution success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getFlowsBusinessprocessExecution');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **flowExecutionId** | **String** | flow execution ID |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**BusinessProcessFlowExecution**
+
+
 ## getFlowsDatatable
 
 > DataTable getFlowsDatatable(datatableId, opts)
@@ -7883,6 +7946,67 @@ apiInstance.postFlowsActionsUnlock(flow, opts)
 **Flow**
 
 
+## postFlowsBusinessprocessExecutions
+
+> BusinessProcessFlowLaunchResponse postFlowsBusinessprocessExecutions(launchRequest, opts)
+
+
+POST /api/v2/flows/businessprocess/executions
+
+Launch an instance of a business process flow.
+
+The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+
+postFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+
+Requires ANY permissions:
+
+* architect:businessProcessFlow:launch
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.ArchitectApi();
+
+let launchRequest = {}; // Object | 
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postFlowsBusinessprocessExecutions(launchRequest, opts)
+  .then((data) => {
+    console.log(`postFlowsBusinessprocessExecutions success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postFlowsBusinessprocessExecutions');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **launchRequest** | **Object** |  |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**BusinessProcessFlowLaunchResponse**
+
+
 ## postFlowsDatatableExportJobs
 
 > DataTableExportJob postFlowsDatatableExportJobs(datatableId, opts)
@@ -9568,4 +9692,4 @@ apiInstance.putFlowsOutcome(flowOutcomeId, opts)
 **Operation**
 
 
-_purecloud-platform-client-v2@267.1.0_
+_purecloud-platform-client-v2@268.0.0_

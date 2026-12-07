@@ -14,6 +14,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**getBillingContractsInvoices**](BillingApi#getBillingContractsInvoices) | **GET** /api/v2/billing/contracts/invoices | Get invoices
 [**getBillingReportsBillableusage**](BillingApi#getBillingReportsBillableusage) | **GET** /api/v2/billing/reports/billableusage | Get a report of the billable license usages
 [**getBillingTrusteebillingoverviewTrustorOrgId**](BillingApi#getBillingTrusteebillingoverviewTrustorOrgId) | **GET** /api/v2/billing/trusteebillingoverview/{trustorOrgId} | Get the billing overview for an organization that is managed by a partner.
+[**postBillingVendorusageOrganization**](BillingApi#postBillingVendorusageOrganization) | **POST** /api/v2/billing/vendorusage/organizations/{organizationId} | Submit metered app usage data.
 
 
 
@@ -49,6 +50,7 @@ let apiInstance = new platformClient.BillingApi();
 
 let contractId = "contractId_example"; // String | The contract number.
 let opts = { 
+  'includeAiSubItemCharges': true, // Boolean | Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans.
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
     'X-Service-Name': 'customer-service',
     'X-Request-ID': 'req-12345'
@@ -71,6 +73,7 @@ apiInstance.getBillingContract(contractId, opts)
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
  **contractId** | **String** | The contract number. |  |
+ **includeAiSubItemCharges** | **Boolean** | Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. | [optional] [default to true] |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
 
 ### Return type
@@ -538,4 +541,63 @@ apiInstance.getBillingTrusteebillingoverviewTrustorOrgId(trustorOrgId, opts)
 **TrusteeBillingOverview**
 
 
-_purecloud-platform-client-v2@267.1.0_
+## postBillingVendorusageOrganization
+
+> MeteredAppUsageCreate postBillingVendorusageOrganization(organizationId, opts)
+
+
+POST /api/v2/billing/vendorusage/organizations/{organizationId}
+
+Submit metered app usage data.
+
+Requires ANY permissions:
+
+* billing:meteredAppUsage:add
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.BillingApi();
+
+let organizationId = "organizationId_example"; // String | The ID of the customer organization to submit usage for.
+let opts = { 
+  'body': {}, // Object | App usage submission detail
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postBillingVendorusageOrganization(organizationId, opts)
+  .then((data) => {
+    console.log(`postBillingVendorusageOrganization success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postBillingVendorusageOrganization');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **organizationId** | **String** | The ID of the customer organization to submit usage for. |  |
+ **body** | **Object** | App usage submission detail | [optional]  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**MeteredAppUsageCreate**
+
+
+_purecloud-platform-client-v2@268.0.0_

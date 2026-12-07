@@ -509,16 +509,16 @@
       "class": "V2StaEmpathyOverallTopicOverallEmpathyMessage"
     },
     {
+      "topic": "v2.speechandtextanalytics.conversation.{id}.realtimesentiment",
+      "class": "V2StaRealtimeCustomerSentimentTopicRealTimeCustomerSentimentMessage"
+    },
+    {
       "topic": "v2.speechandtextanalytics.conversation.{id}.realtimetopics",
       "class": "V2StaTopicsDetectedRealtimeTopicTopicSpottingRealTimeNotification"
     },
     {
       "topic": "v2.speechandtextanalytics.conversation.{id}.sentiment",
       "class": "V2StaSentimentOverallTopicOverallSentimentMessage"
-    },
-    {
-      "topic": "v2.speechandtextanalytics.conversation.{id}.sentiment.realtime",
-      "class": "V2StaRealtimeCustomerSentimentTopicRealTimeCustomerSentimentMessage"
     },
     {
       "topic": "v2.speechandtextanalytics.conversation.{id}.topics",

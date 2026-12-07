@@ -847,7 +847,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 
 	/**
 	 * @module purecloud-platform-client-v2/ApiClient
-	 * @version 267.1.0
+	 * @version 268.0.0
 	 */
 	class ApiClient {
 		/**
@@ -3071,7 +3071,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AIStudio service.
 		 * @module purecloud-platform-client-v2/api/AIStudioApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -3105,6 +3105,36 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/agentic/virtualagents/{virtualAgentId}/jobs', 
 				'DELETE', 
 				{ 'virtualAgentId': virtualAgentId },
+				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Delete an email summary setting.
+		 * 
+		 * @param {String} summarySettingId Summary setting id
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		deleteConversationsEmailsSummariesSetting(summarySettingId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'summarySettingId' is set
+			if (summarySettingId === undefined || summarySettingId === null || summarySettingId === '') {
+				throw 'Missing the required parameter "summarySettingId" when calling deleteConversationsEmailsSummariesSetting';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/conversations/emails/summaries/settings/{summarySettingId}', 
+				'DELETE', 
+				{ 'summarySettingId': summarySettingId },
 				{  },
 				{  },
 				{  },
@@ -3338,6 +3368,97 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'GET', 
 				{  },
 				{ 'name': opts['name'],'nameContains': opts['nameContains'],'status': opts['status'],'sortBy': opts['sortBy'],'sortOrder': opts['sortOrder'],'pageNumber': opts['pageNumber'],'pageSize': opts['pageSize'] },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Get all email and live summary settings.
+		 * 
+		 * @param {Object} opts Optional parameters
+		 * @param {Number} opts.pageNumber Page number. (default to 1)
+		 * @param {Number} opts.pageSize Page size. The maximum page size is 100. (default to 25)
+		 * @param {String} opts.name Filter by partially matching name - case insensitive.
+		 * @param {Object} opts.sortOrder Sort Order. Default value desc. (default to desc)
+		 * @param {Object} opts.sortBy Sort by. Default value dateModified. (default to dateModified)
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		getConversationsAllSummariesSettings(opts) { 
+			opts = opts || {};
+			
+
+			return this.apiClient.callApi(
+				'/api/v2/conversations/all/summaries/settings', 
+				'GET', 
+				{  },
+				{ 'pageNumber': opts['pageNumber'],'pageSize': opts['pageSize'],'name': opts['name'],'sortOrder': opts['sortOrder'],'sortBy': opts['sortBy'] },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Retrieve an email summary setting.
+		 * 
+		 * @param {String} summarySettingId Summary setting id
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		getConversationsEmailsSummariesSetting(summarySettingId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'summarySettingId' is set
+			if (summarySettingId === undefined || summarySettingId === null || summarySettingId === '') {
+				throw 'Missing the required parameter "summarySettingId" when calling getConversationsEmailsSummariesSetting';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/conversations/emails/summaries/settings/{summarySettingId}', 
+				'GET', 
+				{ 'summarySettingId': summarySettingId },
+				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Get all email summary settings.
+		 * 
+		 * @param {Object} opts Optional parameters
+		 * @param {Number} opts.pageNumber Page number. (default to 1)
+		 * @param {Number} opts.pageSize Page size. The maximum page size is 100. (default to 25)
+		 * @param {String} opts.name Filter by partially matching name - case insensitive.
+		 * @param {Object} opts.sortOrder Sort Order. Default value desc. (default to desc)
+		 * @param {String} opts.language Filter by matching language - case insensitive.
+		 * @param {Object} opts.sortBy Sort by. Default value dateModified. (default to dateModified)
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		getConversationsEmailsSummariesSettings(opts) { 
+			opts = opts || {};
+			
+
+			return this.apiClient.callApi(
+				'/api/v2/conversations/emails/summaries/settings', 
+				'GET', 
+				{  },
+				{ 'pageNumber': opts['pageNumber'],'pageSize': opts['pageSize'],'name': opts['name'],'sortOrder': opts['sortOrder'],'language': opts['language'],'sortBy': opts['sortBy'] },
 				{  },
 				{  },
 				null, 
@@ -3940,6 +4061,66 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {Object} opts Optional parameters
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
 		 */
+		postConversationsEmailsSummariesPreview(body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling postConversationsEmailsSummariesPreview';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/conversations/emails/summaries/preview', 
+				'POST', 
+				{  },
+				{  },
+				{  },
+				{  },
+				body, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Create an email summary setting.
+		 * 
+		 * @param {Object} body 
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		postConversationsEmailsSummariesSettings(body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling postConversationsEmailsSummariesSettings';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/conversations/emails/summaries/settings', 
+				'POST', 
+				{  },
+				{  },
+				{  },
+				{  },
+				body, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Trigger summary preview event generation.
+		 * 
+		 * @param {Object} body 
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
 		postConversationsSummariesPreview(body, opts) { 
 			opts = opts || {};
 			
@@ -4260,6 +4441,41 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Update an email summary setting.
+		 * 
+		 * @param {String} summarySettingId Summary setting id
+		 * @param {Object} body 
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		putConversationsEmailsSummariesSetting(summarySettingId, body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'summarySettingId' is set
+			if (summarySettingId === undefined || summarySettingId === null || summarySettingId === '') {
+				throw 'Missing the required parameter "summarySettingId" when calling putConversationsEmailsSummariesSetting';
+			}
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling putConversationsEmailsSummariesSetting';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/conversations/emails/summaries/settings/{summarySettingId}', 
+				'PUT', 
+				{ 'summarySettingId': summarySettingId },
+				{  },
+				{  },
+				{  },
+				body, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Update a summary setting.
 		 * 
 		 * @param {String} summarySettingId Summary setting id
@@ -4300,7 +4516,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AgentAssistants service.
 		 * @module purecloud-platform-client-v2/api/AgentAssistantsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -5105,7 +5321,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AgentCopilot service.
 		 * @module purecloud-platform-client-v2/api/AgentCopilotApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -5217,7 +5433,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AgentUI service.
 		 * @module purecloud-platform-client-v2/api/AgentUIApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -5368,7 +5584,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Alerting service.
 		 * @module purecloud-platform-client-v2/api/AlertingApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -5829,7 +6045,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Analytics service.
 		 * @module purecloud-platform-client-v2/api/AnalyticsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -10344,7 +10560,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AnomalyDetection service.
 		 * @module purecloud-platform-client-v2/api/AnomalyDetectionApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -10721,7 +10937,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Architect service.
 		 * @module purecloud-platform-client-v2/api/ArchitectApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -12969,6 +13185,37 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Get the details of a business process flow execution.
+		 * Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+		 * @param {String} flowExecutionId flow execution ID
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 * getFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+		 */
+		getFlowsBusinessprocessExecution(flowExecutionId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'flowExecutionId' is set
+			if (flowExecutionId === undefined || flowExecutionId === null || flowExecutionId === '') {
+				throw 'Missing the required parameter "flowExecutionId" when calling getFlowsBusinessprocessExecution';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/flows/businessprocess/executions/{flowExecutionId}', 
+				'GET', 
+				{ 'flowExecutionId': flowExecutionId },
+				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Returns a specific datatable by id
 		 * Given a datatableId returns the datatable object and schema associated with it.
 		 * @param {String} datatableId id of datatable
@@ -14776,6 +15023,37 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Launch an instance of a business process flow.
+		 * The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+		 * @param {Object} launchRequest 
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 * postFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+		 */
+		postFlowsBusinessprocessExecutions(launchRequest, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'launchRequest' is set
+			if (launchRequest === undefined || launchRequest === null) {
+				throw 'Missing the required parameter "launchRequest" when calling postFlowsBusinessprocessExecutions';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/flows/businessprocess/executions', 
+				'POST', 
+				{  },
+				{  },
+				{  },
+				{  },
+				launchRequest, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Begin an export process for exporting all rows from a datatable
 		 * Create an export job for exporting rows. The caller can then poll for status of the export using the token returned in the response
 		 * @param {String} datatableId id of datatable
@@ -15704,7 +15982,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AssistantCopilotVariations service.
 		 * @module purecloud-platform-client-v2/api/AssistantCopilotVariationsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -15900,7 +16178,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Audit service.
 		 * @module purecloud-platform-client-v2/api/AuditApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -16127,7 +16405,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Authorization service.
 		 * @module purecloud-platform-client-v2/api/AuthorizationApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -18184,7 +18462,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * BackgroundAssistant service.
 		 * @module purecloud-platform-client-v2/api/BackgroundAssistantApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -18258,7 +18536,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Billing service.
 		 * @module purecloud-platform-client-v2/api/BillingApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -18278,6 +18556,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * Retrieve a single contract from the system.
 		 * @param {String} contractId The contract number.
 		 * @param {Object} opts Optional parameters
+		 * @param {Boolean} opts.includeAiSubItemCharges Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (default to true)
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
 		 * getBillingContract is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 		 */
@@ -18293,7 +18572,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/billing/contracts/{contractId}', 
 				'GET', 
 				{ 'contractId': contractId },
-				{  },
+				{ 'includeAiSubItemCharges': opts['includeAiSubItemCharges'] },
 				{  },
 				{  },
 				null, 
@@ -18537,13 +18816,44 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 			);
 		}
 
+		/**
+		 * Submit metered app usage data.
+		 * 
+		 * @param {String} organizationId The ID of the customer organization to submit usage for.
+		 * @param {Object} opts Optional parameters
+		 * @param {Object} opts.body App usage submission detail
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		postBillingVendorusageOrganization(organizationId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'organizationId' is set
+			if (organizationId === undefined || organizationId === null || organizationId === '') {
+				throw 'Missing the required parameter "organizationId" when calling postBillingVendorusageOrganization';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/billing/vendorusage/organizations/{organizationId}', 
+				'POST', 
+				{ 'organizationId': organizationId },
+				{  },
+				{  },
+				{  },
+				opts['body'], 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
 	}
 
 	class BusinessRulesApi {
 		/**
 		 * BusinessRules service.
 		 * @module purecloud-platform-client-v2/api/BusinessRulesApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -20173,7 +20483,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * CarrierServices service.
 		 * @module purecloud-platform-client-v2/api/CarrierServicesApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -20250,7 +20560,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * CaseManagement service.
 		 * @module purecloud-platform-client-v2/api/CaseManagementApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -22106,7 +22416,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Chat service.
 		 * @module purecloud-platform-client-v2/api/ChatApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -23245,7 +23555,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Coaching service.
 		 * @module purecloud-platform-client-v2/api/CoachingApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -23959,7 +24269,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ContentManagement service.
 		 * @module purecloud-platform-client-v2/api/ContentManagementApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -25154,7 +25464,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Conversations service.
 		 * @module purecloud-platform-client-v2/api/ConversationsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -26657,6 +26967,41 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/conversations/{conversationId}/summaries', 
 				'GET', 
 				{ 'conversationId': conversationId },
+				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Get a single conversation summary by ID.
+		 * 
+		 * @param {String} conversationId Conversation ID
+		 * @param {String} summaryId Summary ID
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		getConversationSummary(conversationId, summaryId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'conversationId' is set
+			if (conversationId === undefined || conversationId === null || conversationId === '') {
+				throw 'Missing the required parameter "conversationId" when calling getConversationSummary';
+			}
+			// verify the required parameter 'summaryId' is set
+			if (summaryId === undefined || summaryId === null || summaryId === '') {
+				throw 'Missing the required parameter "summaryId" when calling getConversationSummary';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/conversations/{conversationId}/summaries/{summaryId}', 
+				'GET', 
+				{ 'conversationId': conversationId,'summaryId': summaryId },
 				{  },
 				{  },
 				{  },
@@ -33732,6 +34077,37 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Request an on-demand summary for an email conversation.
+		 * 
+		 * @param {String} conversationId Conversation ID
+		 * @param {Object} opts Optional parameters
+		 * @param {Object} opts.body On-demand summary request
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		postConversationsEmailSummaries(conversationId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'conversationId' is set
+			if (conversationId === undefined || conversationId === null || conversationId === '') {
+				throw 'Missing the required parameter "conversationId" when calling postConversationsEmailSummaries';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/conversations/emails/{conversationId}/summaries', 
+				'POST', 
+				{ 'conversationId': conversationId },
+				{  },
+				{  },
+				{  },
+				opts['body'], 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Create an email conversation
 		 * If the direction of the request is INBOUND, this will create an external conversation with a third party provider. If the direction of the the request is OUTBOUND, this will create a conversation to send outbound emails on behalf of a queue.
 		 * @param {Object} body Create email request
@@ -35989,7 +36365,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * DataExtensions service.
 		 * @module purecloud-platform-client-v2/api/DataExtensionsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -36090,7 +36466,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * DataPrivacy service.
 		 * @module purecloud-platform-client-v2/api/DataPrivacyApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -36287,7 +36663,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Dependencies service.
 		 * @module purecloud-platform-client-v2/api/DependenciesApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -36423,7 +36799,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Downloads service.
 		 * @module purecloud-platform-client-v2/api/DownloadsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -36477,7 +36853,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Emails service.
 		 * @module purecloud-platform-client-v2/api/EmailsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -36625,7 +37001,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * EmployeeEngagement service.
 		 * @module purecloud-platform-client-v2/api/EmployeeEngagementApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -36829,7 +37205,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Events service.
 		 * @module purecloud-platform-client-v2/api/EventsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -36970,7 +37346,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ExternalContacts service.
 		 * @module purecloud-platform-client-v2/api/ExternalContactsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -41486,7 +41862,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Fax service.
 		 * @module purecloud-platform-client-v2/api/FaxApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -41765,7 +42141,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Flows service.
 		 * @module purecloud-platform-client-v2/api/FlowsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -41999,7 +42375,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Gamification service.
 		 * @module purecloud-platform-client-v2/api/GamificationApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -44851,7 +45227,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * GeneralDataProtectionRegulation service.
 		 * @module purecloud-platform-client-v2/api/GeneralDataProtectionRegulationApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -44995,7 +45371,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Geolocation service.
 		 * @module purecloud-platform-client-v2/api/GeolocationApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -45146,7 +45522,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Greetings service.
 		 * @module purecloud-platform-client-v2/api/GreetingsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -45762,7 +46138,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Groups service.
 		 * @module purecloud-platform-client-v2/api/GroupsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -46353,7 +46729,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * IdentityProvider service.
 		 * @module purecloud-platform-client-v2/api/IdentityProviderApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -47404,7 +47780,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * InfrastructureAsCode service.
 		 * @module purecloud-platform-client-v2/api/InfrastructureAsCodeApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -47584,7 +47960,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Integrations service.
 		 * @module purecloud-platform-client-v2/api/IntegrationsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -50525,7 +50901,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Intents service.
 		 * @module purecloud-platform-client-v2/api/IntentsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -51151,7 +51527,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Journey service.
 		 * @module purecloud-platform-client-v2/api/JourneyApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -51306,37 +51682,6 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/journey/externalevents/schemas/{schemaId}', 
 				'DELETE', 
 				{ 'schemaId': schemaId },
-				{  },
-				{  },
-				{  },
-				null, 
-				['PureCloud OAuth'], 
-				['application/json'],
-				['application/json'],
-				opts['customHeaders']
-			);
-		}
-
-		/**
-		 * Deprecated. Delete an outcome.
-		 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-		 * @param {String} outcomeId ID of the outcome.
-		 * @param {Object} opts Optional parameters
-		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * @deprecated
-		 */
-		deleteJourneyOutcome(outcomeId, opts) { 
-			opts = opts || {};
-			
-			// verify the required parameter 'outcomeId' is set
-			if (outcomeId === undefined || outcomeId === null || outcomeId === '') {
-				throw 'Missing the required parameter "outcomeId" when calling deleteJourneyOutcome';
-			}
-
-			return this.apiClient.callApi(
-				'/api/v2/journey/outcomes/{outcomeId}', 
-				'DELETE', 
-				{ 'outcomeId': outcomeId },
 				{  },
 				{  },
 				{  },
@@ -52141,69 +52486,6 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
-		 * Deprecated. Retrieve a single outcome.
-		 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-		 * @param {String} outcomeId ID of the outcome.
-		 * @param {Object} opts Optional parameters
-		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * @deprecated
-		 */
-		getJourneyOutcome(outcomeId, opts) { 
-			opts = opts || {};
-			
-			// verify the required parameter 'outcomeId' is set
-			if (outcomeId === undefined || outcomeId === null || outcomeId === '') {
-				throw 'Missing the required parameter "outcomeId" when calling getJourneyOutcome';
-			}
-
-			return this.apiClient.callApi(
-				'/api/v2/journey/outcomes/{outcomeId}', 
-				'GET', 
-				{ 'outcomeId': outcomeId },
-				{  },
-				{  },
-				{  },
-				null, 
-				['PureCloud OAuth'], 
-				['application/json'],
-				['application/json'],
-				opts['customHeaders']
-			);
-		}
-
-		/**
-		 * Deprecated. Retrieve all outcomes.
-		 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-		 * @param {Object} opts Optional parameters
-		 * @param {Number} opts.pageNumber Page number (default to 1)
-		 * @param {Number} opts.pageSize Page size (default to 25)
-		 * @param {String} opts.sortBy Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).
-		 * @param {Array.<String>} opts.outcomeIds IDs of outcomes to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 20 outcomes are allowed per request.
-		 * @param {Array.<String>} opts.queryFields Outcome field(s) to query on. Requires 'queryValue' to also be set.
-		 * @param {String} opts.queryValue Value to query on using fuzzy matching. Requires 'queryFields' to also be set.
-		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * @deprecated
-		 */
-		getJourneyOutcomes(opts) { 
-			opts = opts || {};
-			
-
-			return this.apiClient.callApi(
-				'/api/v2/journey/outcomes', 
-				'GET', 
-				{  },
-				{ 'pageNumber': opts['pageNumber'],'pageSize': opts['pageSize'],'sortBy': opts['sortBy'],'outcomeIds': this.apiClient.buildCollectionParam(opts['outcomeIds'], 'multi'),'queryFields': this.apiClient.buildCollectionParam(opts['queryFields'], 'multi'),'queryValue': opts['queryValue'] },
-				{  },
-				{  },
-				null, 
-				['PureCloud OAuth'], 
-				['application/json'],
-				['application/json'],
-				opts['customHeaders']
-			);
-		}
-
-		/**
 		 * Deprecated. Get job status.
 		 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 		 * @param {String} jobId ID of the job.
@@ -52358,7 +52640,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * Retrieve all segments.
 		 * 
 		 * @param {Object} opts Optional parameters
-		 * @param {String} opts.sortBy Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).
+		 * @param {String} opts.sortBy Field(s) to sort by. The response can be sorted by any first level property on the Segment response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).
 		 * @param {Number} opts.pageSize Page size (default to 25)
 		 * @param {Number} opts.pageNumber Page number (default to 1)
 		 * @param {Boolean} opts.isActive Determines whether or not to show only active segments.
@@ -52877,6 +53159,33 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Get effort score data
+		 * 
+		 * @param {Object} opts Optional parameters
+		 * @param {Object} opts.days Trailing window length, in days (window always includes today) (default to 30)
+		 * @param {Object} opts.band Effort score band to filter by (default to All)
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		getJourneyViewsEffortScores(opts) { 
+			opts = opts || {};
+			
+
+			return this.apiClient.callApi(
+				'/api/v2/journey/views/effort/scores', 
+				'GET', 
+				{  },
+				{ 'days': opts['days'],'band': opts['band'] },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Get an Event Definition
 		 * 
 		 * @param {String} eventDefinitionId Event Definition ID
@@ -53148,38 +53457,6 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/journey/externalevents/configurations/{configId}', 
 				'PATCH', 
 				{ 'configId': configId },
-				{  },
-				{  },
-				{  },
-				opts['body'], 
-				['PureCloud OAuth'], 
-				['application/json'],
-				['application/json'],
-				opts['customHeaders']
-			);
-		}
-
-		/**
-		 * Deprecated. Update an outcome.
-		 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-		 * @param {String} outcomeId ID of the outcome.
-		 * @param {Object} opts Optional parameters
-		 * @param {Object} opts.body 
-		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * @deprecated
-		 */
-		patchJourneyOutcome(outcomeId, opts) { 
-			opts = opts || {};
-			
-			// verify the required parameter 'outcomeId' is set
-			if (outcomeId === undefined || outcomeId === null || outcomeId === '') {
-				throw 'Missing the required parameter "outcomeId" when calling patchJourneyOutcome';
-			}
-
-			return this.apiClient.callApi(
-				'/api/v2/journey/outcomes/{outcomeId}', 
-				'PATCH', 
-				{ 'outcomeId': outcomeId },
 				{  },
 				{  },
 				{  },
@@ -53652,33 +53929,6 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
-		 * Deprecated. Create an outcome.
-		 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-		 * @param {Object} opts Optional parameters
-		 * @param {Object} opts.body 
-		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * @deprecated
-		 */
-		postJourneyOutcomes(opts) { 
-			opts = opts || {};
-			
-
-			return this.apiClient.callApi(
-				'/api/v2/journey/outcomes', 
-				'POST', 
-				{  },
-				{  },
-				{  },
-				{  },
-				opts['body'], 
-				['PureCloud OAuth'], 
-				['application/json'],
-				['application/json'],
-				opts['customHeaders']
-			);
-		}
-
-		/**
 		 * Deprecated. Create Outcome Attributions
 		 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 		 * @param {Object} opts Optional parameters
@@ -54098,7 +54348,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Knowledge service.
 		 * @module purecloud-platform-client-v2/api/KnowledgeApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -58708,7 +58958,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * LanguageUnderstanding service.
 		 * @module purecloud-platform-client-v2/api/LanguageUnderstandingApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -60082,7 +60332,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Languages service.
 		 * @module purecloud-platform-client-v2/api/LanguagesApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -60341,7 +60591,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Learning service.
 		 * @module purecloud-platform-client-v2/api/LearningApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -61587,7 +61837,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * License service.
 		 * @module purecloud-platform-client-v2/api/LicenseApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -61885,7 +62135,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Locations service.
 		 * @module purecloud-platform-client-v2/api/LocationsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -62152,7 +62402,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * LogCapture service.
 		 * @module purecloud-platform-client-v2/api/LogCaptureApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -62374,7 +62624,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Messaging service.
 		 * @module purecloud-platform-client-v2/api/MessagingApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -62792,7 +63042,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Notifications service.
 		 * @module purecloud-platform-client-v2/api/NotificationsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -63053,7 +63303,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * OAuth service.
 		 * @module purecloud-platform-client-v2/api/OAuthApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -63472,7 +63722,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Objects service.
 		 * @module purecloud-platform-client-v2/api/ObjectsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -63931,7 +64181,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * OperationalEvents service.
 		 * @module purecloud-platform-client-v2/api/OperationalEventsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -64062,7 +64312,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Organization service.
 		 * @module purecloud-platform-client-v2/api/OrganizationApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -64623,7 +64873,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * OrganizationAuthorization service.
 		 * @module purecloud-platform-client-v2/api/OrganizationAuthorizationApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -66227,7 +66477,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Outbound service.
 		 * @module purecloud-platform-client-v2/api/OutboundApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -68330,6 +68580,36 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Get current state for a campaign
+		 * 
+		 * @param {String} campaignId Campaign ID
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		getOutboundDiagnosticsCampaignCurrentstate(campaignId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'campaignId' is set
+			if (campaignId === undefined || campaignId === null || campaignId === '') {
+				throw 'Missing the required parameter "campaignId" when calling getOutboundDiagnosticsCampaignCurrentstate';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate', 
+				'GET', 
+				{ 'campaignId': campaignId },
+				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Get diagnostic summary for a single campaign
 		 * 
 		 * @param {String} campaignId Campaign ID
@@ -70239,6 +70519,41 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Count contacts from a contact list matching filter criteria.
+		 * 
+		 * @param {String} contactListId Contact List ID
+		 * @param {Object} body Contact count parameters.
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		postOutboundContactlistContactsSearchCounts(contactListId, body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'contactListId' is set
+			if (contactListId === undefined || contactListId === null || contactListId === '') {
+				throw 'Missing the required parameter "contactListId" when calling postOutboundContactlistContactsSearchCounts';
+			}
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling postOutboundContactlistContactsSearchCounts';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/outbound/contactlists/{contactListId}/contacts/search/counts', 
+				'POST', 
+				{ 'contactListId': contactListId },
+				{  },
+				{  },
+				{  },
+				body, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Initiate the export of a contact list.
 		 * Returns 200 if received OK.
 		 * @param {String} contactListId ContactList ID
@@ -70562,6 +70877,36 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				{  },
 				{  },
 				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Get current state for multiple campaigns
+		 * 
+		 * @param {Object} body Campaign IDs to retrieve diagnostic state for.
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		postOutboundDiagnosticsCampaignsCurrentstateBulk(body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling postOutboundDiagnosticsCampaignsCurrentstateBulk';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/outbound/diagnostics/campaigns/currentstate/bulk', 
+				'POST', 
+				{  },
+				{  },
+				{  },
+				{  },
+				body, 
 				['PureCloud OAuth'], 
 				['application/json'],
 				['application/json'],
@@ -71847,7 +72192,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Presence service.
 		 * @module purecloud-platform-client-v2/api/PresenceApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -72705,7 +73050,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ProcessAutomation service.
 		 * @module purecloud-platform-client-v2/api/ProcessAutomationApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -73126,7 +73471,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Quality service.
 		 * @module purecloud-platform-client-v2/api/QualityApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -73919,6 +74264,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {Object} opts.expand If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions
 		 * @param {String} opts.name Name
 		 * @param {String} opts.sortOrder Order to sort results, either asc or desc
+		 * @param {Object} opts.evaluationFormType Return only forms of this type.
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
 		 * @deprecated
 		 */
@@ -73930,7 +74276,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/quality/forms', 
 				'GET', 
 				{  },
-				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'sortBy': opts['sortBy'],'nextPage': opts['nextPage'],'previousPage': opts['previousPage'],'expand': opts['expand'],'name': opts['name'],'sortOrder': opts['sortOrder'] },
+				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'sortBy': opts['sortBy'],'nextPage': opts['nextPage'],'previousPage': opts['previousPage'],'expand': opts['expand'],'name': opts['name'],'sortOrder': opts['sortOrder'],'evaluationFormType': opts['evaluationFormType'] },
 				{  },
 				{  },
 				null, 
@@ -74016,6 +74362,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {Object} opts.expand If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions
 		 * @param {String} opts.name Name
 		 * @param {String} opts.sortOrder Order to sort results, either asc or desc
+		 * @param {Object} opts.evaluationFormType Return only forms of this type.
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
 		 */
 		getQualityFormsEvaluations(opts) { 
@@ -74026,7 +74373,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/quality/forms/evaluations', 
 				'GET', 
 				{  },
-				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'sortBy': opts['sortBy'],'nextPage': opts['nextPage'],'previousPage': opts['previousPage'],'expand': opts['expand'],'name': opts['name'],'sortOrder': opts['sortOrder'] },
+				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'sortBy': opts['sortBy'],'nextPage': opts['nextPage'],'previousPage': opts['previousPage'],'expand': opts['expand'],'name': opts['name'],'sortOrder': opts['sortOrder'],'evaluationFormType': opts['evaluationFormType'] },
 				{  },
 				{  },
 				null, 
@@ -74358,6 +74705,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {Number} opts.pageNumber Page number (default to 1)
 		 * @param {String} opts.name Name
 		 * @param {Boolean} opts.onlyLatestPerContext onlyLatestPerContext (default to false)
+		 * @param {Object} opts.evaluationFormType Return only forms of this type.
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
 		 * @deprecated
 		 */
@@ -74369,7 +74717,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/quality/publishedforms', 
 				'GET', 
 				{  },
-				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'name': opts['name'],'onlyLatestPerContext': opts['onlyLatestPerContext'] },
+				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'name': opts['name'],'onlyLatestPerContext': opts['onlyLatestPerContext'],'evaluationFormType': opts['evaluationFormType'] },
 				{  },
 				{  },
 				null, 
@@ -74418,6 +74766,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {Number} opts.pageNumber Page number (default to 1)
 		 * @param {String} opts.name Name
 		 * @param {Boolean} opts.onlyLatestPerContext onlyLatestPerContext (default to false)
+		 * @param {Object} opts.evaluationFormType Return only forms of this type.
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
 		 */
 		getQualityPublishedformsEvaluations(opts) { 
@@ -74428,7 +74777,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/quality/publishedforms/evaluations', 
 				'GET', 
 				{  },
-				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'name': opts['name'],'onlyLatestPerContext': opts['onlyLatestPerContext'] },
+				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'name': opts['name'],'onlyLatestPerContext': opts['onlyLatestPerContext'],'evaluationFormType': opts['evaluationFormType'] },
 				{  },
 				{  },
 				null, 
@@ -74477,6 +74826,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {Number} opts.pageSize Page size (default to 25)
 		 * @param {Number} opts.pageNumber Page number (default to 1)
 		 * @param {String} opts.name Name
+		 * @param {Object} opts.evaluationFormType Return only forms of this type.
 		 * @param {String} opts.divisionId divisionId
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
 		 */
@@ -74492,7 +74842,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/quality/publishedforms/evaluations/divisionviews', 
 				'GET', 
 				{  },
-				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'name': opts['name'],'divisionId': opts['divisionId'],'id': this.apiClient.buildCollectionParam(id, 'multi') },
+				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'name': opts['name'],'evaluationFormType': opts['evaluationFormType'],'divisionId': opts['divisionId'],'id': this.apiClient.buildCollectionParam(id, 'multi') },
 				{  },
 				{  },
 				null, 
@@ -75604,7 +75954,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Recording service.
 		 * @module purecloud-platform-client-v2/api/RecordingApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -77507,7 +77857,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ResponseManagement service.
 		 * @module purecloud-platform-client-v2/api/ResponseManagementApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -78270,7 +78620,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Routing service.
 		 * @module purecloud-platform-client-v2/api/RoutingApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -83828,7 +84178,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * SCIM service.
 		 * @module purecloud-platform-client-v2/api/SCIMApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -84793,7 +85143,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ScreenMonitoring service.
 		 * @module purecloud-platform-client-v2/api/ScreenMonitoringApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -85169,7 +85519,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Scripts service.
 		 * @module purecloud-platform-client-v2/api/ScriptsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -85678,7 +86028,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Search service.
 		 * @module purecloud-platform-client-v2/api/SearchApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -86582,7 +86932,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Settings service.
 		 * @module purecloud-platform-client-v2/api/SettingsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -87079,7 +87429,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * SocialMedia service.
 		 * @module purecloud-platform-client-v2/api/SocialMediaApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -89064,7 +89414,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * SpeechTextAnalytics service.
 		 * @module purecloud-platform-client-v2/api/SpeechTextAnalyticsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -89176,7 +89526,6 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {String} jobId The Id of the Reprocessing job
 		 * @param {Object} opts Optional parameters
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * deleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 		 */
 		deleteSpeechandtextanalyticsReprocessingJob(jobId, opts) { 
 			opts = opts || {};
@@ -90046,7 +90395,6 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {String} jobId The Id of the Reprocessing job
 		 * @param {Object} opts Optional parameters
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * getSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 		 */
 		getSpeechandtextanalyticsReprocessingJob(jobId, opts) { 
 			opts = opts || {};
@@ -90077,7 +90425,6 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {String} jobId The Id of the Reprocessing job
 		 * @param {Object} opts Optional parameters
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * getSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 		 */
 		getSpeechandtextanalyticsReprocessingJobInteractions(jobId, opts) { 
 			opts = opts || {};
@@ -90111,7 +90458,6 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {Object} opts.sortOrder Results are sorted by dateCreated. Please choose the sort order. The default is descending (desc).
 		 * @param {String} opts.name Case insensitive partial name to filter by.
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * getSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 		 */
 		getSpeechandtextanalyticsReprocessingJobs(opts) { 
 			opts = opts || {};
@@ -90722,7 +91068,6 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * @param {Object} body The ReprocessJob to create
 		 * @param {Object} opts Optional parameters
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-		 * postSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 		 */
 		postSpeechandtextanalyticsReprocessingJobs(body, opts) { 
 			opts = opts || {};
@@ -91204,7 +91549,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Stations service.
 		 * @module purecloud-platform-client-v2/api/StationsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -91318,7 +91663,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Suggest service.
 		 * @module purecloud-platform-client-v2/api/SuggestApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -91465,7 +91810,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * TaskManagement service.
 		 * @module purecloud-platform-client-v2/api/TaskManagementApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -93997,7 +94342,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Teams service.
 		 * @module purecloud-platform-client-v2/api/TeamsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -94340,7 +94685,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Telephony service.
 		 * @module purecloud-platform-client-v2/api/TelephonyApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -95108,7 +95453,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * TelephonyProvidersEdge service.
 		 * @module purecloud-platform-client-v2/api/TelephonyProvidersEdgeApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -99275,7 +99620,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Textbots service.
 		 * @module purecloud-platform-client-v2/api/TextbotsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -99421,7 +99766,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Tokens service.
 		 * @module purecloud-platform-client-v2/api/TokensApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -99599,7 +99944,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Uploads service.
 		 * @module purecloud-platform-client-v2/api/UploadsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -99970,7 +100315,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Usage service.
 		 * @module purecloud-platform-client-v2/api/UsageApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -100355,7 +100700,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * UserRecordings service.
 		 * @module purecloud-platform-client-v2/api/UserRecordingsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -100557,7 +100902,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Users service.
 		 * @module purecloud-platform-client-v2/api/UsersApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -104883,7 +105228,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * UsersRules service.
 		 * @module purecloud-platform-client-v2/api/UsersRulesApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -105200,7 +105545,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Utilities service.
 		 * @module purecloud-platform-client-v2/api/UtilitiesApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -105328,7 +105673,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * VirtualAgents service.
 		 * @module purecloud-platform-client-v2/api/VirtualAgentsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -105733,7 +106078,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Voicemail service.
 		 * @module purecloud-platform-client-v2/api/VoicemailApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -106563,7 +106908,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * WebDeployments service.
 		 * @module purecloud-platform-client-v2/api/WebDeploymentsApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -107241,7 +107586,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * WebMessaging service.
 		 * @module purecloud-platform-client-v2/api/WebMessagingApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -107404,7 +107749,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * WorkforceManagement service.
 		 * @module purecloud-platform-client-v2/api/WorkforceManagementApi
-		 * @version 267.1.0
+		 * @version 268.0.0
 		 */
 
 		/**
@@ -121557,7 +121902,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 	 * </pre>
 	 * </p>
 	 * @module purecloud-platform-client-v2/index
-	 * @version 267.1.0
+	 * @version 268.0.0
 	 */
 	class platformClient {
 		constructor() {

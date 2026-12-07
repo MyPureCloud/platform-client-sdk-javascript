@@ -13,6 +13,19 @@
     "return": "AgenticVirtualAgentJob",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.VirtualAgentsApi();\n\nlet virtualAgentId = \"virtualAgentId_example\"; // String | Virtual Agent ID\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Start the deletion of a virtualAgent.\napiInstance.deleteAgenticVirtualagentJobs(virtualAgentId, opts)\n  .then((data) => {\n    console.log(`deleteAgenticVirtualagentJobs success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling deleteAgenticVirtualagentJobs\");\n    console.error(err);\n  });"
   },
+  "deleteconversationsemailssummariessetting": {
+    "operationId": "deleteconversationsemailssummariessetting",
+    "functionName": "deleteConversationsEmailsSummariesSetting",
+    "signature": "deleteConversationsEmailsSummariesSetting(summarySettingId)",
+    "parameters": [
+      {
+        "name": "summarySettingId",
+        "type": "String",
+        "required": "true"
+      }
+    ],
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.AIStudioApi();\n\nlet summarySettingId = \"summarySettingId_example\"; // String | Summary setting id\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Delete an email summary setting.\napiInstance.deleteConversationsEmailsSummariesSetting(summarySettingId, opts)\n  .then(() => {\n    console.log(\"deleteConversationsEmailsSummariesSetting returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling deleteConversationsEmailsSummariesSetting\");\n    console.error(err);\n  });"
+  },
   "deleteconversationssummariessetting": {
     "operationId": "deleteconversationssummariessetting",
     "functionName": "deleteConversationsSummariesSetting",
@@ -159,6 +172,93 @@
     ],
     "return": "AgenticVirtualAgentEntityListing",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.VirtualAgentsApi();\n\nlet opts = { \n  \"name\": \"name_example\", // String | Filter by matching name - case insensitive.\n  \"nameContains\": \"nameContains_example\", // String | Filter by name contains - case insensitive.\n  \"status\": \"status_example\", // String | Filter by status.\n  \"sortBy\": \"dateModified\", // String | Sort by. Default value dateModified.\n  \"sortOrder\": \"desc\", // String | Sort Order. Default value desc.\n  \"pageNumber\": 1, // Number | Page number.\n  \"pageSize\": 25, // Number | Page size. The maximum page size is 100.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get all virtual agents.\napiInstance.getAgenticVirtualagents(opts)\n  .then((data) => {\n    console.log(`getAgenticVirtualagents success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getAgenticVirtualagents\");\n    console.error(err);\n  });"
+  },
+  "getconversationsallsummariessettings": {
+    "operationId": "getconversationsallsummariessettings",
+    "functionName": "getConversationsAllSummariesSettings",
+    "signature": "getConversationsAllSummariesSettings(pageNumber, pageSize, name, sortOrder, sortBy)",
+    "parameters": [
+      {
+        "name": "pageNumber",
+        "type": "Number",
+        "required": "false"
+      },
+      {
+        "name": "pageSize",
+        "type": "Number",
+        "required": "false"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "required": "false"
+      },
+      {
+        "name": "sortOrder",
+        "type": "String",
+        "required": "false"
+      },
+      {
+        "name": "sortBy",
+        "type": "String",
+        "required": "false"
+      }
+    ],
+    "return": "SummarySettingsList",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.AIStudioApi();\n\nlet opts = { \n  \"pageNumber\": 1, // Number | Page number.\n  \"pageSize\": 25, // Number | Page size. The maximum page size is 100.\n  \"name\": \"name_example\", // String | Filter by partially matching name - case insensitive.\n  \"sortOrder\": \"desc\", // String | Sort Order. Default value desc.\n  \"sortBy\": \"dateModified\", // String | Sort by. Default value dateModified.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get all email and live summary settings.\napiInstance.getConversationsAllSummariesSettings(opts)\n  .then((data) => {\n    console.log(`getConversationsAllSummariesSettings success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getConversationsAllSummariesSettings\");\n    console.error(err);\n  });"
+  },
+  "getconversationsemailssummariessetting": {
+    "operationId": "getconversationsemailssummariessetting",
+    "functionName": "getConversationsEmailsSummariesSetting",
+    "signature": "getConversationsEmailsSummariesSetting(summarySettingId)",
+    "parameters": [
+      {
+        "name": "summarySettingId",
+        "type": "String",
+        "required": "true"
+      }
+    ],
+    "return": "EmailSummarySetting",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.AIStudioApi();\n\nlet summarySettingId = \"summarySettingId_example\"; // String | Summary setting id\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Retrieve an email summary setting.\napiInstance.getConversationsEmailsSummariesSetting(summarySettingId, opts)\n  .then((data) => {\n    console.log(`getConversationsEmailsSummariesSetting success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getConversationsEmailsSummariesSetting\");\n    console.error(err);\n  });"
+  },
+  "getconversationsemailssummariessettings": {
+    "operationId": "getconversationsemailssummariessettings",
+    "functionName": "getConversationsEmailsSummariesSettings",
+    "signature": "getConversationsEmailsSummariesSettings(pageNumber, pageSize, name, sortOrder, language, sortBy)",
+    "parameters": [
+      {
+        "name": "pageNumber",
+        "type": "Number",
+        "required": "false"
+      },
+      {
+        "name": "pageSize",
+        "type": "Number",
+        "required": "false"
+      },
+      {
+        "name": "name",
+        "type": "String",
+        "required": "false"
+      },
+      {
+        "name": "sortOrder",
+        "type": "String",
+        "required": "false"
+      },
+      {
+        "name": "language",
+        "type": "String",
+        "required": "false"
+      },
+      {
+        "name": "sortBy",
+        "type": "String",
+        "required": "false"
+      }
+    ],
+    "return": "EmailSummarySettingEntityListing",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.AIStudioApi();\n\nlet opts = { \n  \"pageNumber\": 1, // Number | Page number.\n  \"pageSize\": 25, // Number | Page size. The maximum page size is 100.\n  \"name\": \"name_example\", // String | Filter by partially matching name - case insensitive.\n  \"sortOrder\": \"desc\", // String | Sort Order. Default value desc.\n  \"language\": \"language_example\", // String | Filter by matching language - case insensitive.\n  \"sortBy\": \"dateModified\", // String | Sort by. Default value dateModified.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get all email summary settings.\napiInstance.getConversationsEmailsSummariesSettings(opts)\n  .then((data) => {\n    console.log(`getConversationsEmailsSummariesSettings success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getConversationsEmailsSummariesSettings\");\n    console.error(err);\n  });"
   },
   "getconversationssummariessetting": {
     "operationId": "getconversationssummariessetting",
@@ -533,6 +633,33 @@
     "return": "AgenticVirtualAgent",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.VirtualAgentsApi();\n\nlet body = {}; // Object | \nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Create a virtual agent.\napiInstance.postAgenticVirtualagents(body, opts)\n  .then((data) => {\n    console.log(`postAgenticVirtualagents success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postAgenticVirtualagents\");\n    console.error(err);\n  });"
   },
+  "postconversationsemailssummariespreview": {
+    "operationId": "postconversationsemailssummariespreview",
+    "functionName": "postConversationsEmailsSummariesPreview",
+    "signature": "postConversationsEmailsSummariesPreview(body)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      }
+    ],
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.AIStudioApi();\n\nlet body = {}; // Object | \nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Trigger summary preview event generation.\napiInstance.postConversationsEmailsSummariesPreview(body, opts)\n  .then(() => {\n    console.log(\"postConversationsEmailsSummariesPreview returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postConversationsEmailsSummariesPreview\");\n    console.error(err);\n  });"
+  },
+  "postconversationsemailssummariessettings": {
+    "operationId": "postconversationsemailssummariessettings",
+    "functionName": "postConversationsEmailsSummariesSettings",
+    "signature": "postConversationsEmailsSummariesSettings(body)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      }
+    ],
+    "return": "EmailSummarySetting",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.AIStudioApi();\n\nlet body = {}; // Object | \nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Create an email summary setting.\napiInstance.postConversationsEmailsSummariesSettings(body, opts)\n  .then((data) => {\n    console.log(`postConversationsEmailsSummariesSettings success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postConversationsEmailsSummariesSettings\");\n    console.error(err);\n  });"
+  },
   "postconversationssummariespreview": {
     "operationId": "postconversationssummariespreview",
     "functionName": "postConversationsSummariesPreview",
@@ -701,6 +828,25 @@
     ],
     "return": "UploadUrlResponse",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.UploadsApi();\n\nlet body = {}; // Object | query\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Generate presigned URL for uploading a file content to generate guide\napiInstance.postGuidesUploads(body, opts)\n  .then((data) => {\n    console.log(`postGuidesUploads success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postGuidesUploads\");\n    console.error(err);\n  });"
+  },
+  "putconversationsemailssummariessetting": {
+    "operationId": "putconversationsemailssummariessetting",
+    "functionName": "putConversationsEmailsSummariesSetting",
+    "signature": "putConversationsEmailsSummariesSetting(summarySettingId, body)",
+    "parameters": [
+      {
+        "name": "summarySettingId",
+        "type": "String",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      }
+    ],
+    "return": "EmailSummarySetting",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.AIStudioApi();\n\nlet summarySettingId = \"summarySettingId_example\"; // String | Summary setting id\nlet body = {}; // Object | \nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Update an email summary setting.\napiInstance.putConversationsEmailsSummariesSetting(summarySettingId, body, opts)\n  .then((data) => {\n    console.log(`putConversationsEmailsSummariesSetting success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling putConversationsEmailsSummariesSetting\");\n    console.error(err);\n  });"
   },
   "putconversationssummariessetting": {
     "operationId": "putconversationssummariessetting",
@@ -6044,6 +6190,20 @@
     "return": "FlowEntityListing",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ArchitectApi();\n\nlet opts = { \n  \"type\": [\"type_example\"], // [String] | Type\n  \"pageNumber\": 1, // Number | Page number\n  \"pageSize\": 25, // Number | Page size\n  \"sortBy\": \"id\", // String | Sort by\n  \"sortOrder\": \"asc\", // String | Sort order\n  \"id\": [\"id_example\"], // [String] | ID. Deprecated, use GET /api/v2/flows/lookup with the ids parameter instead\n  \"name\": \"name_example\", // String | Name\n  \"description\": \"description_example\", // String | Description\n  \"nameOrDescription\": \"nameOrDescription_example\", // String | Name or description\n  \"publishVersionId\": \"publishVersionId_example\", // String | Publish version ID\n  \"editableBy\": \"editableBy_example\", // String | Editable by\n  \"lockedBy\": \"lockedBy_example\", // String | Locked by\n  \"lockedByClientId\": \"lockedByClientId_example\", // String | Locked by client ID\n  \"secure\": \"secure_example\", // String | Secure\n  \"deleted\": false, // Boolean | Include deleted\n  \"includeSchemas\": false, // Boolean | Include variable schemas\n  \"virtualAgentEnabled\": true, // Boolean | Include/exclude virtual agent flows\n  \"publishedAfter\": 2015-01-01T12:00:00-0600, 2015-01-01T18:00:00Z, 2015-01-01T12:00:00.000-0600, 2015-01-01T18:00:00.000Z, 2015-01-01, // String | Published after\n  \"publishedBefore\": 2015-01-01T12:00:00-0600, 2015-01-01T18:00:00Z, 2015-01-01T12:00:00.000-0600, 2015-01-01T18:00:00.000Z, 2015-01-01, // String | Published before\n  \"divisionId\": [\"divisionId_example\"], // [String] | division ID(s)\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get a pageable list of flows, filtered by query parameters\napiInstance.getFlows(opts)\n  .then((data) => {\n    console.log(`getFlows success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getFlows\");\n    console.error(err);\n  });"
   },
+  "getflowsbusinessprocessexecution": {
+    "operationId": "getflowsbusinessprocessexecution",
+    "functionName": "getFlowsBusinessprocessExecution",
+    "signature": "getFlowsBusinessprocessExecution(flowExecutionId)",
+    "parameters": [
+      {
+        "name": "flowExecutionId",
+        "type": "String",
+        "required": "true"
+      }
+    ],
+    "return": "BusinessProcessFlowExecution",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ArchitectApi();\n\nlet flowExecutionId = \"flowExecutionId_example\"; // String | flow execution ID\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the details of a business process flow execution.\napiInstance.getFlowsBusinessprocessExecution(flowExecutionId, opts)\n  .then((data) => {\n    console.log(`getFlowsBusinessprocessExecution success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getFlowsBusinessprocessExecution\");\n    console.error(err);\n  });"
+  },
   "getflowsdatatable": {
     "operationId": "getflowsdatatable",
     "functionName": "getFlowsDatatable",
@@ -7269,6 +7429,20 @@
     ],
     "return": "Flow",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ArchitectApi();\n\nlet flow = \"flow_example\"; // String | Flow ID\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Unlock flow\napiInstance.postFlowsActionsUnlock(flow, opts)\n  .then((data) => {\n    console.log(`postFlowsActionsUnlock success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postFlowsActionsUnlock\");\n    console.error(err);\n  });"
+  },
+  "postflowsbusinessprocessexecutions": {
+    "operationId": "postflowsbusinessprocessexecutions",
+    "functionName": "postFlowsBusinessprocessExecutions",
+    "signature": "postFlowsBusinessprocessExecutions(launchRequest)",
+    "parameters": [
+      {
+        "name": "launchRequest",
+        "type": "Object",
+        "required": "true"
+      }
+    ],
+    "return": "BusinessProcessFlowLaunchResponse",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ArchitectApi();\n\nlet launchRequest = {}; // Object | \nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Launch an instance of a business process flow.\napiInstance.postFlowsBusinessprocessExecutions(launchRequest, opts)\n  .then((data) => {\n    console.log(`postFlowsBusinessprocessExecutions success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postFlowsBusinessprocessExecutions\");\n    console.error(err);\n  });"
   },
   "postflowsdatatableexportjobs": {
     "operationId": "postflowsdatatableexportjobs",
@@ -9310,16 +9484,21 @@
   "getbillingcontract": {
     "operationId": "getbillingcontract",
     "functionName": "getBillingContract",
-    "signature": "getBillingContract(contractId)",
+    "signature": "getBillingContract(contractId, includeAiSubItemCharges)",
     "parameters": [
       {
         "name": "contractId",
         "type": "String",
         "required": "true"
+      },
+      {
+        "name": "includeAiSubItemCharges",
+        "type": "Boolean",
+        "required": "false"
       }
     ],
     "return": "BillingContract",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.BillingApi();\n\nlet contractId = \"contractId_example\"; // String | The contract number.\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get billing contract\napiInstance.getBillingContract(contractId, opts)\n  .then((data) => {\n    console.log(`getBillingContract success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getBillingContract\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.BillingApi();\n\nlet contractId = \"contractId_example\"; // String | The contract number.\nlet opts = { \n  \"includeAiSubItemCharges\": true, // Boolean | Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get billing contract\napiInstance.getBillingContract(contractId, opts)\n  .then((data) => {\n    console.log(`getBillingContract success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getBillingContract\");\n    console.error(err);\n  });"
   },
   "getbillingcontractbillingperiod": {
     "operationId": "getbillingcontractbillingperiod",
@@ -9508,6 +9687,25 @@
     ],
     "return": "TrusteeBillingOverview",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.BillingApi();\n\nlet trustorOrgId = \"trustorOrgId_example\"; // String | The organization ID of the trustor (customer) organization.\nlet opts = { \n  \"billingPeriodIndex\": 0, // Number | 0 for active period (overview data may change until period closes). 1 for prior completed billing period. 2 for two billing cycles prior, and so on.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the billing overview for an organization that is managed by a partner.\napiInstance.getBillingTrusteebillingoverviewTrustorOrgId(trustorOrgId, opts)\n  .then((data) => {\n    console.log(`getBillingTrusteebillingoverviewTrustorOrgId success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getBillingTrusteebillingoverviewTrustorOrgId\");\n    console.error(err);\n  });"
+  },
+  "postbillingvendorusageorganization": {
+    "operationId": "postbillingvendorusageorganization",
+    "functionName": "postBillingVendorusageOrganization",
+    "signature": "postBillingVendorusageOrganization(organizationId, body)",
+    "parameters": [
+      {
+        "name": "organizationId",
+        "type": "String",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "false"
+      }
+    ],
+    "return": "MeteredAppUsageCreate",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.BillingApi();\n\nlet organizationId = \"organizationId_example\"; // String | The ID of the customer organization to submit usage for.\nlet opts = { \n  \"body\": {}, // Object | App usage submission detail\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Submit metered app usage data.\napiInstance.postBillingVendorusageOrganization(organizationId, opts)\n  .then((data) => {\n    console.log(`postBillingVendorusageOrganization success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postBillingVendorusageOrganization\");\n    console.error(err);\n  });"
   },
   "deletebusinessrulesdecisiontable": {
     "operationId": "deletebusinessrulesdecisiontable",
@@ -14134,6 +14332,25 @@
     "return": "ConversationSummariesGetResponse",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ConversationsApi();\n\nlet conversationId = \"conversationId_example\"; // String | Conversation ID\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the summaries of the conversation.\napiInstance.getConversationSummaries(conversationId, opts)\n  .then((data) => {\n    console.log(`getConversationSummaries success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getConversationSummaries\");\n    console.error(err);\n  });"
   },
+  "getconversationsummary": {
+    "operationId": "getconversationsummary",
+    "functionName": "getConversationSummary",
+    "signature": "getConversationSummary(conversationId, summaryId)",
+    "parameters": [
+      {
+        "name": "conversationId",
+        "type": "String",
+        "required": "true"
+      },
+      {
+        "name": "summaryId",
+        "type": "String",
+        "required": "true"
+      }
+    ],
+    "return": "ConversationSummary",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ConversationsApi();\n\nlet conversationId = \"conversationId_example\"; // String | Conversation ID\nlet summaryId = \"summaryId_example\"; // String | Summary ID\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get a single conversation summary by ID.\napiInstance.getConversationSummary(conversationId, summaryId, opts)\n  .then((data) => {\n    console.log(`getConversationSummary success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getConversationSummary\");\n    console.error(err);\n  });"
+  },
   "getconversations": {
     "operationId": "getconversations",
     "functionName": "getConversations",
@@ -18087,6 +18304,25 @@
       }
     ],
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ConversationsApi();\n\nlet conversationId = \"conversationId_example\"; // String | conversationId\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Reconnect the user to the most recently disconnected customer on a fully disconnected email conversation\napiInstance.postConversationsEmailReconnect(conversationId, opts)\n  .then(() => {\n    console.log(\"postConversationsEmailReconnect returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postConversationsEmailReconnect\");\n    console.error(err);\n  });"
+  },
+  "postconversationsemailsummaries": {
+    "operationId": "postconversationsemailsummaries",
+    "functionName": "postConversationsEmailSummaries",
+    "signature": "postConversationsEmailSummaries(conversationId, body)",
+    "parameters": [
+      {
+        "name": "conversationId",
+        "type": "String",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "false"
+      }
+    ],
+    "return": "OnDemandEmailSummaryAcceptedResponse",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ConversationsApi();\n\nlet conversationId = \"conversationId_example\"; // String | Conversation ID\nlet opts = { \n  \"body\": {}, // Object | On-demand summary request\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Request an on-demand summary for an email conversation.\napiInstance.postConversationsEmailSummaries(conversationId, opts)\n  .then((data) => {\n    console.log(`postConversationsEmailSummaries success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postConversationsEmailSummaries\");\n    console.error(err);\n  });"
   },
   "postconversationsemails": {
     "operationId": "postconversationsemails",
@@ -28165,19 +28401,6 @@
     ],
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet schemaId = \"schemaId_example\"; // String | Schema ID\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Delete a schema\napiInstance.deleteJourneyExternaleventsSchema(schemaId, opts)\n  .then(() => {\n    console.log(\"deleteJourneyExternaleventsSchema returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling deleteJourneyExternaleventsSchema\");\n    console.error(err);\n  });"
   },
-  "deletejourneyoutcome": {
-    "operationId": "deletejourneyoutcome",
-    "functionName": "deleteJourneyOutcome",
-    "signature": "deleteJourneyOutcome(outcomeId)",
-    "parameters": [
-      {
-        "name": "outcomeId",
-        "type": "String",
-        "required": "true"
-      }
-    ],
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet outcomeId = \"outcomeId_example\"; // String | ID of the outcome.\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Deprecated. Delete an outcome.\napiInstance.deleteJourneyOutcome(outcomeId, opts)\n  .then(() => {\n    console.log(\"deleteJourneyOutcome returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling deleteJourneyOutcome\");\n    console.error(err);\n  });"
-  },
   "deletejourneyoutcomespredictor": {
     "operationId": "deletejourneyoutcomespredictor",
     "functionName": "deleteJourneyOutcomesPredictor",
@@ -28572,59 +28795,6 @@
     "return": "SchemaQuantityLimits",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get quantitative limits on schemas\napiInstance.getJourneyExternaleventsSchemasLimits(opts)\n  .then((data) => {\n    console.log(`getJourneyExternaleventsSchemasLimits success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getJourneyExternaleventsSchemasLimits\");\n    console.error(err);\n  });"
   },
-  "getjourneyoutcome": {
-    "operationId": "getjourneyoutcome",
-    "functionName": "getJourneyOutcome",
-    "signature": "getJourneyOutcome(outcomeId)",
-    "parameters": [
-      {
-        "name": "outcomeId",
-        "type": "String",
-        "required": "true"
-      }
-    ],
-    "return": "Outcome",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet outcomeId = \"outcomeId_example\"; // String | ID of the outcome.\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Deprecated. Retrieve a single outcome.\napiInstance.getJourneyOutcome(outcomeId, opts)\n  .then((data) => {\n    console.log(`getJourneyOutcome success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getJourneyOutcome\");\n    console.error(err);\n  });"
-  },
-  "getjourneyoutcomes": {
-    "operationId": "getjourneyoutcomes",
-    "functionName": "getJourneyOutcomes",
-    "signature": "getJourneyOutcomes(pageNumber, pageSize, sortBy, outcomeIds, queryFields, queryValue)",
-    "parameters": [
-      {
-        "name": "pageNumber",
-        "type": "Number",
-        "required": "false"
-      },
-      {
-        "name": "pageSize",
-        "type": "Number",
-        "required": "false"
-      },
-      {
-        "name": "sortBy",
-        "type": "String",
-        "required": "false"
-      },
-      {
-        "name": "outcomeIds",
-        "type": "[String]",
-        "required": "false"
-      },
-      {
-        "name": "queryFields",
-        "type": "[String]",
-        "required": "false"
-      },
-      {
-        "name": "queryValue",
-        "type": "String",
-        "required": "false"
-      }
-    ],
-    "return": "OutcomeListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet opts = { \n  \"pageNumber\": 1, // Number | Page number\n  \"pageSize\": 25, // Number | Page size\n  \"sortBy\": \"sortBy_example\", // String | Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).\n  \"outcomeIds\": [\"outcomeIds_example\"], // [String] | IDs of outcomes to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 20 outcomes are allowed per request.\n  \"queryFields\": [\"queryFields_example\"], // [String] | Outcome field(s) to query on. Requires 'queryValue' to also be set.\n  \"queryValue\": \"queryValue_example\", // String | Value to query on using fuzzy matching. Requires 'queryFields' to also be set.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Deprecated. Retrieve all outcomes.\napiInstance.getJourneyOutcomes(opts)\n  .then((data) => {\n    console.log(`getJourneyOutcomes success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getJourneyOutcomes\");\n    console.error(err);\n  });"
-  },
   "getjourneyoutcomesattributionsjob": {
     "operationId": "getjourneyoutcomesattributionsjob",
     "functionName": "getJourneyOutcomesAttributionsJob",
@@ -28735,7 +28905,7 @@
       }
     ],
     "return": "SegmentListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet opts = { \n  \"sortBy\": \"sortBy_example\", // String | Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).\n  \"pageSize\": 25, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"isActive\": true, // Boolean | Determines whether or not to show only active segments.\n  \"segmentIds\": [\"segmentIds_example\"], // [String] | IDs of segments to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 100 segments are allowed per request.\n  \"queryFields\": [\"queryFields_example\"], // [String] | Segment field(s) to query on. Requires 'queryValue' to also be set.\n  \"queryValue\": \"queryValue_example\", // String | Value to query on using fuzzy matching. Requires 'queryFields' to also be set.\n  \"displayNames\": [\"displayNames_example\"], // [String] | Display names of segments to return. Case-insensitive matching. Maximum of 5. Must not contain exact duplicates (case-sensitive). Use of this parameter is not compatible with pagination or sorting or querying or segmentIds.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Retrieve all segments.\napiInstance.getJourneySegments(opts)\n  .then((data) => {\n    console.log(`getJourneySegments success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getJourneySegments\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet opts = { \n  \"sortBy\": \"sortBy_example\", // String | Field(s) to sort by. The response can be sorted by any first level property on the Segment response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).\n  \"pageSize\": 25, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"isActive\": true, // Boolean | Determines whether or not to show only active segments.\n  \"segmentIds\": [\"segmentIds_example\"], // [String] | IDs of segments to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 100 segments are allowed per request.\n  \"queryFields\": [\"queryFields_example\"], // [String] | Segment field(s) to query on. Requires 'queryValue' to also be set.\n  \"queryValue\": \"queryValue_example\", // String | Value to query on using fuzzy matching. Requires 'queryFields' to also be set.\n  \"displayNames\": [\"displayNames_example\"], // [String] | Display names of segments to return. Case-insensitive matching. Maximum of 5. Must not contain exact duplicates (case-sensitive). Use of this parameter is not compatible with pagination or sorting or querying or segmentIds.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Retrieve all segments.\napiInstance.getJourneySegments(opts)\n  .then((data) => {\n    console.log(`getJourneySegments success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getJourneySegments\");\n    console.error(err);\n  });"
   },
   "getjourneysession": {
     "operationId": "getjourneysession",
@@ -29031,6 +29201,25 @@
     "return": "DataRange",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get details about the data available for journey queries including oldest and newest event dates\napiInstance.getJourneyViewsDataDetails(opts)\n  .then((data) => {\n    console.log(`getJourneyViewsDataDetails success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getJourneyViewsDataDetails\");\n    console.error(err);\n  });"
   },
+  "getjourneyviewseffortscores": {
+    "operationId": "getjourneyviewseffortscores",
+    "functionName": "getJourneyViewsEffortScores",
+    "signature": "getJourneyViewsEffortScores(days, band)",
+    "parameters": [
+      {
+        "name": "days",
+        "type": "Number",
+        "required": "false"
+      },
+      {
+        "name": "band",
+        "type": "String",
+        "required": "false"
+      }
+    ],
+    "return": "EffortScoreResponse",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet opts = { \n  \"days\": 30, // Number | Trailing window length, in days (window always includes today)\n  \"band\": \"All\", // String | Effort score band to filter by\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get effort score data\napiInstance.getJourneyViewsEffortScores(opts)\n  .then((data) => {\n    console.log(`getJourneyViewsEffortScores success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getJourneyViewsEffortScores\");\n    console.error(err);\n  });"
+  },
   "getjourneyviewseventdefinition": {
     "operationId": "getjourneyviewseventdefinition",
     "functionName": "getJourneyViewsEventdefinition",
@@ -29199,25 +29388,6 @@
     ],
     "return": "ExternalEventsConfiguration",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet configId = \"configId_example\"; // String | The ID of the external event configuration.\nlet opts = { \n  \"body\": {}, // Object | \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Update an external events configuration.\napiInstance.patchJourneyExternaleventsConfiguration(configId, opts)\n  .then((data) => {\n    console.log(`patchJourneyExternaleventsConfiguration success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling patchJourneyExternaleventsConfiguration\");\n    console.error(err);\n  });"
-  },
-  "patchjourneyoutcome": {
-    "operationId": "patchjourneyoutcome",
-    "functionName": "patchJourneyOutcome",
-    "signature": "patchJourneyOutcome(outcomeId, body)",
-    "parameters": [
-      {
-        "name": "outcomeId",
-        "type": "String",
-        "required": "true"
-      },
-      {
-        "name": "body",
-        "type": "Object",
-        "required": "false"
-      }
-    ],
-    "return": "Outcome",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet outcomeId = \"outcomeId_example\"; // String | ID of the outcome.\nlet opts = { \n  \"body\": {}, // Object | \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Deprecated. Update an outcome.\napiInstance.patchJourneyOutcome(outcomeId, opts)\n  .then((data) => {\n    console.log(`patchJourneyOutcome success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling patchJourneyOutcome\");\n    console.error(err);\n  });"
   },
   "patchjourneysegment": {
     "operationId": "patchjourneysegment",
@@ -29425,20 +29595,6 @@
     ],
     "return": "FlowPaths",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet opts = { \n  \"body\": {}, // Object | \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Query for flow paths.\napiInstance.postJourneyFlowsPathsQuery(opts)\n  .then((data) => {\n    console.log(`postJourneyFlowsPathsQuery success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postJourneyFlowsPathsQuery\");\n    console.error(err);\n  });"
-  },
-  "postjourneyoutcomes": {
-    "operationId": "postjourneyoutcomes",
-    "functionName": "postJourneyOutcomes",
-    "signature": "postJourneyOutcomes(body)",
-    "parameters": [
-      {
-        "name": "body",
-        "type": "Object",
-        "required": "false"
-      }
-    ],
-    "return": "Outcome",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.JourneyApi();\n\nlet opts = { \n  \"body\": {}, // Object | \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Deprecated. Create an outcome.\napiInstance.postJourneyOutcomes(opts)\n  .then((data) => {\n    console.log(`postJourneyOutcomes success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postJourneyOutcomes\");\n    console.error(err);\n  });"
   },
   "postjourneyoutcomesattributionsjobs": {
     "operationId": "postjourneyoutcomesattributionsjobs",
@@ -38212,6 +38368,20 @@
     "return": "ContactListTemplateEntityListing",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.OutboundApi();\n\nlet opts = { \n  \"pageSize\": 25, // Number | Page size. The max that will be returned is 100.\n  \"pageNumber\": 1, // Number | Page number\n  \"allowEmptyResult\": false, // Boolean | Whether to return an empty page when there are no results for that page\n  \"filterType\": \"Prefix\", // String | Filter type\n  \"name\": \"name_example\", // String | Name\n  \"timeZone\": \"timeZone_example\", // String | Filter by time zone\n  \"sortBy\": \"sortBy_example\", // String | Sort by\n  \"sortOrder\": \"a\", // String | Sort order\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Query a list of contact list templates\napiInstance.getOutboundContactlisttemplates(opts)\n  .then((data) => {\n    console.log(`getOutboundContactlisttemplates success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getOutboundContactlisttemplates\");\n    console.error(err);\n  });"
   },
+  "getoutbounddiagnosticscampaigncurrentstate": {
+    "operationId": "getoutbounddiagnosticscampaigncurrentstate",
+    "functionName": "getOutboundDiagnosticsCampaignCurrentstate",
+    "signature": "getOutboundDiagnosticsCampaignCurrentstate(campaignId)",
+    "parameters": [
+      {
+        "name": "campaignId",
+        "type": "String",
+        "required": "true"
+      }
+    ],
+    "return": "CampaignDiagnosticCurrentState",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.OutboundApi();\n\nlet campaignId = \"campaignId_example\"; // String | Campaign ID\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get current state for a campaign\napiInstance.getOutboundDiagnosticsCampaignCurrentstate(campaignId, opts)\n  .then((data) => {\n    console.log(`getOutboundDiagnosticsCampaignCurrentstate success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getOutboundDiagnosticsCampaignCurrentstate\");\n    console.error(err);\n  });"
+  },
   "getoutbounddiagnosticscampaignsummary": {
     "operationId": "getoutbounddiagnosticscampaignsummary",
     "functionName": "getOutboundDiagnosticsCampaignSummary",
@@ -39513,6 +39683,25 @@
     "return": "ContactListingResponse",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.OutboundApi();\n\nlet contactListId = \"contactListId_example\"; // String | Contact List ID\nlet body = {}; // Object | Contact search parameters.\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Query contacts from a contact list.\napiInstance.postOutboundContactlistContactsSearch(contactListId, body, opts)\n  .then((data) => {\n    console.log(`postOutboundContactlistContactsSearch success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postOutboundContactlistContactsSearch\");\n    console.error(err);\n  });"
   },
+  "postoutboundcontactlistcontactssearchcounts": {
+    "operationId": "postoutboundcontactlistcontactssearchcounts",
+    "functionName": "postOutboundContactlistContactsSearchCounts",
+    "signature": "postOutboundContactlistContactsSearchCounts(contactListId, body)",
+    "parameters": [
+      {
+        "name": "contactListId",
+        "type": "String",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      }
+    ],
+    "return": "ContactSearchCountResponse",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.OutboundApi();\n\nlet contactListId = \"contactListId_example\"; // String | Contact List ID\nlet body = {}; // Object | Contact count parameters.\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Count contacts from a contact list matching filter criteria.\napiInstance.postOutboundContactlistContactsSearchCounts(contactListId, body, opts)\n  .then((data) => {\n    console.log(`postOutboundContactlistContactsSearchCounts success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postOutboundContactlistContactsSearchCounts\");\n    console.error(err);\n  });"
+  },
   "postoutboundcontactlistexport": {
     "operationId": "postoutboundcontactlistexport",
     "functionName": "postOutboundContactlistExport",
@@ -39670,6 +39859,20 @@
       }
     ],
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.OutboundApi();\n\nlet conversationId = \"conversationId_example\"; // String | Conversation ID\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Add phone numbers to a Dialer DNC list.\napiInstance.postOutboundConversationDnc(conversationId, opts)\n  .then(() => {\n    console.log(\"postOutboundConversationDnc returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postOutboundConversationDnc\");\n    console.error(err);\n  });"
+  },
+  "postoutbounddiagnosticscampaignscurrentstatebulk": {
+    "operationId": "postoutbounddiagnosticscampaignscurrentstatebulk",
+    "functionName": "postOutboundDiagnosticsCampaignsCurrentstateBulk",
+    "signature": "postOutboundDiagnosticsCampaignsCurrentstateBulk(body)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      }
+    ],
+    "return": "CampaignDiagnosticCurrentStateEntityListing",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.OutboundApi();\n\nlet body = {}; // Object | Campaign IDs to retrieve diagnostic state for.\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get current state for multiple campaigns\napiInstance.postOutboundDiagnosticsCampaignsCurrentstateBulk(body, opts)\n  .then((data) => {\n    console.log(`postOutboundDiagnosticsCampaignsCurrentstateBulk success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postOutboundDiagnosticsCampaignsCurrentstateBulk\");\n    console.error(err);\n  });"
   },
   "postoutbounddigitalrulesets": {
     "operationId": "postoutbounddigitalrulesets",
@@ -41602,7 +41805,7 @@
   "getqualityforms": {
     "operationId": "getqualityforms",
     "functionName": "getQualityForms",
-    "signature": "getQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)",
+    "signature": "getQualityForms(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)",
     "parameters": [
       {
         "name": "pageSize",
@@ -41643,10 +41846,15 @@
         "name": "sortOrder",
         "type": "String",
         "required": "false"
+      },
+      {
+        "name": "evaluationFormType",
+        "type": "String",
+        "required": "false"
       }
     ],
     "return": "EvaluationFormResponseEntityListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet opts = { \n  \"pageSize\": 25, // Number | The total page size requested\n  \"pageNumber\": 1, // Number | The page number requested\n  \"sortBy\": \"sortBy_example\", // String | variable name requested to sort by\n  \"nextPage\": \"nextPage_example\", // String | next page token\n  \"previousPage\": \"previousPage_example\", // String | Previous page token\n  \"expand\": \"expand_example\", // String | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions\n  \"name\": \"name_example\", // String | Name\n  \"sortOrder\": \"sortOrder_example\", // String | Order to sort results, either asc or desc\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the list of evaluation forms. If you set expand=publishHistory, then you will be able to get published versions for each corresponding evaluation form.\napiInstance.getQualityForms(opts)\n  .then((data) => {\n    console.log(`getQualityForms success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityForms\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet opts = { \n  \"pageSize\": 25, // Number | The total page size requested\n  \"pageNumber\": 1, // Number | The page number requested\n  \"sortBy\": \"sortBy_example\", // String | variable name requested to sort by\n  \"nextPage\": \"nextPage_example\", // String | next page token\n  \"previousPage\": \"previousPage_example\", // String | Previous page token\n  \"expand\": \"expand_example\", // String | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions\n  \"name\": \"name_example\", // String | Name\n  \"sortOrder\": \"sortOrder_example\", // String | Order to sort results, either asc or desc\n  \"evaluationFormType\": \"evaluationFormType_example\", // String | Return only forms of this type.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the list of evaluation forms. If you set expand=publishHistory, then you will be able to get published versions for each corresponding evaluation form.\napiInstance.getQualityForms(opts)\n  .then((data) => {\n    console.log(`getQualityForms success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityForms\");\n    console.error(err);\n  });"
   },
   "getqualityformsevaluation": {
     "operationId": "getqualityformsevaluation",
@@ -41694,7 +41902,7 @@
   "getqualityformsevaluations": {
     "operationId": "getqualityformsevaluations",
     "functionName": "getQualityFormsEvaluations",
-    "signature": "getQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder)",
+    "signature": "getQualityFormsEvaluations(pageSize, pageNumber, sortBy, nextPage, previousPage, expand, name, sortOrder, evaluationFormType)",
     "parameters": [
       {
         "name": "pageSize",
@@ -41735,10 +41943,15 @@
         "name": "sortOrder",
         "type": "String",
         "required": "false"
+      },
+      {
+        "name": "evaluationFormType",
+        "type": "String",
+        "required": "false"
       }
     ],
     "return": "EvaluationFormResponseEntityListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet opts = { \n  \"pageSize\": 25, // Number | The total page size requested\n  \"pageNumber\": 1, // Number | The page number requested\n  \"sortBy\": \"sortBy_example\", // String | variable name requested to sort by\n  \"nextPage\": \"nextPage_example\", // String | next page token\n  \"previousPage\": \"previousPage_example\", // String | Previous page token\n  \"expand\": \"expand_example\", // String | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions\n  \"name\": \"name_example\", // String | Name\n  \"sortOrder\": \"sortOrder_example\", // String | Order to sort results, either asc or desc\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the list of evaluation forms\napiInstance.getQualityFormsEvaluations(opts)\n  .then((data) => {\n    console.log(`getQualityFormsEvaluations success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityFormsEvaluations\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet opts = { \n  \"pageSize\": 25, // Number | The total page size requested\n  \"pageNumber\": 1, // Number | The page number requested\n  \"sortBy\": \"sortBy_example\", // String | variable name requested to sort by\n  \"nextPage\": \"nextPage_example\", // String | next page token\n  \"previousPage\": \"previousPage_example\", // String | Previous page token\n  \"expand\": \"expand_example\", // String | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions\n  \"name\": \"name_example\", // String | Name\n  \"sortOrder\": \"sortOrder_example\", // String | Order to sort results, either asc or desc\n  \"evaluationFormType\": \"evaluationFormType_example\", // String | Return only forms of this type.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the list of evaluation forms\napiInstance.getQualityFormsEvaluations(opts)\n  .then((data) => {\n    console.log(`getQualityFormsEvaluations success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityFormsEvaluations\");\n    console.error(err);\n  });"
   },
   "getqualityformsevaluationsbulk": {
     "operationId": "getqualityformsevaluationsbulk",
@@ -41943,7 +42156,7 @@
   "getqualitypublishedforms": {
     "operationId": "getqualitypublishedforms",
     "functionName": "getQualityPublishedforms",
-    "signature": "getQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext)",
+    "signature": "getQualityPublishedforms(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)",
     "parameters": [
       {
         "name": "pageSize",
@@ -41964,10 +42177,15 @@
         "name": "onlyLatestPerContext",
         "type": "Boolean",
         "required": "false"
+      },
+      {
+        "name": "evaluationFormType",
+        "type": "String",
+        "required": "false"
       }
     ],
     "return": "EvaluationFormResponseEntityListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet opts = { \n  \"pageSize\": 25, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"name\": \"name_example\", // String | Name\n  \"onlyLatestPerContext\": false, // Boolean | onlyLatestPerContext\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the published evaluation forms.\napiInstance.getQualityPublishedforms(opts)\n  .then((data) => {\n    console.log(`getQualityPublishedforms success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityPublishedforms\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet opts = { \n  \"pageSize\": 25, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"name\": \"name_example\", // String | Name\n  \"onlyLatestPerContext\": false, // Boolean | onlyLatestPerContext\n  \"evaluationFormType\": \"evaluationFormType_example\", // String | Return only forms of this type.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the published evaluation forms.\napiInstance.getQualityPublishedforms(opts)\n  .then((data) => {\n    console.log(`getQualityPublishedforms success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityPublishedforms\");\n    console.error(err);\n  });"
   },
   "getqualitypublishedformsevaluation": {
     "operationId": "getqualitypublishedformsevaluation",
@@ -41986,7 +42204,7 @@
   "getqualitypublishedformsevaluations": {
     "operationId": "getqualitypublishedformsevaluations",
     "functionName": "getQualityPublishedformsEvaluations",
-    "signature": "getQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext)",
+    "signature": "getQualityPublishedformsEvaluations(pageSize, pageNumber, name, onlyLatestPerContext, evaluationFormType)",
     "parameters": [
       {
         "name": "pageSize",
@@ -42007,10 +42225,15 @@
         "name": "onlyLatestPerContext",
         "type": "Boolean",
         "required": "false"
+      },
+      {
+        "name": "evaluationFormType",
+        "type": "String",
+        "required": "false"
       }
     ],
     "return": "EvaluationFormResponseEntityListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet opts = { \n  \"pageSize\": 25, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"name\": \"name_example\", // String | Name\n  \"onlyLatestPerContext\": false, // Boolean | onlyLatestPerContext\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the published evaluation forms.\napiInstance.getQualityPublishedformsEvaluations(opts)\n  .then((data) => {\n    console.log(`getQualityPublishedformsEvaluations success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityPublishedformsEvaluations\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet opts = { \n  \"pageSize\": 25, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"name\": \"name_example\", // String | Name\n  \"onlyLatestPerContext\": false, // Boolean | onlyLatestPerContext\n  \"evaluationFormType\": \"evaluationFormType_example\", // String | Return only forms of this type.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the published evaluation forms.\napiInstance.getQualityPublishedformsEvaluations(opts)\n  .then((data) => {\n    console.log(`getQualityPublishedformsEvaluations success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityPublishedformsEvaluations\");\n    console.error(err);\n  });"
   },
   "getqualitypublishedformsevaluationsdivisionview": {
     "operationId": "getqualitypublishedformsevaluationsdivisionview",
@@ -42029,7 +42252,7 @@
   "getqualitypublishedformsevaluationsdivisionviews": {
     "operationId": "getqualitypublishedformsevaluationsdivisionviews",
     "functionName": "getQualityPublishedformsEvaluationsDivisionviews",
-    "signature": "getQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, divisionId)",
+    "signature": "getQualityPublishedformsEvaluationsDivisionviews(id, pageSize, pageNumber, name, evaluationFormType, divisionId)",
     "parameters": [
       {
         "name": "id",
@@ -42052,13 +42275,18 @@
         "required": "false"
       },
       {
+        "name": "evaluationFormType",
+        "type": "String",
+        "required": "false"
+      },
+      {
         "name": "divisionId",
         "type": "String",
         "required": "false"
       }
     ],
     "return": "EvaluationFormDivisionViewListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet id = [\"id_example\"]; // [String] | A comma-delimited list of valid, published evaluation form ids\nlet opts = { \n  \"pageSize\": 25, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"name\": \"name_example\", // String | Name\n  \"divisionId\": \"divisionId_example\", // String | divisionId\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the published evaluation forms across any division.\napiInstance.getQualityPublishedformsEvaluationsDivisionviews(id, opts)\n  .then((data) => {\n    console.log(`getQualityPublishedformsEvaluationsDivisionviews success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityPublishedformsEvaluationsDivisionviews\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.QualityApi();\n\nlet id = [\"id_example\"]; // [String] | A comma-delimited list of valid, published evaluation form ids\nlet opts = { \n  \"pageSize\": 25, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"name\": \"name_example\", // String | Name\n  \"evaluationFormType\": \"evaluationFormType_example\", // String | Return only forms of this type.\n  \"divisionId\": \"divisionId_example\", // String | divisionId\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the published evaluation forms across any division.\napiInstance.getQualityPublishedformsEvaluationsDivisionviews(id, opts)\n  .then((data) => {\n    console.log(`getQualityPublishedformsEvaluationsDivisionviews success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getQualityPublishedformsEvaluationsDivisionviews\");\n    console.error(err);\n  });"
   },
   "getqualitypublishedformssurvey": {
     "operationId": "getqualitypublishedformssurvey",

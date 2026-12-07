@@ -5,7 +5,7 @@ class JourneyApi {
 	/**
 	 * Journey service.
 	 * @module purecloud-platform-client-v2/api/JourneyApi
-	 * @version 267.1.0
+	 * @version 268.0.0
 	 */
 
 	/**
@@ -160,37 +160,6 @@ class JourneyApi {
 			'/api/v2/journey/externalevents/schemas/{schemaId}', 
 			'DELETE', 
 			{ 'schemaId': schemaId },
-			{  },
-			{  },
-			{  },
-			null, 
-			['PureCloud OAuth'], 
-			['application/json'],
-			['application/json'],
-			opts['customHeaders']
-		);
-	}
-
-	/**
-	 * Deprecated. Delete an outcome.
-	 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-	 * @param {String} outcomeId ID of the outcome.
-	 * @param {Object} opts Optional parameters
-	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * @deprecated
-	 */
-	deleteJourneyOutcome(outcomeId, opts) { 
-		opts = opts || {};
-		
-		// verify the required parameter 'outcomeId' is set
-		if (outcomeId === undefined || outcomeId === null || outcomeId === '') {
-			throw 'Missing the required parameter "outcomeId" when calling deleteJourneyOutcome';
-		}
-
-		return this.apiClient.callApi(
-			'/api/v2/journey/outcomes/{outcomeId}', 
-			'DELETE', 
-			{ 'outcomeId': outcomeId },
 			{  },
 			{  },
 			{  },
@@ -995,69 +964,6 @@ class JourneyApi {
 	}
 
 	/**
-	 * Deprecated. Retrieve a single outcome.
-	 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-	 * @param {String} outcomeId ID of the outcome.
-	 * @param {Object} opts Optional parameters
-	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * @deprecated
-	 */
-	getJourneyOutcome(outcomeId, opts) { 
-		opts = opts || {};
-		
-		// verify the required parameter 'outcomeId' is set
-		if (outcomeId === undefined || outcomeId === null || outcomeId === '') {
-			throw 'Missing the required parameter "outcomeId" when calling getJourneyOutcome';
-		}
-
-		return this.apiClient.callApi(
-			'/api/v2/journey/outcomes/{outcomeId}', 
-			'GET', 
-			{ 'outcomeId': outcomeId },
-			{  },
-			{  },
-			{  },
-			null, 
-			['PureCloud OAuth'], 
-			['application/json'],
-			['application/json'],
-			opts['customHeaders']
-		);
-	}
-
-	/**
-	 * Deprecated. Retrieve all outcomes.
-	 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-	 * @param {Object} opts Optional parameters
-	 * @param {Number} opts.pageNumber Page number (default to 1)
-	 * @param {Number} opts.pageSize Page size (default to 25)
-	 * @param {String} opts.sortBy Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).
-	 * @param {Array.<String>} opts.outcomeIds IDs of outcomes to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 20 outcomes are allowed per request.
-	 * @param {Array.<String>} opts.queryFields Outcome field(s) to query on. Requires 'queryValue' to also be set.
-	 * @param {String} opts.queryValue Value to query on using fuzzy matching. Requires 'queryFields' to also be set.
-	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * @deprecated
-	 */
-	getJourneyOutcomes(opts) { 
-		opts = opts || {};
-		
-
-		return this.apiClient.callApi(
-			'/api/v2/journey/outcomes', 
-			'GET', 
-			{  },
-			{ 'pageNumber': opts['pageNumber'],'pageSize': opts['pageSize'],'sortBy': opts['sortBy'],'outcomeIds': this.apiClient.buildCollectionParam(opts['outcomeIds'], 'multi'),'queryFields': this.apiClient.buildCollectionParam(opts['queryFields'], 'multi'),'queryValue': opts['queryValue'] },
-			{  },
-			{  },
-			null, 
-			['PureCloud OAuth'], 
-			['application/json'],
-			['application/json'],
-			opts['customHeaders']
-		);
-	}
-
-	/**
 	 * Deprecated. Get job status.
 	 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
 	 * @param {String} jobId ID of the job.
@@ -1212,7 +1118,7 @@ class JourneyApi {
 	 * Retrieve all segments.
 	 * 
 	 * @param {Object} opts Optional parameters
-	 * @param {String} opts.sortBy Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).
+	 * @param {String} opts.sortBy Field(s) to sort by. The response can be sorted by any first level property on the Segment response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).
 	 * @param {Number} opts.pageSize Page size (default to 25)
 	 * @param {Number} opts.pageNumber Page number (default to 1)
 	 * @param {Boolean} opts.isActive Determines whether or not to show only active segments.
@@ -1731,6 +1637,33 @@ class JourneyApi {
 	}
 
 	/**
+	 * Get effort score data
+	 * 
+	 * @param {Object} opts Optional parameters
+	 * @param {Object} opts.days Trailing window length, in days (window always includes today) (default to 30)
+	 * @param {Object} opts.band Effort score band to filter by (default to All)
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	getJourneyViewsEffortScores(opts) { 
+		opts = opts || {};
+		
+
+		return this.apiClient.callApi(
+			'/api/v2/journey/views/effort/scores', 
+			'GET', 
+			{  },
+			{ 'days': opts['days'],'band': opts['band'] },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
 	 * Get an Event Definition
 	 * 
 	 * @param {String} eventDefinitionId Event Definition ID
@@ -2002,38 +1935,6 @@ class JourneyApi {
 			'/api/v2/journey/externalevents/configurations/{configId}', 
 			'PATCH', 
 			{ 'configId': configId },
-			{  },
-			{  },
-			{  },
-			opts['body'], 
-			['PureCloud OAuth'], 
-			['application/json'],
-			['application/json'],
-			opts['customHeaders']
-		);
-	}
-
-	/**
-	 * Deprecated. Update an outcome.
-	 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-	 * @param {String} outcomeId ID of the outcome.
-	 * @param {Object} opts Optional parameters
-	 * @param {Object} opts.body 
-	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * @deprecated
-	 */
-	patchJourneyOutcome(outcomeId, opts) { 
-		opts = opts || {};
-		
-		// verify the required parameter 'outcomeId' is set
-		if (outcomeId === undefined || outcomeId === null || outcomeId === '') {
-			throw 'Missing the required parameter "outcomeId" when calling patchJourneyOutcome';
-		}
-
-		return this.apiClient.callApi(
-			'/api/v2/journey/outcomes/{outcomeId}', 
-			'PATCH', 
-			{ 'outcomeId': outcomeId },
 			{  },
 			{  },
 			{  },
@@ -2492,33 +2393,6 @@ class JourneyApi {
 
 		return this.apiClient.callApi(
 			'/api/v2/journey/flows/paths/query', 
-			'POST', 
-			{  },
-			{  },
-			{  },
-			{  },
-			opts['body'], 
-			['PureCloud OAuth'], 
-			['application/json'],
-			['application/json'],
-			opts['customHeaders']
-		);
-	}
-
-	/**
-	 * Deprecated. Create an outcome.
-	 * Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-	 * @param {Object} opts Optional parameters
-	 * @param {Object} opts.body 
-	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * @deprecated
-	 */
-	postJourneyOutcomes(opts) { 
-		opts = opts || {};
-		
-
-		return this.apiClient.callApi(
-			'/api/v2/journey/outcomes', 
 			'POST', 
 			{  },
 			{  },

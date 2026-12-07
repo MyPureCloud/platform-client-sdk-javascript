@@ -7,6 +7,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 [**deleteAgenticVirtualagentJobs**](AIStudioApi#deleteAgenticVirtualagentJobs) | **DELETE** /api/v2/agentic/virtualagents/{virtualAgentId}/jobs | Start the deletion of a virtualAgent.
+[**deleteConversationsEmailsSummariesSetting**](AIStudioApi#deleteConversationsEmailsSummariesSetting) | **DELETE** /api/v2/conversations/emails/summaries/settings/{summarySettingId} | Delete an email summary setting.
 [**deleteConversationsSummariesSetting**](AIStudioApi#deleteConversationsSummariesSetting) | **DELETE** /api/v2/conversations/summaries/settings/{summarySettingId} | Delete a summary setting.
 [**deleteGuideJobs**](AIStudioApi#deleteGuideJobs) | **DELETE** /api/v2/guides/{guideId}/jobs | Start the deletion of a guide.
 [**getAgenticVirtualagent**](AIStudioApi#getAgenticVirtualagent) | **GET** /api/v2/agentic/virtualagents/{virtualAgentId} | Get virtual agent.
@@ -14,6 +15,9 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**getAgenticVirtualagentVersion**](AIStudioApi#getAgenticVirtualagentVersion) | **GET** /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId} | Get a virtual agent version.
 [**getAgenticVirtualagentVersionJob**](AIStudioApi#getAgenticVirtualagentVersionJob) | **GET** /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs/{jobId} | Get the status of the publishing job for this virtual agent version.
 [**getAgenticVirtualagents**](AIStudioApi#getAgenticVirtualagents) | **GET** /api/v2/agentic/virtualagents | Get all virtual agents.
+[**getConversationsAllSummariesSettings**](AIStudioApi#getConversationsAllSummariesSettings) | **GET** /api/v2/conversations/all/summaries/settings | Get all email and live summary settings.
+[**getConversationsEmailsSummariesSetting**](AIStudioApi#getConversationsEmailsSummariesSetting) | **GET** /api/v2/conversations/emails/summaries/settings/{summarySettingId} | Retrieve an email summary setting.
+[**getConversationsEmailsSummariesSettings**](AIStudioApi#getConversationsEmailsSummariesSettings) | **GET** /api/v2/conversations/emails/summaries/settings | Get all email summary settings.
 [**getConversationsSummariesSetting**](AIStudioApi#getConversationsSummariesSetting) | **GET** /api/v2/conversations/summaries/settings/{summarySettingId} | Receive a summary setting.
 [**getConversationsSummariesSettings**](AIStudioApi#getConversationsSummariesSettings) | **GET** /api/v2/conversations/summaries/settings | Get all summary settings.
 [**getGuide**](AIStudioApi#getGuide) | **GET** /api/v2/guides/{guideId} | Get guide.
@@ -31,6 +35,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**postAgenticVirtualagentVersionJobs**](AIStudioApi#postAgenticVirtualagentVersionJobs) | **POST** /api/v2/agentic/virtualagents/{virtualAgentId}/versions/{versionId}/jobs | Start the publishing of a virtual agent version.
 [**postAgenticVirtualagentVersions**](AIStudioApi#postAgenticVirtualagentVersions) | **POST** /api/v2/agentic/virtualagents/{virtualAgentId}/versions | Create a virtual agent version.
 [**postAgenticVirtualagents**](AIStudioApi#postAgenticVirtualagents) | **POST** /api/v2/agentic/virtualagents | Create a virtual agent.
+[**postConversationsEmailsSummariesPreview**](AIStudioApi#postConversationsEmailsSummariesPreview) | **POST** /api/v2/conversations/emails/summaries/preview | Trigger summary preview event generation.
+[**postConversationsEmailsSummariesSettings**](AIStudioApi#postConversationsEmailsSummariesSettings) | **POST** /api/v2/conversations/emails/summaries/settings | Create an email summary setting.
 [**postConversationsSummariesPreview**](AIStudioApi#postConversationsSummariesPreview) | **POST** /api/v2/conversations/summaries/preview | Trigger summary preview event generation.
 [**postConversationsSummariesSettings**](AIStudioApi#postConversationsSummariesSettings) | **POST** /api/v2/conversations/summaries/settings | Create a summary setting.
 [**postGuideSessionTurns**](AIStudioApi#postGuideSessionTurns) | **POST** /api/v2/guides/{guideId}/sessions/{guideSessionId}/turns | Add a turn to a guide session.
@@ -41,6 +47,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**postGuidesTranscriptsDiscovery**](AIStudioApi#postGuidesTranscriptsDiscovery) | **POST** /api/v2/guides/transcripts/discovery | Create a discovery job.
 [**postGuidesTranscriptsSnapshotGenerate**](AIStudioApi#postGuidesTranscriptsSnapshotGenerate) | **POST** /api/v2/guides/transcripts/snapshots/{snapshotId}/generate | Create a guide generation job.
 [**postGuidesUploads**](AIStudioApi#postGuidesUploads) | **POST** /api/v2/guides/uploads | Generate presigned URL for uploading a file content to generate guide
+[**putConversationsEmailsSummariesSetting**](AIStudioApi#putConversationsEmailsSummariesSetting) | **PUT** /api/v2/conversations/emails/summaries/settings/{summarySettingId} | Update an email summary setting.
 [**putConversationsSummariesSetting**](AIStudioApi#putConversationsSummariesSetting) | **PUT** /api/v2/conversations/summaries/settings/{summarySettingId} | Update a summary setting.
 
 
@@ -100,6 +107,63 @@ apiInstance.deleteAgenticVirtualagentJobs(virtualAgentId, opts)
 ### Return type
 
 **AgenticVirtualAgentJob**
+
+
+## deleteConversationsEmailsSummariesSetting
+
+> void deleteConversationsEmailsSummariesSetting(summarySettingId, opts)
+
+
+DELETE /api/v2/conversations/emails/summaries/settings/{summarySettingId}
+
+Delete an email summary setting.
+
+Requires ALL permissions:
+
+* aiStudio:summaryConfig:delete
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.AIStudioApi();
+
+let summarySettingId = "summarySettingId_example"; // String | Summary setting id
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.deleteConversationsEmailsSummariesSetting(summarySettingId, opts)
+  .then(() => {
+    console.log('deleteConversationsEmailsSummariesSetting returned successfully.');
+  })
+  .catch((err) => {
+    console.log('There was a failure calling deleteConversationsEmailsSummariesSetting');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **summarySettingId** | **String** | Summary setting id |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+void (no response body)
 
 
 ## deleteConversationsSummariesSetting
@@ -519,6 +583,195 @@ apiInstance.getAgenticVirtualagents(opts)
 ### Return type
 
 **AgenticVirtualAgentEntityListing**
+
+
+## getConversationsAllSummariesSettings
+
+> SummarySettingsList getConversationsAllSummariesSettings(opts)
+
+
+GET /api/v2/conversations/all/summaries/settings
+
+Get all email and live summary settings.
+
+Requires ALL permissions:
+
+* aiStudio:summaryConfig:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.AIStudioApi();
+
+let opts = { 
+  'pageNumber': 1, // Number | Page number.
+  'pageSize': 25, // Number | Page size. The maximum page size is 100.
+  'name': "name_example", // String | Filter by partially matching name - case insensitive.
+  'sortOrder': "desc", // String | Sort Order. Default value desc.
+  'sortBy': "dateModified", // String | Sort by. Default value dateModified.
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getConversationsAllSummariesSettings(opts)
+  .then((data) => {
+    console.log(`getConversationsAllSummariesSettings success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getConversationsAllSummariesSettings');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **pageNumber** | **Number** | Page number. | [optional] [default to 1] |
+ **pageSize** | **Number** | Page size. The maximum page size is 100. | [optional] [default to 25] |
+ **name** | **String** | Filter by partially matching name - case insensitive. | [optional]  |
+ **sortOrder** | **String** | Sort Order. Default value desc. | [optional] [default to desc]<br />**Values**: asc, desc |
+ **sortBy** | **String** | Sort by. Default value dateModified. | [optional] [default to dateModified]<br />**Values**: dateModified, name, interactionType |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**SummarySettingsList**
+
+
+## getConversationsEmailsSummariesSetting
+
+> EmailSummarySetting getConversationsEmailsSummariesSetting(summarySettingId, opts)
+
+
+GET /api/v2/conversations/emails/summaries/settings/{summarySettingId}
+
+Retrieve an email summary setting.
+
+Requires ALL permissions:
+
+* aiStudio:summaryConfig:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.AIStudioApi();
+
+let summarySettingId = "summarySettingId_example"; // String | Summary setting id
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getConversationsEmailsSummariesSetting(summarySettingId, opts)
+  .then((data) => {
+    console.log(`getConversationsEmailsSummariesSetting success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getConversationsEmailsSummariesSetting');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **summarySettingId** | **String** | Summary setting id |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**EmailSummarySetting**
+
+
+## getConversationsEmailsSummariesSettings
+
+> EmailSummarySettingEntityListing getConversationsEmailsSummariesSettings(opts)
+
+
+GET /api/v2/conversations/emails/summaries/settings
+
+Get all email summary settings.
+
+Requires ALL permissions:
+
+* aiStudio:summaryConfig:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.AIStudioApi();
+
+let opts = { 
+  'pageNumber': 1, // Number | Page number.
+  'pageSize': 25, // Number | Page size. The maximum page size is 100.
+  'name': "name_example", // String | Filter by partially matching name - case insensitive.
+  'sortOrder': "desc", // String | Sort Order. Default value desc.
+  'language': "language_example", // String | Filter by matching language - case insensitive.
+  'sortBy': "dateModified", // String | Sort by. Default value dateModified.
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getConversationsEmailsSummariesSettings(opts)
+  .then((data) => {
+    console.log(`getConversationsEmailsSummariesSettings success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getConversationsEmailsSummariesSettings');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **pageNumber** | **Number** | Page number. | [optional] [default to 1] |
+ **pageSize** | **Number** | Page size. The maximum page size is 100. | [optional] [default to 25] |
+ **name** | **String** | Filter by partially matching name - case insensitive. | [optional]  |
+ **sortOrder** | **String** | Sort Order. Default value desc. | [optional] [default to desc]<br />**Values**: asc, desc |
+ **language** | **String** | Filter by matching language - case insensitive. | [optional]  |
+ **sortBy** | **String** | Sort by. Default value dateModified. | [optional] [default to dateModified]<br />**Values**: dateModified, name |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**EmailSummarySettingEntityListing**
 
 
 ## getConversationsSummariesSetting
@@ -1548,6 +1801,120 @@ apiInstance.postAgenticVirtualagents(body, opts)
 **AgenticVirtualAgent**
 
 
+## postConversationsEmailsSummariesPreview
+
+> void postConversationsEmailsSummariesPreview(body, opts)
+
+
+POST /api/v2/conversations/emails/summaries/preview
+
+Trigger summary preview event generation.
+
+Requires ALL permissions:
+
+* aiStudio:summaryPreview:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.AIStudioApi();
+
+let body = {}; // Object | 
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postConversationsEmailsSummariesPreview(body, opts)
+  .then(() => {
+    console.log('postConversationsEmailsSummariesPreview returned successfully.');
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postConversationsEmailsSummariesPreview');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **body** | **Object** |  |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+void (no response body)
+
+
+## postConversationsEmailsSummariesSettings
+
+> EmailSummarySetting postConversationsEmailsSummariesSettings(body, opts)
+
+
+POST /api/v2/conversations/emails/summaries/settings
+
+Create an email summary setting.
+
+Requires ALL permissions:
+
+* aiStudio:summaryConfig:add
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.AIStudioApi();
+
+let body = {}; // Object | 
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postConversationsEmailsSummariesSettings(body, opts)
+  .then((data) => {
+    console.log(`postConversationsEmailsSummariesSettings success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postConversationsEmailsSummariesSettings');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **body** | **Object** |  |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**EmailSummarySetting**
+
+
 ## postConversationsSummariesPreview
 
 > void postConversationsSummariesPreview(body, opts)
@@ -2132,6 +2499,65 @@ apiInstance.postGuidesUploads(body, opts)
 **UploadUrlResponse**
 
 
+## putConversationsEmailsSummariesSetting
+
+> EmailSummarySetting putConversationsEmailsSummariesSetting(summarySettingId, body, opts)
+
+
+PUT /api/v2/conversations/emails/summaries/settings/{summarySettingId}
+
+Update an email summary setting.
+
+Requires ALL permissions:
+
+* aiStudio:summaryConfig:edit
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.AIStudioApi();
+
+let summarySettingId = "summarySettingId_example"; // String | Summary setting id
+let body = {}; // Object | 
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.putConversationsEmailsSummariesSetting(summarySettingId, body, opts)
+  .then((data) => {
+    console.log(`putConversationsEmailsSummariesSetting success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling putConversationsEmailsSummariesSetting');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **summarySettingId** | **String** | Summary setting id |  |
+ **body** | **Object** |  |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**EmailSummarySetting**
+
+
 ## putConversationsSummariesSetting
 
 > SummarySetting putConversationsSummariesSetting(summarySettingId, body, opts)
@@ -2191,4 +2617,4 @@ apiInstance.putConversationsSummariesSetting(summarySettingId, body, opts)
 **SummarySetting**
 
 
-_purecloud-platform-client-v2@267.1.0_
+_purecloud-platform-client-v2@268.0.0_

@@ -5,7 +5,7 @@ class SpeechTextAnalyticsApi {
 	/**
 	 * SpeechTextAnalytics service.
 	 * @module purecloud-platform-client-v2/api/SpeechTextAnalyticsApi
-	 * @version 267.1.0
+	 * @version 268.0.0
 	 */
 
 	/**
@@ -117,7 +117,6 @@ class SpeechTextAnalyticsApi {
 	 * @param {String} jobId The Id of the Reprocessing job
 	 * @param {Object} opts Optional parameters
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * deleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 	 */
 	deleteSpeechandtextanalyticsReprocessingJob(jobId, opts) { 
 		opts = opts || {};
@@ -987,7 +986,6 @@ class SpeechTextAnalyticsApi {
 	 * @param {String} jobId The Id of the Reprocessing job
 	 * @param {Object} opts Optional parameters
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * getSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 	 */
 	getSpeechandtextanalyticsReprocessingJob(jobId, opts) { 
 		opts = opts || {};
@@ -1018,7 +1016,6 @@ class SpeechTextAnalyticsApi {
 	 * @param {String} jobId The Id of the Reprocessing job
 	 * @param {Object} opts Optional parameters
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * getSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 	 */
 	getSpeechandtextanalyticsReprocessingJobInteractions(jobId, opts) { 
 		opts = opts || {};
@@ -1052,7 +1049,6 @@ class SpeechTextAnalyticsApi {
 	 * @param {Object} opts.sortOrder Results are sorted by dateCreated. Please choose the sort order. The default is descending (desc).
 	 * @param {String} opts.name Case insensitive partial name to filter by.
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * getSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 	 */
 	getSpeechandtextanalyticsReprocessingJobs(opts) { 
 		opts = opts || {};
@@ -1663,7 +1659,6 @@ class SpeechTextAnalyticsApi {
 	 * @param {Object} body The ReprocessJob to create
 	 * @param {Object} opts Optional parameters
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
-	 * postSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 	 */
 	postSpeechandtextanalyticsReprocessingJobs(body, opts) { 
 		opts = opts || {};

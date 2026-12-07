@@ -1107,6 +1107,7 @@ Create a new appointment
 Requires ANY permissions:
 
 * coaching:appointment:add
+* coaching:appointmentOnSchedule:add
 
 ### Example Usage
 
@@ -1323,4 +1324,4 @@ apiInstance.postCoachingScheduleslotsQuery(body, opts)
 **CoachingSlotsResponse**
 
 
-_purecloud-platform-client-v2@267.1.0_
+_purecloud-platform-client-v2@268.0.0_

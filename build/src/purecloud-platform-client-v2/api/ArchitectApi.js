@@ -5,7 +5,7 @@ class ArchitectApi {
 	/**
 	 * Architect service.
 	 * @module purecloud-platform-client-v2/api/ArchitectApi
-	 * @version 267.1.0
+	 * @version 268.0.0
 	 */
 
 	/**
@@ -2253,6 +2253,37 @@ class ArchitectApi {
 	}
 
 	/**
+	 * Get the details of a business process flow execution.
+	 * Unlike the details of other flow executions, the output variables are available while the flow is still running, with their current values. Only executions of business process flows are found here.
+	 * @param {String} flowExecutionId flow execution ID
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 * getFlowsBusinessprocessExecution is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+	 */
+	getFlowsBusinessprocessExecution(flowExecutionId, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'flowExecutionId' is set
+		if (flowExecutionId === undefined || flowExecutionId === null || flowExecutionId === '') {
+			throw 'Missing the required parameter "flowExecutionId" when calling getFlowsBusinessprocessExecution';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/flows/businessprocess/executions/{flowExecutionId}', 
+			'GET', 
+			{ 'flowExecutionId': flowExecutionId },
+			{  },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
 	 * Returns a specific datatable by id
 	 * Given a datatableId returns the datatable object and schema associated with it.
 	 * @param {String} datatableId id of datatable
@@ -4052,6 +4083,37 @@ class ArchitectApi {
 			{  },
 			{  },
 			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Launch an instance of a business process flow.
+	 * The launch is asynchronous, it returns as soon as the flow starts. You can use the returned ID to query its status if you need.
+	 * @param {Object} launchRequest 
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 * postFlowsBusinessprocessExecutions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
+	 */
+	postFlowsBusinessprocessExecutions(launchRequest, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'launchRequest' is set
+		if (launchRequest === undefined || launchRequest === null) {
+			throw 'Missing the required parameter "launchRequest" when calling postFlowsBusinessprocessExecutions';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/flows/businessprocess/executions', 
+			'POST', 
+			{  },
+			{  },
+			{  },
+			{  },
+			launchRequest, 
 			['PureCloud OAuth'], 
 			['application/json'],
 			['application/json'],

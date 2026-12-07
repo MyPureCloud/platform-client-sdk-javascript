@@ -1486,4 +1486,4 @@ apiInstance.putTelephonySettings(body, opts)
 **TelephonySettings**
 
 
-_purecloud-platform-client-v2@267.1.0_
+_purecloud-platform-client-v2@268.0.0_

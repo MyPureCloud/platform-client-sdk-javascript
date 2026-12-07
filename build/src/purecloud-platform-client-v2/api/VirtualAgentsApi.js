@@ -5,7 +5,7 @@ class VirtualAgentsApi {
 	/**
 	 * VirtualAgents service.
 	 * @module purecloud-platform-client-v2/api/VirtualAgentsApi
-	 * @version 267.1.0
+	 * @version 268.0.0
 	 */
 
 	/**

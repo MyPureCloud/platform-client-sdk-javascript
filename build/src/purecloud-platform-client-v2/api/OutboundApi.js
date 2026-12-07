@@ -5,7 +5,7 @@ class OutboundApi {
 	/**
 	 * Outbound service.
 	 * @module purecloud-platform-client-v2/api/OutboundApi
-	 * @version 267.1.0
+	 * @version 268.0.0
 	 */
 
 	/**
@@ -2108,6 +2108,36 @@ class OutboundApi {
 	}
 
 	/**
+	 * Get current state for a campaign
+	 * 
+	 * @param {String} campaignId Campaign ID
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	getOutboundDiagnosticsCampaignCurrentstate(campaignId, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'campaignId' is set
+		if (campaignId === undefined || campaignId === null || campaignId === '') {
+			throw 'Missing the required parameter "campaignId" when calling getOutboundDiagnosticsCampaignCurrentstate';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate', 
+			'GET', 
+			{ 'campaignId': campaignId },
+			{  },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
 	 * Get diagnostic summary for a single campaign
 	 * 
 	 * @param {String} campaignId Campaign ID
@@ -4017,6 +4047,41 @@ class OutboundApi {
 	}
 
 	/**
+	 * Count contacts from a contact list matching filter criteria.
+	 * 
+	 * @param {String} contactListId Contact List ID
+	 * @param {Object} body Contact count parameters.
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	postOutboundContactlistContactsSearchCounts(contactListId, body, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'contactListId' is set
+		if (contactListId === undefined || contactListId === null || contactListId === '') {
+			throw 'Missing the required parameter "contactListId" when calling postOutboundContactlistContactsSearchCounts';
+		}
+		// verify the required parameter 'body' is set
+		if (body === undefined || body === null) {
+			throw 'Missing the required parameter "body" when calling postOutboundContactlistContactsSearchCounts';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/outbound/contactlists/{contactListId}/contacts/search/counts', 
+			'POST', 
+			{ 'contactListId': contactListId },
+			{  },
+			{  },
+			{  },
+			body, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
 	 * Initiate the export of a contact list.
 	 * Returns 200 if received OK.
 	 * @param {String} contactListId ContactList ID
@@ -4340,6 +4405,36 @@ class OutboundApi {
 			{  },
 			{  },
 			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Get current state for multiple campaigns
+	 * 
+	 * @param {Object} body Campaign IDs to retrieve diagnostic state for.
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	postOutboundDiagnosticsCampaignsCurrentstateBulk(body, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'body' is set
+		if (body === undefined || body === null) {
+			throw 'Missing the required parameter "body" when calling postOutboundDiagnosticsCampaignsCurrentstateBulk';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/outbound/diagnostics/campaigns/currentstate/bulk', 
+			'POST', 
+			{  },
+			{  },
+			{  },
+			{  },
+			body, 
 			['PureCloud OAuth'], 
 			['application/json'],
 			['application/json'],

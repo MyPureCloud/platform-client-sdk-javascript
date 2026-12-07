@@ -271,6 +271,7 @@ docs/deleteConversationsCallParticipantCommunicationPostflowaction-example.txt
 docs/deleteConversationsCallParticipantConsult-example.txt
 docs/deleteConversationsEmailDraft-example.txt
 docs/deleteConversationsEmailMessagesDraftAttachment-example.txt
+docs/deleteConversationsEmailsSummariesSetting-example.txt
 docs/deleteConversationsMessagesCachedmediaCachedMediaItemId-example.txt
 docs/deleteConversationsMessagingIntegrationsAppleIntegrationId-example.txt
 docs/deleteConversationsMessagingIntegrationsFacebookIntegrationId-example.txt
@@ -336,7 +337,6 @@ docs/deleteJourneyActionmap-example.txt
 docs/deleteJourneyActiontemplate-example.txt
 docs/deleteJourneyExternaleventsConfiguration-example.txt
 docs/deleteJourneyExternaleventsSchema-example.txt
-docs/deleteJourneyOutcome-example.txt
 docs/deleteJourneyOutcomesPredictor-example.txt
 docs/deleteJourneySegment-example.txt
 docs/deleteJourneyView-example.txt
@@ -861,7 +861,9 @@ docs/getConversationSecureattributes-example.txt
 docs/getConversationSuggestion-example.txt
 docs/getConversationSuggestions-example.txt
 docs/getConversationSummaries-example.txt
+docs/getConversationSummary-example.txt
 docs/getConversations-example.txt
+docs/getConversationsAllSummariesSettings-example.txt
 docs/getConversationsCall-example.txt
 docs/getConversationsCallParticipantCommunicationWrapup-example.txt
 docs/getConversationsCallParticipantWrapup-example.txt
@@ -895,6 +897,8 @@ docs/getConversationsEmailParticipantWrapup-example.txt
 docs/getConversationsEmailParticipantWrapupcodes-example.txt
 docs/getConversationsEmailSettings-example.txt
 docs/getConversationsEmails-example.txt
+docs/getConversationsEmailsSummariesSetting-example.txt
+docs/getConversationsEmailsSummariesSettings-example.txt
 docs/getConversationsInternalmessage-example.txt
 docs/getConversationsInternalmessages-example.txt
 docs/getConversationsKeyconfiguration-example.txt
@@ -1067,6 +1071,7 @@ docs/getFlowVersionIntentHealth-example.txt
 docs/getFlowVersionIntentUtteranceHealth-example.txt
 docs/getFlowVersions-example.txt
 docs/getFlows-example.txt
+docs/getFlowsBusinessprocessExecution-example.txt
 docs/getFlowsDatatable-example.txt
 docs/getFlowsDatatableExportJob-example.txt
 docs/getFlowsDatatableImportJob-example.txt
@@ -1283,8 +1288,6 @@ docs/getJourneyExternaleventsSchemas-example.txt
 docs/getJourneyExternaleventsSchemasCoretype-example.txt
 docs/getJourneyExternaleventsSchemasCoretypes-example.txt
 docs/getJourneyExternaleventsSchemasLimits-example.txt
-docs/getJourneyOutcome-example.txt
-docs/getJourneyOutcomes-example.txt
 docs/getJourneyOutcomesAttributionsJob-example.txt
 docs/getJourneyOutcomesAttributionsJobResults-example.txt
 docs/getJourneyOutcomesPredictor-example.txt
@@ -1305,6 +1308,7 @@ docs/getJourneyViewVersionJobResultsChart-example.txt
 docs/getJourneyViewVersionJobsLatest-example.txt
 docs/getJourneyViews-example.txt
 docs/getJourneyViewsDataDetails-example.txt
+docs/getJourneyViewsEffortScores-example.txt
 docs/getJourneyViewsEventdefinition-example.txt
 docs/getJourneyViewsEventdefinitions-example.txt
 docs/getJourneyViewsEventdefinitionsExternal-example.txt
@@ -1500,6 +1504,7 @@ docs/getOutboundContactlistsDivisionview-example.txt
 docs/getOutboundContactlistsDivisionviews-example.txt
 docs/getOutboundContactlisttemplate-example.txt
 docs/getOutboundContactlisttemplates-example.txt
+docs/getOutboundDiagnosticsCampaignCurrentstate-example.txt
 docs/getOutboundDiagnosticsCampaignSummary-example.txt
 docs/getOutboundDigitalruleset-example.txt
 docs/getOutboundDigitalrulesets-example.txt
@@ -2331,7 +2336,6 @@ docs/patchIntentsCustomerintent-example.txt
 docs/patchJourneyActionmap-example.txt
 docs/patchJourneyActiontemplate-example.txt
 docs/patchJourneyExternaleventsConfiguration-example.txt
-docs/patchJourneyOutcome-example.txt
 docs/patchJourneySegment-example.txt
 docs/patchJourneyViewVersionJob-example.txt
 docs/patchKnowledgeConnection-example.txt
@@ -2646,6 +2650,7 @@ docs/postAuthorizationSubjectDivisionRole-example.txt
 docs/postAuthorizationSubjectDivisionsQuery-example.txt
 docs/postAuthorizationSubjectDivisionsQuery-example.txt
 docs/postBackgroundassistantToken-example.txt
+docs/postBillingVendorusageOrganization-example.txt
 docs/postBusinessrulesDecisiontableExecute-example.txt
 docs/postBusinessrulesDecisiontableExports-example.txt
 docs/postBusinessrulesDecisiontableImports-example.txt
@@ -2758,8 +2763,11 @@ docs/postConversationsEmailMessagesDraftAttachmentsUploads-example.txt
 docs/postConversationsEmailParticipantCommunicationWrapup-example.txt
 docs/postConversationsEmailParticipantReplace-example.txt
 docs/postConversationsEmailReconnect-example.txt
+docs/postConversationsEmailSummaries-example.txt
 docs/postConversationsEmails-example.txt
 docs/postConversationsEmailsAgentless-example.txt
+docs/postConversationsEmailsSummariesPreview-example.txt
+docs/postConversationsEmailsSummariesSettings-example.txt
 docs/postConversationsFaxes-example.txt
 docs/postConversationsKeyconfigurations-example.txt
 docs/postConversationsKeyconfigurationsValidate-example.txt
@@ -2874,6 +2882,7 @@ docs/postFlowsActionsDeactivate-example.txt
 docs/postFlowsActionsPublish-example.txt
 docs/postFlowsActionsRevert-example.txt
 docs/postFlowsActionsUnlock-example.txt
+docs/postFlowsBusinessprocessExecutions-example.txt
 docs/postFlowsDatatableExportJobs-example.txt
 docs/postFlowsDatatableImportCsvJobs-example.txt
 docs/postFlowsDatatableImportJobs-example.txt
@@ -2953,7 +2962,6 @@ docs/postJourneyExternaleventsConfigurationEvents-example.txt
 docs/postJourneyExternaleventsConfigurations-example.txt
 docs/postJourneyExternaleventsSchemas-example.txt
 docs/postJourneyFlowsPathsQuery-example.txt
-docs/postJourneyOutcomes-example.txt
 docs/postJourneyOutcomesAttributionsJobs-example.txt
 docs/postJourneyOutcomesPredictors-example.txt
 docs/postJourneySegments-example.txt
@@ -3081,6 +3089,7 @@ docs/postOutboundContactlistContactsBulk-example.txt
 docs/postOutboundContactlistContactsBulkRemove-example.txt
 docs/postOutboundContactlistContactsBulkUpdate-example.txt
 docs/postOutboundContactlistContactsSearch-example.txt
+docs/postOutboundContactlistContactsSearchCounts-example.txt
 docs/postOutboundContactlistExport-example.txt
 docs/postOutboundContactlistfilters-example.txt
 docs/postOutboundContactlistfiltersBulkRetrieve-example.txt
@@ -3092,6 +3101,7 @@ docs/postOutboundContactlisttemplates-example.txt
 docs/postOutboundContactlisttemplatesBulkAdd-example.txt
 docs/postOutboundContactlisttemplatesBulkRetrieve-example.txt
 docs/postOutboundConversationDnc-example.txt
+docs/postOutboundDiagnosticsCampaignsCurrentstateBulk-example.txt
 docs/postOutboundDigitalrulesets-example.txt
 docs/postOutboundDnclistEmailaddresses-example.txt
 docs/postOutboundDnclistExport-example.txt
@@ -3524,6 +3534,7 @@ docs/putConversationsCobrowsesessionRecordingstate-example.txt
 docs/putConversationsCustomattributesSchema-example.txt
 docs/putConversationsEmailMessagesDraft-example.txt
 docs/putConversationsEmailRecordingstate-example.txt
+docs/putConversationsEmailsSummariesSetting-example.txt
 docs/putConversationsKeyconfiguration-example.txt
 docs/putConversationsMessageRecordingstate-example.txt
 docs/putConversationsMessagingIdentityresolutionIntegrationsAppleIntegrationId-example.txt

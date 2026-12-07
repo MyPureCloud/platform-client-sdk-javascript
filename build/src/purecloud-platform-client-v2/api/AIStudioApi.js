@@ -5,7 +5,7 @@ class AIStudioApi {
 	/**
 	 * AIStudio service.
 	 * @module purecloud-platform-client-v2/api/AIStudioApi
-	 * @version 267.1.0
+	 * @version 268.0.0
 	 */
 
 	/**
@@ -39,6 +39,36 @@ class AIStudioApi {
 			'/api/v2/agentic/virtualagents/{virtualAgentId}/jobs', 
 			'DELETE', 
 			{ 'virtualAgentId': virtualAgentId },
+			{  },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Delete an email summary setting.
+	 * 
+	 * @param {String} summarySettingId Summary setting id
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	deleteConversationsEmailsSummariesSetting(summarySettingId, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'summarySettingId' is set
+		if (summarySettingId === undefined || summarySettingId === null || summarySettingId === '') {
+			throw 'Missing the required parameter "summarySettingId" when calling deleteConversationsEmailsSummariesSetting';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/conversations/emails/summaries/settings/{summarySettingId}', 
+			'DELETE', 
+			{ 'summarySettingId': summarySettingId },
 			{  },
 			{  },
 			{  },
@@ -272,6 +302,97 @@ class AIStudioApi {
 			'GET', 
 			{  },
 			{ 'name': opts['name'],'nameContains': opts['nameContains'],'status': opts['status'],'sortBy': opts['sortBy'],'sortOrder': opts['sortOrder'],'pageNumber': opts['pageNumber'],'pageSize': opts['pageSize'] },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Get all email and live summary settings.
+	 * 
+	 * @param {Object} opts Optional parameters
+	 * @param {Number} opts.pageNumber Page number. (default to 1)
+	 * @param {Number} opts.pageSize Page size. The maximum page size is 100. (default to 25)
+	 * @param {String} opts.name Filter by partially matching name - case insensitive.
+	 * @param {Object} opts.sortOrder Sort Order. Default value desc. (default to desc)
+	 * @param {Object} opts.sortBy Sort by. Default value dateModified. (default to dateModified)
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	getConversationsAllSummariesSettings(opts) { 
+		opts = opts || {};
+		
+
+		return this.apiClient.callApi(
+			'/api/v2/conversations/all/summaries/settings', 
+			'GET', 
+			{  },
+			{ 'pageNumber': opts['pageNumber'],'pageSize': opts['pageSize'],'name': opts['name'],'sortOrder': opts['sortOrder'],'sortBy': opts['sortBy'] },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Retrieve an email summary setting.
+	 * 
+	 * @param {String} summarySettingId Summary setting id
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	getConversationsEmailsSummariesSetting(summarySettingId, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'summarySettingId' is set
+		if (summarySettingId === undefined || summarySettingId === null || summarySettingId === '') {
+			throw 'Missing the required parameter "summarySettingId" when calling getConversationsEmailsSummariesSetting';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/conversations/emails/summaries/settings/{summarySettingId}', 
+			'GET', 
+			{ 'summarySettingId': summarySettingId },
+			{  },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Get all email summary settings.
+	 * 
+	 * @param {Object} opts Optional parameters
+	 * @param {Number} opts.pageNumber Page number. (default to 1)
+	 * @param {Number} opts.pageSize Page size. The maximum page size is 100. (default to 25)
+	 * @param {String} opts.name Filter by partially matching name - case insensitive.
+	 * @param {Object} opts.sortOrder Sort Order. Default value desc. (default to desc)
+	 * @param {String} opts.language Filter by matching language - case insensitive.
+	 * @param {Object} opts.sortBy Sort by. Default value dateModified. (default to dateModified)
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	getConversationsEmailsSummariesSettings(opts) { 
+		opts = opts || {};
+		
+
+		return this.apiClient.callApi(
+			'/api/v2/conversations/emails/summaries/settings', 
+			'GET', 
+			{  },
+			{ 'pageNumber': opts['pageNumber'],'pageSize': opts['pageSize'],'name': opts['name'],'sortOrder': opts['sortOrder'],'language': opts['language'],'sortBy': opts['sortBy'] },
 			{  },
 			{  },
 			null, 
@@ -874,6 +995,66 @@ class AIStudioApi {
 	 * @param {Object} opts Optional parameters
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
 	 */
+	postConversationsEmailsSummariesPreview(body, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'body' is set
+		if (body === undefined || body === null) {
+			throw 'Missing the required parameter "body" when calling postConversationsEmailsSummariesPreview';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/conversations/emails/summaries/preview', 
+			'POST', 
+			{  },
+			{  },
+			{  },
+			{  },
+			body, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Create an email summary setting.
+	 * 
+	 * @param {Object} body 
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	postConversationsEmailsSummariesSettings(body, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'body' is set
+		if (body === undefined || body === null) {
+			throw 'Missing the required parameter "body" when calling postConversationsEmailsSummariesSettings';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/conversations/emails/summaries/settings', 
+			'POST', 
+			{  },
+			{  },
+			{  },
+			{  },
+			body, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Trigger summary preview event generation.
+	 * 
+	 * @param {Object} body 
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
 	postConversationsSummariesPreview(body, opts) { 
 		opts = opts || {};
 		
@@ -1182,6 +1363,41 @@ class AIStudioApi {
 			'/api/v2/guides/uploads', 
 			'POST', 
 			{  },
+			{  },
+			{  },
+			{  },
+			body, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Update an email summary setting.
+	 * 
+	 * @param {String} summarySettingId Summary setting id
+	 * @param {Object} body 
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	putConversationsEmailsSummariesSetting(summarySettingId, body, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'summarySettingId' is set
+		if (summarySettingId === undefined || summarySettingId === null || summarySettingId === '') {
+			throw 'Missing the required parameter "summarySettingId" when calling putConversationsEmailsSummariesSetting';
+		}
+		// verify the required parameter 'body' is set
+		if (body === undefined || body === null) {
+			throw 'Missing the required parameter "body" when calling putConversationsEmailsSummariesSetting';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/conversations/emails/summaries/settings/{summarySettingId}', 
+			'PUT', 
+			{ 'summarySettingId': summarySettingId },
 			{  },
 			{  },
 			{  },

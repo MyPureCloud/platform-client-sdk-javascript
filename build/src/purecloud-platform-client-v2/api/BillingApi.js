@@ -5,7 +5,7 @@ class BillingApi {
 	/**
 	 * Billing service.
 	 * @module purecloud-platform-client-v2/api/BillingApi
-	 * @version 267.1.0
+	 * @version 268.0.0
 	 */
 
 	/**
@@ -25,6 +25,7 @@ class BillingApi {
 	 * Retrieve a single contract from the system.
 	 * @param {String} contractId The contract number.
 	 * @param {Object} opts Optional parameters
+	 * @param {Boolean} opts.includeAiSubItemCharges Whether to include contract plans representing AI sub-item charges. When false, excludes plans for AI token bundle SKUs whose product.unitOfMeasure is not Token. When true or omitted, returns all contract plans. (default to true)
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
 	 * getBillingContract is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 	 */
@@ -40,7 +41,7 @@ class BillingApi {
 			'/api/v2/billing/contracts/{contractId}', 
 			'GET', 
 			{ 'contractId': contractId },
-			{  },
+			{ 'includeAiSubItemCharges': opts['includeAiSubItemCharges'] },
 			{  },
 			{  },
 			null, 
@@ -277,6 +278,37 @@ class BillingApi {
 			{  },
 			{  },
 			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Submit metered app usage data.
+	 * 
+	 * @param {String} organizationId The ID of the customer organization to submit usage for.
+	 * @param {Object} opts Optional parameters
+	 * @param {Object} opts.body App usage submission detail
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	postBillingVendorusageOrganization(organizationId, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'organizationId' is set
+		if (organizationId === undefined || organizationId === null || organizationId === '') {
+			throw 'Missing the required parameter "organizationId" when calling postBillingVendorusageOrganization';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/billing/vendorusage/organizations/{organizationId}', 
+			'POST', 
+			{ 'organizationId': organizationId },
+			{  },
+			{  },
+			{  },
+			opts['body'], 
 			['PureCloud OAuth'], 
 			['application/json'],
 			['application/json'],
