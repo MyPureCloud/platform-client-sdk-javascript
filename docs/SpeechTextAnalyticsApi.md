@@ -261,8 +261,6 @@ DELETE /api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}
 
 Delete a Speech and Text Analytics Reprocessing job by Id
 
-deleteSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions:
 
 * speechAndTextAnalytics:reprocessInteractions:delete
@@ -1968,8 +1966,6 @@ GET /api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}
 
 Get a Speech and Text Analytics reprocess job by id
 
-getSpeechandtextanalyticsReprocessingJob is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions:
 
 * speechAndTextAnalytics:reprocessInteractions:view
@@ -2027,8 +2023,6 @@ GET /api/v2/speechandtextanalytics/reprocessing/jobs/{jobId}/interactions
 
 Get a Speech and Text Analytics Reprocessing interactions statuses by job id
 
-getSpeechandtextanalyticsReprocessingJobInteractions is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions:
 
 * speechAndTextAnalytics:reprocessInteractions:view
@@ -2085,8 +2079,6 @@ apiInstance.getSpeechandtextanalyticsReprocessingJobInteractions(jobId, opts)
 GET /api/v2/speechandtextanalytics/reprocessing/jobs
 
 Get the list of Speech and Text Analytics reprocess jobs
-
-getSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
 
 Requires ALL permissions:
 
@@ -3303,8 +3295,6 @@ POST /api/v2/speechandtextanalytics/reprocessing/jobs
 
 Create a Speech and Text Analytics reprocess job.
 
-postSpeechandtextanalyticsReprocessingJobs is a preview method and is subject to both breaking and non-breaking changes at any time without notice
-
 Requires ALL permissions:
 
 * speechAndTextAnalytics:reprocessInteractions:add
@@ -4170,4 +4160,4 @@ apiInstance.putSpeechandtextanalyticsTopic(topicId, body, opts)
 **Topic**
 
 
-_purecloud-platform-client-v2@267.1.0_
+_purecloud-platform-client-v2@268.0.0_

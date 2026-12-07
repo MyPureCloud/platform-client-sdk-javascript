@@ -73,6 +73,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**getOutboundContactlistsDivisionviews**](OutboundApi#getOutboundContactlistsDivisionviews) | **GET** /api/v2/outbound/contactlists/divisionviews | Query a list of simplified contact list objects.
 [**getOutboundContactlisttemplate**](OutboundApi#getOutboundContactlisttemplate) | **GET** /api/v2/outbound/contactlisttemplates/{contactListTemplateId} | Get Contact List Template
 [**getOutboundContactlisttemplates**](OutboundApi#getOutboundContactlisttemplates) | **GET** /api/v2/outbound/contactlisttemplates | Query a list of contact list templates
+[**getOutboundDiagnosticsCampaignCurrentstate**](OutboundApi#getOutboundDiagnosticsCampaignCurrentstate) | **GET** /api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate | Get current state for a campaign
 [**getOutboundDiagnosticsCampaignSummary**](OutboundApi#getOutboundDiagnosticsCampaignSummary) | **GET** /api/v2/outbound/diagnostics/campaigns/{campaignId}/summary | Get diagnostic summary for a single campaign
 [**getOutboundDigitalruleset**](OutboundApi#getOutboundDigitalruleset) | **GET** /api/v2/outbound/digitalrulesets/{digitalRuleSetId} | Get an Outbound Digital Rule Set
 [**getOutboundDigitalrulesets**](OutboundApi#getOutboundDigitalrulesets) | **GET** /api/v2/outbound/digitalrulesets | Query a list of Outbound Digital Rule Sets
@@ -134,6 +135,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**postOutboundContactlistContactsBulkRemove**](OutboundApi#postOutboundContactlistContactsBulkRemove) | **POST** /api/v2/outbound/contactlists/{contactListId}/contacts/bulk/remove | Start an async job to delete contacts using a filter.
 [**postOutboundContactlistContactsBulkUpdate**](OutboundApi#postOutboundContactlistContactsBulkUpdate) | **POST** /api/v2/outbound/contactlists/{contactListId}/contacts/bulk/update | Start an async job to bulk edit contacts.
 [**postOutboundContactlistContactsSearch**](OutboundApi#postOutboundContactlistContactsSearch) | **POST** /api/v2/outbound/contactlists/{contactListId}/contacts/search | Query contacts from a contact list.
+[**postOutboundContactlistContactsSearchCounts**](OutboundApi#postOutboundContactlistContactsSearchCounts) | **POST** /api/v2/outbound/contactlists/{contactListId}/contacts/search/counts | Count contacts from a contact list matching filter criteria.
 [**postOutboundContactlistExport**](OutboundApi#postOutboundContactlistExport) | **POST** /api/v2/outbound/contactlists/{contactListId}/export | Initiate the export of a contact list.
 [**postOutboundContactlistfilters**](OutboundApi#postOutboundContactlistfilters) | **POST** /api/v2/outbound/contactlistfilters | Create Contact List Filter
 [**postOutboundContactlistfiltersBulkRetrieve**](OutboundApi#postOutboundContactlistfiltersBulkRetrieve) | **POST** /api/v2/outbound/contactlistfilters/bulk/retrieve | Retrieve multiple contact list filters
@@ -145,6 +147,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**postOutboundContactlisttemplatesBulkAdd**](OutboundApi#postOutboundContactlisttemplatesBulkAdd) | **POST** /api/v2/outbound/contactlisttemplates/bulk/add | Add multiple contact list templates
 [**postOutboundContactlisttemplatesBulkRetrieve**](OutboundApi#postOutboundContactlisttemplatesBulkRetrieve) | **POST** /api/v2/outbound/contactlisttemplates/bulk/retrieve | Get multiple contact list templates
 [**postOutboundConversationDnc**](OutboundApi#postOutboundConversationDnc) | **POST** /api/v2/outbound/conversations/{conversationId}/dnc | Add phone numbers to a Dialer DNC list.
+[**postOutboundDiagnosticsCampaignsCurrentstateBulk**](OutboundApi#postOutboundDiagnosticsCampaignsCurrentstateBulk) | **POST** /api/v2/outbound/diagnostics/campaigns/currentstate/bulk | Get current state for multiple campaigns
 [**postOutboundDigitalrulesets**](OutboundApi#postOutboundDigitalrulesets) | **POST** /api/v2/outbound/digitalrulesets | Create an Outbound Digital Rule Set
 [**postOutboundDnclistEmailaddresses**](OutboundApi#postOutboundDnclistEmailaddresses) | **POST** /api/v2/outbound/dnclists/{dncListId}/emailaddresses | Add email addresses to a DNC list.
 [**postOutboundDnclistExport**](OutboundApi#postOutboundDnclistExport) | **POST** /api/v2/outbound/dnclists/{dncListId}/export | Initiate the export of a dnc list.
@@ -4265,6 +4268,63 @@ apiInstance.getOutboundContactlisttemplates(opts)
 **ContactListTemplateEntityListing**
 
 
+## getOutboundDiagnosticsCampaignCurrentstate
+
+> CampaignDiagnosticCurrentState getOutboundDiagnosticsCampaignCurrentstate(campaignId, opts)
+
+
+GET /api/v2/outbound/diagnostics/campaigns/{campaignId}/currentstate
+
+Get current state for a campaign
+
+Requires ANY permissions:
+
+* outbound:campaignDiagnosticCurrentState:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.OutboundApi();
+
+let campaignId = "campaignId_example"; // String | Campaign ID
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getOutboundDiagnosticsCampaignCurrentstate(campaignId, opts)
+  .then((data) => {
+    console.log(`getOutboundDiagnosticsCampaignCurrentstate success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getOutboundDiagnosticsCampaignCurrentstate');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **campaignId** | **String** | Campaign ID |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**CampaignDiagnosticCurrentState**
+
+
 ## getOutboundDiagnosticsCampaignSummary
 
 > CampaignDiagnosticSummary getOutboundDiagnosticsCampaignSummary(campaignId, start, end, opts)
@@ -7968,6 +8028,65 @@ apiInstance.postOutboundContactlistContactsSearch(contactListId, body, opts)
 **ContactListingResponse**
 
 
+## postOutboundContactlistContactsSearchCounts
+
+> ContactSearchCountResponse postOutboundContactlistContactsSearchCounts(contactListId, body, opts)
+
+
+POST /api/v2/outbound/contactlists/{contactListId}/contacts/search/counts
+
+Count contacts from a contact list matching filter criteria.
+
+Requires ANY permissions:
+
+* outbound:contact:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.OutboundApi();
+
+let contactListId = "contactListId_example"; // String | Contact List ID
+let body = {}; // Object | Contact count parameters.
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postOutboundContactlistContactsSearchCounts(contactListId, body, opts)
+  .then((data) => {
+    console.log(`postOutboundContactlistContactsSearchCounts success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postOutboundContactlistContactsSearchCounts');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **contactListId** | **String** | Contact List ID |  |
+ **body** | **Object** | Contact count parameters. |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**ContactSearchCountResponse**
+
+
 ## postOutboundContactlistExport
 
 > DomainEntityRef postOutboundContactlistExport(contactListId, opts)
@@ -8600,6 +8719,63 @@ apiInstance.postOutboundConversationDnc(conversationId, opts)
 ### Return type
 
 void (no response body)
+
+
+## postOutboundDiagnosticsCampaignsCurrentstateBulk
+
+> CampaignDiagnosticCurrentStateEntityListing postOutboundDiagnosticsCampaignsCurrentstateBulk(body, opts)
+
+
+POST /api/v2/outbound/diagnostics/campaigns/currentstate/bulk
+
+Get current state for multiple campaigns
+
+Requires ANY permissions:
+
+* outbound:campaignDiagnosticCurrentState:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.OutboundApi();
+
+let body = {}; // Object | Campaign IDs to retrieve diagnostic state for.
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postOutboundDiagnosticsCampaignsCurrentstateBulk(body, opts)
+  .then((data) => {
+    console.log(`postOutboundDiagnosticsCampaignsCurrentstateBulk success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postOutboundDiagnosticsCampaignsCurrentstateBulk');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **body** | **Object** | Campaign IDs to retrieve diagnostic state for. |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**CampaignDiagnosticCurrentStateEntityListing**
 
 
 ## postOutboundDigitalrulesets
@@ -10850,4 +11026,4 @@ apiInstance.putOutboundWrapupcodemappings(body, opts)
 **WrapUpCodeMapping**
 
 
-_purecloud-platform-client-v2@267.1.0_
+_purecloud-platform-client-v2@268.0.0_

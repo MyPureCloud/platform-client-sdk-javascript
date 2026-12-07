@@ -1589,6 +1589,7 @@ let opts = {
   'expand': "expand_example", // String | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions
   'name': "name_example", // String | Name
   'sortOrder': "sortOrder_example", // String | Order to sort results, either asc or desc
+  'evaluationFormType': "evaluationFormType_example", // String | Return only forms of this type.
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
     'X-Service-Name': 'customer-service',
     'X-Request-ID': 'req-12345'
@@ -1618,6 +1619,7 @@ apiInstance.getQualityForms(opts)
  **expand** | **String** | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions | [optional] <br />**Values**: publishHistory |
  **name** | **String** | Name | [optional]  |
  **sortOrder** | **String** | Order to sort results, either asc or desc | [optional]  |
+ **evaluationFormType** | **String** | Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
 
 ### Return type
@@ -1782,6 +1784,7 @@ let opts = {
   'expand': "expand_example", // String | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions
   'name': "name_example", // String | Name
   'sortOrder': "sortOrder_example", // String | Order to sort results, either asc or desc
+  'evaluationFormType': "evaluationFormType_example", // String | Return only forms of this type.
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
     'X-Service-Name': 'customer-service',
     'X-Request-ID': 'req-12345'
@@ -1811,6 +1814,7 @@ apiInstance.getQualityFormsEvaluations(opts)
  **expand** | **String** | If 'expand=publishHistory', then each unpublished evaluation form includes a listing of its published versions | [optional] <br />**Values**: publishHistory |
  **name** | **String** | Name | [optional]  |
  **sortOrder** | **String** | Order to sort results, either asc or desc | [optional]  |
+ **evaluationFormType** | **String** | Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
 
 ### Return type
@@ -2449,6 +2453,7 @@ let opts = {
   'pageNumber': 1, // Number | Page number
   'name': "name_example", // String | Name
   'onlyLatestPerContext': false, // Boolean | onlyLatestPerContext
+  'evaluationFormType': "evaluationFormType_example", // String | Return only forms of this type.
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
     'X-Service-Name': 'customer-service',
     'X-Request-ID': 'req-12345'
@@ -2474,6 +2479,7 @@ apiInstance.getQualityPublishedforms(opts)
  **pageNumber** | **Number** | Page number | [optional] [default to 1] |
  **name** | **String** | Name | [optional]  |
  **onlyLatestPerContext** | **Boolean** | onlyLatestPerContext | [optional] [default to false] |
+ **evaluationFormType** | **String** | Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
 
 ### Return type
@@ -2569,6 +2575,7 @@ let opts = {
   'pageNumber': 1, // Number | Page number
   'name': "name_example", // String | Name
   'onlyLatestPerContext': false, // Boolean | onlyLatestPerContext
+  'evaluationFormType': "evaluationFormType_example", // String | Return only forms of this type.
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
     'X-Service-Name': 'customer-service',
     'X-Request-ID': 'req-12345'
@@ -2594,6 +2601,7 @@ apiInstance.getQualityPublishedformsEvaluations(opts)
  **pageNumber** | **Number** | Page number | [optional] [default to 1] |
  **name** | **String** | Name | [optional]  |
  **onlyLatestPerContext** | **Boolean** | onlyLatestPerContext | [optional] [default to false] |
+ **evaluationFormType** | **String** | Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
 
 ### Return type
@@ -2689,6 +2697,7 @@ let opts = {
   'pageSize': 25, // Number | Page size
   'pageNumber': 1, // Number | Page number
   'name': "name_example", // String | Name
+  'evaluationFormType': "evaluationFormType_example", // String | Return only forms of this type.
   'divisionId': "divisionId_example", // String | divisionId
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
     'X-Service-Name': 'customer-service',
@@ -2715,6 +2724,7 @@ apiInstance.getQualityPublishedformsEvaluationsDivisionviews(id, opts)
  **pageSize** | **Number** | Page size | [optional] [default to 25] |
  **pageNumber** | **Number** | Page number | [optional] [default to 1] |
  **name** | **String** | Name | [optional]  |
+ **evaluationFormType** | **String** | Return only forms of this type. | [optional] <br />**Values**: Traditional, Automated |
  **divisionId** | **String** | divisionId | [optional]  |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
 
@@ -4710,4 +4720,4 @@ apiInstance.putQualitySurveysScorable(customerSurveyUrl, body, opts)
 **ScorableSurvey**
 
 
-_purecloud-platform-client-v2@267.1.0_
+_purecloud-platform-client-v2@268.0.0_

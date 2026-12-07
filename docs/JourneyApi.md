@@ -11,7 +11,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**deleteJourneyActiontemplate**](JourneyApi#deleteJourneyActiontemplate) | **DELETE** /api/v2/journey/actiontemplates/{actionTemplateId} | Delete a single action template.
 [**deleteJourneyExternaleventsConfiguration**](JourneyApi#deleteJourneyExternaleventsConfiguration) | **DELETE** /api/v2/journey/externalevents/configurations/{configId} | Delete an external events configuration.
 [**deleteJourneyExternaleventsSchema**](JourneyApi#deleteJourneyExternaleventsSchema) | **DELETE** /api/v2/journey/externalevents/schemas/{schemaId} | Delete a schema
-[**deleteJourneyOutcome**](JourneyApi#deleteJourneyOutcome) | **DELETE** /api/v2/journey/outcomes/{outcomeId} | Deprecated. Delete an outcome.
 [**deleteJourneyOutcomesPredictor**](JourneyApi#deleteJourneyOutcomesPredictor) | **DELETE** /api/v2/journey/outcomes/predictors/{predictorId} | Deprecated. Delete an outcome predictor.
 [**deleteJourneySegment**](JourneyApi#deleteJourneySegment) | **DELETE** /api/v2/journey/segments/{segmentId} | Delete a segment.
 [**deleteJourneyView**](JourneyApi#deleteJourneyView) | **DELETE** /api/v2/journey/views/{viewId} | Delete a Journey View by ID
@@ -38,8 +37,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**getJourneyExternaleventsSchemasCoretype**](JourneyApi#getJourneyExternaleventsSchemasCoretype) | **GET** /api/v2/journey/externalevents/schemas/coretypes/{coreTypeName} | Get a core type from which all schemas are built
 [**getJourneyExternaleventsSchemasCoretypes**](JourneyApi#getJourneyExternaleventsSchemasCoretypes) | **GET** /api/v2/journey/externalevents/schemas/coretypes | Get the list of core types enabled for a specific namespace.
 [**getJourneyExternaleventsSchemasLimits**](JourneyApi#getJourneyExternaleventsSchemasLimits) | **GET** /api/v2/journey/externalevents/schemas/limits | Get quantitative limits on schemas
-[**getJourneyOutcome**](JourneyApi#getJourneyOutcome) | **GET** /api/v2/journey/outcomes/{outcomeId} | Deprecated. Retrieve a single outcome.
-[**getJourneyOutcomes**](JourneyApi#getJourneyOutcomes) | **GET** /api/v2/journey/outcomes | Deprecated. Retrieve all outcomes.
 [**getJourneyOutcomesAttributionsJob**](JourneyApi#getJourneyOutcomesAttributionsJob) | **GET** /api/v2/journey/outcomes/attributions/jobs/{jobId} | Deprecated. Get job status.
 [**getJourneyOutcomesAttributionsJobResults**](JourneyApi#getJourneyOutcomesAttributionsJobResults) | **GET** /api/v2/journey/outcomes/attributions/jobs/{jobId}/results | Deprecated. Get outcome attribution entities from completed job.
 [**getJourneyOutcomesPredictor**](JourneyApi#getJourneyOutcomesPredictor) | **GET** /api/v2/journey/outcomes/predictors/{predictorId} | Deprecated. Retrieve a single outcome predictor.
@@ -60,6 +57,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**getJourneyViewVersionJobsLatest**](JourneyApi#getJourneyViewVersionJobsLatest) | **GET** /api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/latest | Get the latest job of a journey view version.
 [**getJourneyViews**](JourneyApi#getJourneyViews) | **GET** /api/v2/journey/views | Get a list of Journey Views
 [**getJourneyViewsDataDetails**](JourneyApi#getJourneyViewsDataDetails) | **GET** /api/v2/journey/views/data/details | Get details about the data available for journey queries including oldest and newest event dates
+[**getJourneyViewsEffortScores**](JourneyApi#getJourneyViewsEffortScores) | **GET** /api/v2/journey/views/effort/scores | Get effort score data
 [**getJourneyViewsEventdefinition**](JourneyApi#getJourneyViewsEventdefinition) | **GET** /api/v2/journey/views/eventdefinitions/{eventDefinitionId} | Get an Event Definition
 [**getJourneyViewsEventdefinitions**](JourneyApi#getJourneyViewsEventdefinitions) | **GET** /api/v2/journey/views/eventdefinitions | Get a list of Event Definitions
 [**getJourneyViewsEventdefinitionsExternal**](JourneyApi#getJourneyViewsEventdefinitionsExternal) | **GET** /api/v2/journey/views/eventdefinitions/external | Get external events for journey views
@@ -70,7 +68,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**patchJourneyActionmap**](JourneyApi#patchJourneyActionmap) | **PATCH** /api/v2/journey/actionmaps/{actionMapId} | Update single action map.
 [**patchJourneyActiontemplate**](JourneyApi#patchJourneyActiontemplate) | **PATCH** /api/v2/journey/actiontemplates/{actionTemplateId} | Update a single action template.
 [**patchJourneyExternaleventsConfiguration**](JourneyApi#patchJourneyExternaleventsConfiguration) | **PATCH** /api/v2/journey/externalevents/configurations/{configId} | Update an external events configuration.
-[**patchJourneyOutcome**](JourneyApi#patchJourneyOutcome) | **PATCH** /api/v2/journey/outcomes/{outcomeId} | Deprecated. Update an outcome.
 [**patchJourneySegment**](JourneyApi#patchJourneySegment) | **PATCH** /api/v2/journey/segments/{segmentId} | Update a segment.
 [**patchJourneyViewVersionJob**](JourneyApi#patchJourneyViewVersionJob) | **PATCH** /api/v2/journey/views/{viewId}/versions/{journeyVersionId}/jobs/{jobId} | Update the job for a journey view version. Only the status can be changed and only to Cancelled
 [**postAnalyticsJourneysAggregatesJobs**](JourneyApi#postAnalyticsJourneysAggregatesJobs) | **POST** /api/v2/analytics/journeys/aggregates/jobs | Query for journey aggregates asynchronously
@@ -86,7 +83,6 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**postJourneyExternaleventsConfigurations**](JourneyApi#postJourneyExternaleventsConfigurations) | **POST** /api/v2/journey/externalevents/configurations | Create an external events configuration.
 [**postJourneyExternaleventsSchemas**](JourneyApi#postJourneyExternaleventsSchemas) | **POST** /api/v2/journey/externalevents/schemas | Create a schema
 [**postJourneyFlowsPathsQuery**](JourneyApi#postJourneyFlowsPathsQuery) | **POST** /api/v2/journey/flows/paths/query | Query for flow paths.
-[**postJourneyOutcomes**](JourneyApi#postJourneyOutcomes) | **POST** /api/v2/journey/outcomes | Deprecated. Create an outcome.
 [**postJourneyOutcomesAttributionsJobs**](JourneyApi#postJourneyOutcomesAttributionsJobs) | **POST** /api/v2/journey/outcomes/attributions/jobs | Deprecated. Create Outcome Attributions
 [**postJourneyOutcomesPredictors**](JourneyApi#postJourneyOutcomesPredictors) | **POST** /api/v2/journey/outcomes/predictors | Deprecated. Create an outcome predictor.
 [**postJourneySegments**](JourneyApi#postJourneySegments) | **POST** /api/v2/journey/segments | Create a segment.
@@ -383,68 +379,6 @@ apiInstance.deleteJourneyExternaleventsSchema(schemaId, opts)
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
  **schemaId** | **String** | Schema ID |  |
- **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
-
-### Return type
-
-void (no response body)
-
-
-## deleteJourneyOutcome
-
-> void deleteJourneyOutcome(outcomeId, opts)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-DELETE /api/v2/journey/outcomes/{outcomeId}
-
-Deprecated. Delete an outcome.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions:
-
-* journey:outcome:delete
-
-### Example Usage
-
-```{"language":"javascript"}
-// Browser
-const platformClient = require('platformClient');
-// Node
-const platformClient = require('purecloud-platform-client-v2');
-
-// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
-platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
-
-let apiInstance = new platformClient.JourneyApi();
-
-let outcomeId = "outcomeId_example"; // String | ID of the outcome.
-let opts = { 
-  'customHeaders': {  // Object.<string, string> | Request Custom Headers
-    'X-Service-Name': 'customer-service',
-    'X-Request-ID': 'req-12345'
-  }
-};
-
-apiInstance.deleteJourneyOutcome(outcomeId, opts)
-  .then(() => {
-    console.log('deleteJourneyOutcome returned successfully.');
-  })
-  .catch((err) => {
-    console.log('There was a failure calling deleteJourneyOutcome');
-    console.error(err);
-  });
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
- **outcomeId** | **String** | ID of the outcome. |  |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
 
 ### Return type
@@ -2007,140 +1941,6 @@ apiInstance.getJourneyExternaleventsSchemasLimits(opts)
 **SchemaQuantityLimits**
 
 
-## getJourneyOutcome
-
-> Outcome getJourneyOutcome(outcomeId, opts)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-GET /api/v2/journey/outcomes/{outcomeId}
-
-Deprecated. Retrieve a single outcome.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions:
-
-* journey:outcome:view
-
-### Example Usage
-
-```{"language":"javascript"}
-// Browser
-const platformClient = require('platformClient');
-// Node
-const platformClient = require('purecloud-platform-client-v2');
-
-// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
-platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
-
-let apiInstance = new platformClient.JourneyApi();
-
-let outcomeId = "outcomeId_example"; // String | ID of the outcome.
-let opts = { 
-  'customHeaders': {  // Object.<string, string> | Request Custom Headers
-    'X-Service-Name': 'customer-service',
-    'X-Request-ID': 'req-12345'
-  }
-};
-
-apiInstance.getJourneyOutcome(outcomeId, opts)
-  .then((data) => {
-    console.log(`getJourneyOutcome success! data: ${JSON.stringify(data, null, 2)}`);
-  })
-  .catch((err) => {
-    console.log('There was a failure calling getJourneyOutcome');
-    console.error(err);
-  });
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
- **outcomeId** | **String** | ID of the outcome. |  |
- **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
-
-### Return type
-
-**Outcome**
-
-
-## getJourneyOutcomes
-
-> OutcomeListing getJourneyOutcomes(opts)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-GET /api/v2/journey/outcomes
-
-Deprecated. Retrieve all outcomes.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions:
-
-* journey:outcome:view
-
-### Example Usage
-
-```{"language":"javascript"}
-// Browser
-const platformClient = require('platformClient');
-// Node
-const platformClient = require('purecloud-platform-client-v2');
-
-// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
-platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
-
-let apiInstance = new platformClient.JourneyApi();
-
-let opts = { 
-  'pageNumber': 1, // Number | Page number
-  'pageSize': 25, // Number | Page size
-  'sortBy': "sortBy_example", // String | Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).
-  'outcomeIds': ["outcomeIds_example"], // [String] | IDs of outcomes to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 20 outcomes are allowed per request.
-  'queryFields': ["queryFields_example"], // [String] | Outcome field(s) to query on. Requires 'queryValue' to also be set.
-  'queryValue': "queryValue_example", // String | Value to query on using fuzzy matching. Requires 'queryFields' to also be set.
-  'customHeaders': {  // Object.<string, string> | Request Custom Headers
-    'X-Service-Name': 'customer-service',
-    'X-Request-ID': 'req-12345'
-  }
-};
-
-apiInstance.getJourneyOutcomes(opts)
-  .then((data) => {
-    console.log(`getJourneyOutcomes success! data: ${JSON.stringify(data, null, 2)}`);
-  })
-  .catch((err) => {
-    console.log('There was a failure calling getJourneyOutcomes');
-    console.error(err);
-  });
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
- **pageNumber** | **Number** | Page number | [optional] [default to 1] |
- **pageSize** | **Number** | Page size | [optional] [default to 25] |
- **sortBy** | **String** | Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate). | [optional]  |
- **outcomeIds** | **[String]** | IDs of outcomes to return. Use of this parameter is not compatible with pagination, sorting or querying. A maximum of 20 outcomes are allowed per request. | [optional]  |
- **queryFields** | **[String]** | Outcome field(s) to query on. Requires 'queryValue' to also be set. | [optional]  |
- **queryValue** | **String** | Value to query on using fuzzy matching. Requires 'queryFields' to also be set. | [optional]  |
- **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
-
-### Return type
-
-**OutcomeListing**
-
-
 ## getJourneyOutcomesAttributionsJob
 
 > OutcomeAttributionJobStateResponse getJourneyOutcomesAttributionsJob(jobId, opts)
@@ -2474,7 +2274,7 @@ platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
 let apiInstance = new platformClient.JourneyApi();
 
 let opts = { 
-  'sortBy': "sortBy_example", // String | Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).
+  'sortBy': "sortBy_example", // String | Field(s) to sort by. The response can be sorted by any first level property on the Segment response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate).
   'pageSize': 25, // Number | Page size
   'pageNumber': 1, // Number | Page number
   'isActive': true, // Boolean | Determines whether or not to show only active segments.
@@ -2503,7 +2303,7 @@ apiInstance.getJourneySegments(opts)
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
- **sortBy** | **String** | Field(s) to sort by. The response can be sorted by any first level property on the Outcome response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate). | [optional]  |
+ **sortBy** | **String** | Field(s) to sort by. The response can be sorted by any first level property on the Segment response. Prefix with '-' for descending (e.g. sortBy=displayName,-createdDate). | [optional]  |
  **pageSize** | **Number** | Page size | [optional] [default to 25] |
  **pageNumber** | **Number** | Page number | [optional] [default to 1] |
  **isActive** | **Boolean** | Determines whether or not to show only active segments. | [optional]  |
@@ -3365,6 +3165,65 @@ apiInstance.getJourneyViewsDataDetails(opts)
 **DataRange**
 
 
+## getJourneyViewsEffortScores
+
+> EffortScoreResponse getJourneyViewsEffortScores(opts)
+
+
+GET /api/v2/journey/views/effort/scores
+
+Get effort score data
+
+Requires ALL permissions:
+
+* journey:viewsEffort:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.JourneyApi();
+
+let opts = { 
+  'days': 30, // Number | Trailing window length, in days (window always includes today)
+  'band': "All", // String | Effort score band to filter by
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getJourneyViewsEffortScores(opts)
+  .then((data) => {
+    console.log(`getJourneyViewsEffortScores success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getJourneyViewsEffortScores');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **days** | **Number** | Trailing window length, in days (window always includes today) | [optional] [default to 30]<br />**Values**: 7, 14, 30, 45 |
+ **band** | **String** | Effort score band to filter by | [optional] [default to All]<br />**Values**: VeryLow, Low, High, VeryHigh, All |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**EffortScoreResponse**
+
+
 ## getJourneyViewsEventdefinition
 
 > JourneyEventDefinition getJourneyViewsEventdefinition(eventDefinitionId, opts)
@@ -3944,70 +3803,6 @@ apiInstance.patchJourneyExternaleventsConfiguration(configId, opts)
 ### Return type
 
 **ExternalEventsConfiguration**
-
-
-## patchJourneyOutcome
-
-> Outcome patchJourneyOutcome(outcomeId, opts)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-PATCH /api/v2/journey/outcomes/{outcomeId}
-
-Deprecated. Update an outcome.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions:
-
-* journey:outcome:edit
-
-### Example Usage
-
-```{"language":"javascript"}
-// Browser
-const platformClient = require('platformClient');
-// Node
-const platformClient = require('purecloud-platform-client-v2');
-
-// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
-platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
-
-let apiInstance = new platformClient.JourneyApi();
-
-let outcomeId = "outcomeId_example"; // String | ID of the outcome.
-let opts = { 
-  'body': {}, // Object | 
-  'customHeaders': {  // Object.<string, string> | Request Custom Headers
-    'X-Service-Name': 'customer-service',
-    'X-Request-ID': 'req-12345'
-  }
-};
-
-apiInstance.patchJourneyOutcome(outcomeId, opts)
-  .then((data) => {
-    console.log(`patchJourneyOutcome success! data: ${JSON.stringify(data, null, 2)}`);
-  })
-  .catch((err) => {
-    console.log('There was a failure calling patchJourneyOutcome');
-    console.error(err);
-  });
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
- **outcomeId** | **String** | ID of the outcome. |  |
- **body** | **Object** |  | [optional]  |
- **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
-
-### Return type
-
-**Outcome**
 
 
 ## patchJourneySegment
@@ -4874,68 +4669,6 @@ apiInstance.postJourneyFlowsPathsQuery(opts)
 **FlowPaths**
 
 
-## postJourneyOutcomes
-
-> Outcome postJourneyOutcomes(opts)
-
-:::{"alert":"warning","title":"Deprecated","collapsible":false,"autoCollapse":false}
-This resource has been deprecated
-:::
-
-POST /api/v2/journey/outcomes
-
-Deprecated. Create an outcome.
-
-Journey Outcomes is being removed. See https://help.genesys.cloud/announcements/genesys-cloud/deprecation-journey-outcomes/
-
-Requires ANY permissions:
-
-* journey:outcome:add
-
-### Example Usage
-
-```{"language":"javascript"}
-// Browser
-const platformClient = require('platformClient');
-// Node
-const platformClient = require('purecloud-platform-client-v2');
-
-// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
-platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
-
-let apiInstance = new platformClient.JourneyApi();
-
-let opts = { 
-  'body': {}, // Object | 
-  'customHeaders': {  // Object.<string, string> | Request Custom Headers
-    'X-Service-Name': 'customer-service',
-    'X-Request-ID': 'req-12345'
-  }
-};
-
-apiInstance.postJourneyOutcomes(opts)
-  .then((data) => {
-    console.log(`postJourneyOutcomes success! data: ${JSON.stringify(data, null, 2)}`);
-  })
-  .catch((err) => {
-    console.log('There was a failure calling postJourneyOutcomes');
-    console.error(err);
-  });
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
- **body** | **Object** |  | [optional]  |
- **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
-
-### Return type
-
-**Outcome**
-
-
 ## postJourneyOutcomesAttributionsJobs
 
 > OutcomeAttributionAsyncResponse postJourneyOutcomesAttributionsJobs(opts)
@@ -5713,4 +5446,4 @@ apiInstance.putJourneyViewsEventdefinitionActivate(eventDefinitionId, opts)
 **ActivateExternalEventResponse**
 
 
-_purecloud-platform-client-v2@267.1.0_
+_purecloud-platform-client-v2@268.0.0_

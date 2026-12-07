@@ -52,6 +52,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**getConversationSuggestion**](ConversationsApi#getConversationSuggestion) | **GET** /api/v2/conversations/{conversationId}/suggestions/{suggestionId} | Get Suggestion.
 [**getConversationSuggestions**](ConversationsApi#getConversationSuggestions) | **GET** /api/v2/conversations/{conversationId}/suggestions | Get all suggestions for a conversation.
 [**getConversationSummaries**](ConversationsApi#getConversationSummaries) | **GET** /api/v2/conversations/{conversationId}/summaries | Get the summaries of the conversation.
+[**getConversationSummary**](ConversationsApi#getConversationSummary) | **GET** /api/v2/conversations/{conversationId}/summaries/{summaryId} | Get a single conversation summary by ID.
 [**getConversations**](ConversationsApi#getConversations) | **GET** /api/v2/conversations | Get active conversations for the logged in user
 [**getConversationsCall**](ConversationsApi#getConversationsCall) | **GET** /api/v2/conversations/calls/{conversationId} | Get call conversation
 [**getConversationsCallParticipantCommunicationWrapup**](ConversationsApi#getConversationsCallParticipantCommunicationWrapup) | **GET** /api/v2/conversations/calls/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Get the wrap-up for this conversation communication. 
@@ -258,6 +259,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**postConversationsEmailParticipantCommunicationWrapup**](ConversationsApi#postConversationsEmailParticipantCommunicationWrapup) | **POST** /api/v2/conversations/emails/{conversationId}/participants/{participantId}/communications/{communicationId}/wrapup | Apply wrap-up for this conversation communication
 [**postConversationsEmailParticipantReplace**](ConversationsApi#postConversationsEmailParticipantReplace) | **POST** /api/v2/conversations/emails/{conversationId}/participants/{participantId}/replace | Replace this participant with the specified user and/or address
 [**postConversationsEmailReconnect**](ConversationsApi#postConversationsEmailReconnect) | **POST** /api/v2/conversations/emails/{conversationId}/reconnect | Reconnect the user to the most recently disconnected customer on a fully disconnected email conversation
+[**postConversationsEmailSummaries**](ConversationsApi#postConversationsEmailSummaries) | **POST** /api/v2/conversations/emails/{conversationId}/summaries | Request an on-demand summary for an email conversation.
 [**postConversationsEmails**](ConversationsApi#postConversationsEmails) | **POST** /api/v2/conversations/emails | Create an email conversation
 [**postConversationsEmailsAgentless**](ConversationsApi#postConversationsEmailsAgentless) | **POST** /api/v2/conversations/emails/agentless | Create an email conversation, per API
 [**postConversationsFaxes**](ConversationsApi#postConversationsFaxes) | **POST** /api/v2/conversations/faxes | Create Fax Conversation
@@ -3010,6 +3012,65 @@ apiInstance.getConversationSummaries(conversationId, opts)
 ### Return type
 
 **ConversationSummariesGetResponse**
+
+
+## getConversationSummary
+
+> ConversationSummary getConversationSummary(conversationId, summaryId, opts)
+
+
+GET /api/v2/conversations/{conversationId}/summaries/{summaryId}
+
+Get a single conversation summary by ID.
+
+Requires ALL permissions:
+
+* conversation:summary:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.ConversationsApi();
+
+let conversationId = "conversationId_example"; // String | Conversation ID
+let summaryId = "summaryId_example"; // String | Summary ID
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getConversationSummary(conversationId, summaryId, opts)
+  .then((data) => {
+    console.log(`getConversationSummary success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getConversationSummary');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **conversationId** | **String** | Conversation ID |  |
+ **summaryId** | **String** | Summary ID |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**ConversationSummary**
 
 
 ## getConversations
@@ -15309,6 +15370,65 @@ apiInstance.postConversationsEmailReconnect(conversationId, opts)
 void (no response body)
 
 
+## postConversationsEmailSummaries
+
+> OnDemandEmailSummaryAcceptedResponse postConversationsEmailSummaries(conversationId, opts)
+
+
+POST /api/v2/conversations/emails/{conversationId}/summaries
+
+Request an on-demand summary for an email conversation.
+
+Requires ALL permissions:
+
+* conversation:emailSummary:add
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.ConversationsApi();
+
+let conversationId = "conversationId_example"; // String | Conversation ID
+let opts = { 
+  'body': {}, // Object | On-demand summary request
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postConversationsEmailSummaries(conversationId, opts)
+  .then((data) => {
+    console.log(`postConversationsEmailSummaries success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postConversationsEmailSummaries');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **conversationId** | **String** | Conversation ID |  |
+ **body** | **Object** | On-demand summary request | [optional]  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**OnDemandEmailSummaryAcceptedResponse**
+
+
 ## postConversationsEmails
 
 > EmailConversation postConversationsEmails(body, opts)
@@ -19267,4 +19387,4 @@ apiInstance.putConversationsVideoRecordingstate(conversationId, body, opts)
 **&#39;String&#39;**
 
 
-_purecloud-platform-client-v2@267.1.0_
+_purecloud-platform-client-v2@268.0.0_
