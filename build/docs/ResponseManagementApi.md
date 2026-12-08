@@ -20,6 +20,7 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**getResponsemanagementResponsesDivisionview**](ResponseManagementApi#getResponsemanagementResponsesDivisionview) | **GET** /api/v2/responsemanagement/responses/divisionviews/{responseId} | Get details about an existing response.
 [**postResponsemanagementLibraries**](ResponseManagementApi#postResponsemanagementLibraries) | **POST** /api/v2/responsemanagement/libraries | Create a response library.
 [**postResponsemanagementLibrariesBulk**](ResponseManagementApi#postResponsemanagementLibrariesBulk) | **POST** /api/v2/responsemanagement/libraries/bulk | Get response libraries.
+[**postResponsemanagementLibrariesDivisionviewsQuery**](ResponseManagementApi#postResponsemanagementLibrariesDivisionviewsQuery) | **POST** /api/v2/responsemanagement/libraries/divisionviews/query | Query libraries using criteria.
 [**postResponsemanagementLibrariesQuery**](ResponseManagementApi#postResponsemanagementLibrariesQuery) | **POST** /api/v2/responsemanagement/libraries/query | Query libraries using criteria. Users can set DivisionId parameter as '*' to fetch libraries that aren't associated with any divisions.
 [**postResponsemanagementResponseassetsBulk**](ResponseManagementApi#postResponsemanagementResponseassetsBulk) | **POST** /api/v2/responsemanagement/responseassets/bulk | Get response assets.
 [**postResponsemanagementResponseassetsSearch**](ResponseManagementApi#postResponsemanagementResponseassetsSearch) | **POST** /api/v2/responsemanagement/responseassets/search | Search response assets
@@ -855,6 +856,67 @@ apiInstance.postResponsemanagementLibrariesBulk(body, opts)
 **LibraryEntityListing**
 
 
+## postResponsemanagementLibrariesDivisionviewsQuery
+
+> LibraryDivisionViewEntityListing postResponsemanagementLibrariesDivisionviewsQuery(body, opts)
+
+
+POST /api/v2/responsemanagement/libraries/divisionviews/query
+
+Query libraries using criteria.
+
+Requires ANY permissions:
+
+* responses:library:search
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.ResponseManagementApi();
+
+let body = {}; // Object | Query libraries.
+let opts = { 
+  'pageNumber': 1, // Number | Page number
+  'pageSize': 25, // Number | Page size
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postResponsemanagementLibrariesDivisionviewsQuery(body, opts)
+  .then((data) => {
+    console.log(`postResponsemanagementLibrariesDivisionviewsQuery success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postResponsemanagementLibrariesDivisionviewsQuery');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **body** | **Object** | Query libraries. |  |
+ **pageNumber** | **Number** | Page number | [optional] [default to 1] |
+ **pageSize** | **Number** | Page size | [optional] [default to 25] |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**LibraryDivisionViewEntityListing**
+
+
 ## postResponsemanagementLibrariesQuery
 
 > LibraryEntityListing postResponsemanagementLibrariesQuery(body, opts)
@@ -1445,4 +1507,4 @@ apiInstance.putResponsemanagementResponseasset(responseAssetId, body, opts)
 **ResponseAsset**
 
 
-_purecloud-platform-client-v2@268.0.0_
+_purecloud-platform-client-v2@268.1.0_

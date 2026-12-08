@@ -1495,6 +1495,7 @@ Create Learning Assignment
 Requires ANY permissions:
 
 * learning:assignment:add
+* learning:assignmentOnSchedule:add
 
 ### Example Usage
 
@@ -2368,4 +2369,4 @@ apiInstance.putLearningModuleRule(moduleId, body, opts)
 **LearningModuleRule**
 
 
-_purecloud-platform-client-v2@268.0.0_
+_purecloud-platform-client-v2@268.1.0_

@@ -5,7 +5,7 @@ class TelephonyApi {
 	/**
 	 * Telephony service.
 	 * @module purecloud-platform-client-v2/api/TelephonyApi
-	 * @version 268.0.0
+	 * @version 268.1.0
 	 */
 
 	/**
@@ -19,6 +19,36 @@ class TelephonyApi {
 		this.apiClient = apiClient || ApiClient.instance;
 	}
 
+
+	/**
+	 * Deletes a caller id group.
+	 * 
+	 * @param {String} callerIdGroupId caller id group id
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	deleteTelephonyCalleridgroup(callerIdGroupId, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'callerIdGroupId' is set
+		if (callerIdGroupId === undefined || callerIdGroupId === null || callerIdGroupId === '') {
+			throw 'Missing the required parameter "callerIdGroupId" when calling deleteTelephonyCalleridgroup';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/telephony/calleridgroups/{callerIdGroupId}', 
+			'DELETE', 
+			{ 'callerIdGroupId': callerIdGroupId },
+			{  },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
 
 	/**
 	 * Delete a link
@@ -95,6 +125,91 @@ class TelephonyApi {
 			'GET', 
 			{  },
 			{  },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Gets a caller id group.
+	 * 
+	 * @param {String} callerIdGroupId caller id group id
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	getTelephonyCalleridgroup(callerIdGroupId, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'callerIdGroupId' is set
+		if (callerIdGroupId === undefined || callerIdGroupId === null || callerIdGroupId === '') {
+			throw 'Missing the required parameter "callerIdGroupId" when calling getTelephonyCalleridgroup';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/telephony/calleridgroups/{callerIdGroupId}', 
+			'GET', 
+			{ 'callerIdGroupId': callerIdGroupId },
+			{  },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Lists caller id groups.
+	 * 
+	 * @param {Object} opts Optional parameters
+	 * @param {Number} opts.pageSize Page size (default to 100)
+	 * @param {Number} opts.pageNumber Page number (default to 1)
+	 * @param {Array.<String>} opts.divisionId List of divisionIds on which to filter.
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	getTelephonyCalleridgroups(opts) { 
+		opts = opts || {};
+		
+
+		return this.apiClient.callApi(
+			'/api/v2/telephony/calleridgroups', 
+			'GET', 
+			{  },
+			{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'divisionId': this.apiClient.buildCollectionParam(opts['divisionId'], 'multi') },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Gets current user's effective list of caller ids.
+	 * Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the includeGroupNumberInUserCallerIdLists property set to true
+	 * @param {Object} opts Optional parameters
+	 * @param {Number} opts.pageSize Page size (default to 100)
+	 * @param {Number} opts.pageNumber Page number (default to 1)
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	getTelephonyCalleridgroupsEffectiveMe(opts) { 
+		opts = opts || {};
+		
+
+		return this.apiClient.callApi(
+			'/api/v2/telephony/calleridgroups/effective/me', 
+			'GET', 
+			{  },
+			{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'] },
 			{  },
 			{  },
 			null, 
@@ -493,6 +608,67 @@ class TelephonyApi {
 	}
 
 	/**
+	 * Creates a caller id group.
+	 * 
+	 * @param {Object} body Caller ID Group
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	postTelephonyCalleridgroups(body, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'body' is set
+		if (body === undefined || body === null) {
+			throw 'Missing the required parameter "body" when calling postTelephonyCalleridgroups';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/telephony/calleridgroups', 
+			'POST', 
+			{  },
+			{  },
+			{  },
+			{  },
+			body, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Searches caller id groups.
+	 * 
+	 * @param {Object} body Search request options
+	 * @param {Object} opts Optional parameters
+	 * @param {Array.<String>} opts.divisionId List of divisionIds on which to filter.
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	postTelephonyCalleridgroupsSearch(body, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'body' is set
+		if (body === undefined || body === null) {
+			throw 'Missing the required parameter "body" when calling postTelephonyCalleridgroupsSearch';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/telephony/calleridgroups/search', 
+			'POST', 
+			{  },
+			{ 'divisionId': this.apiClient.buildCollectionParam(opts['divisionId'], 'multi') },
+			{  },
+			{  },
+			body, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
 	 * Update the routing of numbers for one or multiple organizations
 	 * 
 	 * @param {Array.<Object>} body drRoutingList
@@ -726,6 +902,41 @@ class TelephonyApi {
 			'/api/v2/telephony/agents/greetings/me', 
 			'PUT', 
 			{  },
+			{  },
+			{  },
+			{  },
+			body, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Updates a caller id group.
+	 * 
+	 * @param {String} callerIdGroupId caller id group id
+	 * @param {Object} body Caller ID Group
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	putTelephonyCalleridgroup(callerIdGroupId, body, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'callerIdGroupId' is set
+		if (callerIdGroupId === undefined || callerIdGroupId === null || callerIdGroupId === '') {
+			throw 'Missing the required parameter "callerIdGroupId" when calling putTelephonyCalleridgroup';
+		}
+		// verify the required parameter 'body' is set
+		if (body === undefined || body === null) {
+			throw 'Missing the required parameter "body" when calling putTelephonyCalleridgroup';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/telephony/calleridgroups/{callerIdGroupId}', 
+			'PUT', 
+			{ 'callerIdGroupId': callerIdGroupId },
 			{  },
 			{  },
 			{  },

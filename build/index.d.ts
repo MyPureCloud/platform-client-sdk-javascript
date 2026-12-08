@@ -11847,6 +11847,7 @@ declare class ResponseManagementApi {
   	getResponsemanagementResponsesDivisionview(responseId: string, opts?: ResponseManagementApi.getResponsemanagementResponsesDivisionviewOptions): Promise<Models.ResponseDivisionView>;
   	postResponsemanagementLibraries(body: Models.Library, opts?: ResponseManagementApi.postResponsemanagementLibrariesOptions): Promise<Models.Library>;
   	postResponsemanagementLibrariesBulk(body: Models.LibraryBatchRequest, opts?: ResponseManagementApi.postResponsemanagementLibrariesBulkOptions): Promise<Models.LibraryEntityListing>;
+  	postResponsemanagementLibrariesDivisionviewsQuery(body: Models.QueryCriteriaQuery, opts?: ResponseManagementApi.postResponsemanagementLibrariesDivisionviewsQueryOptions): Promise<Models.LibraryDivisionViewEntityListing>;
   	postResponsemanagementLibrariesQuery(body: Models.QueryCriteriaQuery, opts?: ResponseManagementApi.postResponsemanagementLibrariesQueryOptions): Promise<Models.LibraryEntityListing>;
   	postResponsemanagementResponseassetsBulk(body: Models.ResponseAssetBulkRequest, opts?: ResponseManagementApi.postResponsemanagementResponseassetsBulkOptions): Promise<Models.ResponseAssetEntityListing>;
   	postResponsemanagementResponseassetsSearch(body: Models.ResponseAssetSearchRequest, opts?: ResponseManagementApi.postResponsemanagementResponseassetsSearchOptions): Promise<Models.ResponseAssetSearchResults>;
@@ -11912,6 +11913,11 @@ declare namespace ResponseManagementApi {
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postResponsemanagementLibrariesBulkOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface postResponsemanagementLibrariesDivisionviewsQueryOptions { 
+		"pageNumber"?: number;
+		"pageSize"?: number;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface postResponsemanagementLibrariesQueryOptions { 
@@ -14513,9 +14519,13 @@ declare namespace TeamsApi {
 
 declare class TelephonyApi {
 	constructor(apiClient?: ApiClientClass);
+  	deleteTelephonyCalleridgroup(callerIdGroupId: string, opts?: TelephonyApi.deleteTelephonyCalleridgroupOptions): Promise<void>;
   	deleteTelephonyOrganizationLinkTargetOrganizationId(targetOrganizationId: string, opts?: TelephonyApi.deleteTelephonyOrganizationLinkTargetOrganizationIdOptions): Promise<void>;
   	getTelephonyAgentGreetings(agentId: string, opts?: TelephonyApi.getTelephonyAgentGreetingsOptions): Promise<Models.AgentGreeting>;
   	getTelephonyAgentsGreetingsMe(opts?: TelephonyApi.getTelephonyAgentsGreetingsMeOptions): Promise<Models.SelfAgentGreeting>;
+  	getTelephonyCalleridgroup(callerIdGroupId: string, opts?: TelephonyApi.getTelephonyCalleridgroupOptions): Promise<Models.CallerIdGroup>;
+  	getTelephonyCalleridgroups(opts?: TelephonyApi.getTelephonyCalleridgroupsOptions): Promise<Models.CallerIdGroupEntityListing>;
+  	getTelephonyCalleridgroupsEffectiveMe(opts?: TelephonyApi.getTelephonyCalleridgroupsEffectiveMeOptions): Promise<Models.OwnedCallerIdPagedEntityListing>;
   	getTelephonyCallsMetrics(opts?: TelephonyApi.getTelephonyCallsMetricsOptions): Promise<Models.OrganizationCallMetrics>;
   	getTelephonyMediaregions(opts?: TelephonyApi.getTelephonyMediaregionsOptions): Promise<Models.MediaRegions>;
   	getTelephonyNumbersRouting(opts?: TelephonyApi.getTelephonyNumbersRoutingOptions): Promise<Models.NumberRoutingListing>;
@@ -14529,6 +14539,8 @@ declare class TelephonyApi {
   	getTelephonySiptraces(dateStart: string, dateEnd: string, opts?: TelephonyApi.getTelephonySiptracesOptions): Promise<Models.SipSearchResult>;
   	getTelephonySiptracesDownloadDownloadId(downloadId: string, opts?: TelephonyApi.getTelephonySiptracesDownloadDownloadIdOptions): Promise<Models.SignedUrlResponse>;
   	patchTelephonyOrganizationLinkApproveRequestingOrganizationId(requestingOrganizationId: string, body: Models.OrganizationLinkApprovalRequest, opts?: TelephonyApi.patchTelephonyOrganizationLinkApproveRequestingOrganizationIdOptions): Promise<void>;
+  	postTelephonyCalleridgroups(body: Models.CallerIdGroup, opts?: TelephonyApi.postTelephonyCalleridgroupsOptions): Promise<Models.CallerIdGroup>;
+  	postTelephonyCalleridgroupsSearch(body: Models.CallerIdGroupSearchRequest, opts?: TelephonyApi.postTelephonyCalleridgroupsSearchOptions): Promise<Models.CallerIdGroupsSearchResponse>;
   	postTelephonyNumbersRouting(body: Array<Models.NumberRoutingRequest>, opts?: TelephonyApi.postTelephonyNumbersRoutingOptions): Promise<void>;
   	postTelephonyNumbersRoutingAll(body: Models.DisasterRecoveryAllRoutingRequest, opts?: TelephonyApi.postTelephonyNumbersRoutingAllOptions): Promise<void>;
   	postTelephonyNumbersRoutingReset(body: Models.NumberRoutingResetOrganizationRequest, opts?: TelephonyApi.postTelephonyNumbersRoutingResetOptions): Promise<void>;
@@ -14537,10 +14549,14 @@ declare class TelephonyApi {
   	postTelephonySiptracesDownload(sIPSearchPublicRequest: Models.SIPSearchPublicRequest, opts?: TelephonyApi.postTelephonySiptracesDownloadOptions): Promise<Models.SipDownloadResponse>;
   	putTelephonyAgentGreetings(agentId: string, body: Models.AgentGreeting, opts?: TelephonyApi.putTelephonyAgentGreetingsOptions): Promise<Models.AgentGreeting>;
   	putTelephonyAgentsGreetingsMe(body: Models.SelfAgentGreeting, opts?: TelephonyApi.putTelephonyAgentsGreetingsMeOptions): Promise<Models.SelfAgentGreeting>;
+  	putTelephonyCalleridgroup(callerIdGroupId: string, body: Models.CallerIdGroup, opts?: TelephonyApi.putTelephonyCalleridgroupOptions): Promise<Models.CallerIdGroup>;
   	putTelephonySettings(body: Models.TelephonySettings, opts?: TelephonyApi.putTelephonySettingsOptions): Promise<Models.TelephonySettings>;
 }
 
 declare namespace TelephonyApi { 
+	export interface deleteTelephonyCalleridgroupOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
 	export interface deleteTelephonyOrganizationLinkTargetOrganizationIdOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
@@ -14548,6 +14564,20 @@ declare namespace TelephonyApi {
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getTelephonyAgentsGreetingsMeOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface getTelephonyCalleridgroupOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface getTelephonyCalleridgroupsOptions { 
+		"pageSize"?: number;
+		"pageNumber"?: number;
+		"divisionId"?: Array<string>;
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface getTelephonyCalleridgroupsEffectiveMeOptions { 
+		"pageSize"?: number;
+		"pageNumber"?: number;
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface getTelephonyCallsMetricsOptions { 
@@ -14606,6 +14636,13 @@ declare namespace TelephonyApi {
 	export interface patchTelephonyOrganizationLinkApproveRequestingOrganizationIdOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
+	export interface postTelephonyCalleridgroupsOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface postTelephonyCalleridgroupsSearchOptions { 
+		"divisionId"?: Array<string>;
+		"customHeaders"?: Record<string, string>;
+	}
 	export interface postTelephonyNumbersRoutingOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
@@ -14628,6 +14665,9 @@ declare namespace TelephonyApi {
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface putTelephonyAgentsGreetingsMeOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface putTelephonyCalleridgroupOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface putTelephonySettingsOptions { 
@@ -16566,8 +16606,10 @@ declare namespace WebMessagingApi {
 declare class WorkforceManagementApi {
 	constructor(apiClient?: ApiClientClass);
   	deleteWorkforcemanagementAdherenceAdjustment(adjustmentId: string, opts?: WorkforceManagementApi.deleteWorkforcemanagementAdherenceAdjustmentOptions): Promise<void>;
+  	deleteWorkforcemanagementAgentAdherenceAdjustment(agentId: string, adjustmentId: string, opts?: WorkforceManagementApi.deleteWorkforcemanagementAgentAdherenceAdjustmentOptions): Promise<void>;
   	deleteWorkforcemanagementBusinessunit(businessUnitId: string, opts?: WorkforceManagementApi.deleteWorkforcemanagementBusinessunitOptions): Promise<void>;
   	deleteWorkforcemanagementBusinessunitActivitycode(businessUnitId: string, activityCodeId: string, opts?: WorkforceManagementApi.deleteWorkforcemanagementBusinessunitActivitycodeOptions): Promise<void>;
+  	deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId: string, adjustmentIds: Array<string>, opts?: WorkforceManagementApi.deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkOptions): Promise<void>;
   	deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode(businessUnitId: string, reasonCodeId: string, opts?: WorkforceManagementApi.deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodeOptions): Promise<void>;
   	deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk(businessUnitId: string, ids: Array<string>, opts?: WorkforceManagementApi.deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulkOptions): Promise<void>;
   	deleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory(businessUnitId: string, capacityPlanId: string, opts?: WorkforceManagementApi.deleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistoryOptions): Promise<void>;
@@ -16817,6 +16859,7 @@ declare class WorkforceManagementApi {
   	postWorkforcemanagementAdherenceExplanations(body: Models.AddAdherenceExplanationAgentRequest, opts?: WorkforceManagementApi.postWorkforcemanagementAdherenceExplanationsOptions): Promise<Models.AdherenceExplanationAsyncResponse>;
   	postWorkforcemanagementAdherenceExplanationsQuery(body: Models.AgentQueryAdherenceExplanationsRequest, opts?: WorkforceManagementApi.postWorkforcemanagementAdherenceExplanationsQueryOptions): Promise<Models.QueryAdherenceExplanationsResponse>;
   	postWorkforcemanagementAdherenceHistoricalBulk(body: Models.WfmHistoricalAdherenceBulkQuery, opts?: WorkforceManagementApi.postWorkforcemanagementAdherenceHistoricalBulkOptions): Promise<Models.WfmHistoricalAdherenceBulkResponse>;
+  	postWorkforcemanagementAgentAdherenceAdjustments(agentId: string, body: Models.AddAdherenceAdjustmentAdminRequest, opts?: WorkforceManagementApi.postWorkforcemanagementAgentAdherenceAdjustmentsOptions): Promise<Models.AdherenceAdjustment>;
   	postWorkforcemanagementAgentAdherenceAdjustmentsQuery(agentId: string, body: Models.AgentQueryAdherenceAdjustmentsRequest, opts?: WorkforceManagementApi.postWorkforcemanagementAgentAdherenceAdjustmentsQueryOptions): Promise<Models.CursorAdherenceAdjustmentsListing>;
   	postWorkforcemanagementAgentAdherenceExplanations(agentId: string, body: Models.AddAdherenceExplanationAdminRequest, opts?: WorkforceManagementApi.postWorkforcemanagementAgentAdherenceExplanationsOptions): Promise<Models.AdherenceExplanationAsyncResponse>;
   	postWorkforcemanagementAgentAdherenceExplanationsQuery(agentId: string, body: Models.AgentQueryAdherenceExplanationsRequest, opts?: WorkforceManagementApi.postWorkforcemanagementAgentAdherenceExplanationsQueryOptions): Promise<Models.AgentQueryAdherenceExplanationsResponse>;
@@ -16974,10 +17017,16 @@ declare namespace WorkforceManagementApi {
 	export interface deleteWorkforcemanagementAdherenceAdjustmentOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
+	export interface deleteWorkforcemanagementAgentAdherenceAdjustmentOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
 	export interface deleteWorkforcemanagementBusinessunitOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface deleteWorkforcemanagementBusinessunitActivitycodeOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
+	export interface deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulkOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
 	export interface deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodeOptions { 
@@ -17796,6 +17845,9 @@ declare namespace WorkforceManagementApi {
 	export interface postWorkforcemanagementAdherenceHistoricalBulkOptions { 
 		"customHeaders"?: Record<string, string>;
 	}
+	export interface postWorkforcemanagementAgentAdherenceAdjustmentsOptions { 
+		"customHeaders"?: Record<string, string>;
+	}
 	export interface postWorkforcemanagementAgentAdherenceAdjustmentsQueryOptions { 
 		"before"?: string;
 		"after"?: string;
@@ -18342,11 +18394,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -18566,11 +18618,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -18595,11 +18647,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -18684,11 +18736,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -18729,11 +18781,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -18755,11 +18807,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -19085,6 +19137,14 @@ declare namespace Models {
 	export interface AcwSettings { 
 		"wrapupPrompt"?: string;
 		"timeoutMs"?: number;
+	}
+
+	export interface AddAdherenceAdjustmentAdminRequest { 
+		"reasonCodeId": string;
+		"startDate": string;
+		"lengthMinutes": number;
+		"submitterNotes"?: string;
+		"status"?: string;
 	}
 
 	export interface AddAdherenceAdjustmentAgentRequest { 
@@ -19512,11 +19572,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -19863,6 +19923,8 @@ declare namespace Models {
 		"status": string;
 		"schedule"?: Models.BuScheduleReference;
 		"systemMessageCode"?: string;
+		"shiftActivityRuleEvaluation"?: Models.OpportunityShiftActivityRuleEvaluation;
+		"scheduleChangeConstraintEvaluation"?: Models.OpportunityScheduleChangeConstraintEvaluation;
 		"reviewNote"?: string;
 		"denialCode"?: string;
 		"metadata": Models.WfmVersionedEntityMetadata;
@@ -19905,6 +19967,7 @@ declare namespace Models {
 		"endDate": string;
 		"reasonCodeIds"?: Array<string>;
 		"statuses"?: Array<string>;
+		"submitterIds"?: Array<string>;
 	}
 
 	export interface AgentQueryAdherenceExplanationsRequest { 
@@ -20041,11 +20104,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -21022,11 +21085,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -21709,11 +21772,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -22012,11 +22075,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -22514,11 +22577,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -22744,11 +22807,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -22818,11 +22881,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -23103,11 +23166,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -23731,11 +23794,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -23750,11 +23813,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -23820,11 +23883,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -23863,11 +23926,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -24371,6 +24434,7 @@ declare namespace Models {
 		"endDate": string;
 		"reasonCodeIds"?: Array<string>;
 		"statuses"?: Array<string>;
+		"submitterIds"?: Array<string>;
 		"userIds"?: Array<string>;
 		"managementUnitIds"?: Array<string>;
 	}
@@ -25506,11 +25570,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -25569,11 +25633,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -25680,11 +25744,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -25742,11 +25806,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -25904,11 +25968,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -26000,11 +26064,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -26090,6 +26154,82 @@ declare namespace Models {
 		"site"?: Models.DomainEntityRef;
 		"enableAgentReservation"?: boolean;
 		"maxCallbackDelayHours"?: number;
+	}
+
+	export interface CallerId { 
+		"customNumber": string;
+	}
+
+	export interface CallerIdGroup { 
+		"id"?: string;
+		"name": string;
+		"division"?: Models.Division;
+		"description"?: string;
+		"version"?: number;
+		"dateCreated"?: string;
+		"dateModified"?: string;
+		"modifiedBy"?: string;
+		"createdBy"?: string;
+		"modifiedByApp"?: string;
+		"createdByApp"?: string;
+		"users"?: Array<Models.DomainEntityRef>;
+		"directoryGroups"?: Array<Models.DomainEntityRef>;
+		"callerIds"?: Array<Models.CallerId>;
+		"selfUri"?: string;
+	}
+
+	export interface CallerIdGroupEntityListing { 
+		"entities"?: Array<Models.CallerIdGroup>;
+		"pageSize"?: number;
+		"pageNumber"?: number;
+		"total"?: number;
+		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
+		"nextUri"?: string;
+		"previousUri"?: string;
+		"lastUri"?: string;
+		"pageCount"?: number;
+	}
+
+	export interface CallerIdGroupSearchCriteria { 
+		"endValue"?: string;
+		"values"?: Array<string>;
+		"startValue"?: string;
+		"value"?: string;
+		"operator"?: string;
+		"group"?: Array<Models.CallerIdGroupSearchCriteria>;
+		"dateFormat"?: string;
+		"fields"?: Array<string>;
+		"type": string;
+	}
+
+	export interface CallerIdGroupSearchRequest { 
+		"sortOrder"?: string;
+		"sortBy"?: string;
+		"pageSize"?: number;
+		"pageNumber"?: number;
+		"sort"?: Array<Models.SearchSort>;
+		"query": Array<Models.CallerIdGroupSearchCriteria>;
+	}
+
+	export interface CallerIdGroupsSearchResponse { 
+		"total": number;
+		"pageCount": number;
+		"pageSize": number;
+		"pageNumber": number;
+		"previousPage"?: string;
+		"currentPage"?: string;
+		"nextPage"?: string;
+		"types": Array<string>;
+		"results": Array<Models.CallerIdGroup>;
+	}
+
+	export interface CallerIdOwnerDomainEntityRef { 
+		"id"?: string;
+		"name"?: string;
+		"selfUri"?: string;
+		"type": string;
 	}
 
 	export interface Callheader { 
@@ -26276,11 +26416,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -26289,11 +26429,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -26508,11 +26648,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -26626,11 +26766,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -27609,11 +27749,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -27715,11 +27855,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -28010,11 +28150,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -28156,11 +28296,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -28209,11 +28349,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -28255,11 +28395,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -28343,11 +28483,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -28511,11 +28651,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -28593,11 +28733,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -28606,11 +28746,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -28658,11 +28798,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -29007,11 +29147,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -29020,11 +29160,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -29280,11 +29420,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -29293,11 +29433,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -29329,11 +29469,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -29386,11 +29526,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -29415,9 +29555,9 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"partialResults"?: boolean;
-		"nextUri"?: string;
 		"firstUri"?: string;
 		"selfUri"?: string;
+		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
 		"pageCount"?: number;
@@ -29437,11 +29577,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"contactsCount"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -30701,11 +30841,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -31684,11 +31824,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -34676,6 +34816,8 @@ declare namespace Models {
 		"communicationId"?: string;
 		"conversationId"?: string;
 		"joinCode"?: string;
+		"dateJoinCodeExpires"?: string;
+		"joinCodeExpiresInMs"?: number;
 	}
 
 	export interface CreateKpiRequest { 
@@ -35178,11 +35320,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -35615,11 +35757,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -35641,11 +35783,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -35714,11 +35856,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -35785,11 +35927,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -35809,11 +35951,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -35843,11 +35985,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -35904,11 +36046,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -35933,11 +36075,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -36103,11 +36245,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -36116,11 +36258,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -36424,11 +36566,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -36592,11 +36734,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -36625,11 +36767,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -36770,11 +36912,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -37233,11 +37375,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -37502,11 +37644,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -37534,11 +37676,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -37662,11 +37804,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -37784,11 +37926,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"allDivsPermitted"?: boolean;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -37853,11 +37995,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -37866,11 +38008,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -38205,11 +38347,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -38524,11 +38666,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -38543,11 +38685,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -38556,11 +38698,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -38569,11 +38711,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -38582,11 +38724,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -38595,11 +38737,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -38821,11 +38963,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -39069,11 +39211,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -39103,11 +39245,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -39585,11 +39727,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -39656,11 +39798,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -39841,11 +39983,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -39929,11 +40071,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -39982,11 +40124,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -40080,11 +40222,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -40093,11 +40235,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -40155,11 +40297,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -40617,11 +40759,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -40663,11 +40805,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -40694,11 +40836,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -41080,11 +41222,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -41323,11 +41465,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -41362,11 +41504,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -41376,11 +41518,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42025,11 +42167,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42117,11 +42259,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42191,11 +42333,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"partialResults"?: boolean;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42274,11 +42416,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42319,11 +42461,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42422,11 +42564,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42480,11 +42622,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42645,11 +42787,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42906,11 +43048,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -42950,11 +43092,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -43278,11 +43420,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -43291,11 +43433,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -43391,11 +43533,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -43404,11 +43546,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -43450,11 +43592,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -43488,11 +43630,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -43555,11 +43697,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -43822,11 +43964,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -43848,11 +43990,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -44127,11 +44269,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -44222,11 +44364,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -44235,11 +44377,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -44392,11 +44534,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -44495,11 +44637,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -44556,11 +44698,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -44641,11 +44783,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -44687,11 +44829,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -44803,11 +44945,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -45294,11 +45436,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -45308,11 +45450,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -45371,11 +45513,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -45460,11 +45602,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -45473,11 +45615,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -45562,11 +45704,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -45626,11 +45768,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -45688,11 +45830,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -45974,11 +46116,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -46025,11 +46167,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -46123,11 +46265,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -46175,11 +46317,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -46230,11 +46372,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -46285,11 +46427,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -46310,11 +46452,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -47336,11 +47478,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -47378,11 +47520,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -47425,11 +47567,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -48883,6 +49025,10 @@ declare namespace Models {
 		"message"?: string;
 	}
 
+	export interface KnowledgeSearchSetting { 
+		"confidenceThreshold"?: number;
+	}
+
 	export interface KnowledgeSetting { 
 		"id": string;
 		"selfUri"?: string;
@@ -49185,11 +49331,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -49499,11 +49645,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"unfilteredTotal"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -49517,11 +49663,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -49627,11 +49773,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalLegacyRules"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -49935,11 +50081,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -49948,11 +50094,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -49997,11 +50143,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -50010,11 +50156,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -50059,11 +50205,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -50072,11 +50218,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -50213,11 +50359,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -50227,11 +50373,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -50530,11 +50676,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -50648,11 +50794,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -50756,11 +50902,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
 		"pageCount"?: number;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
 		"selfUri"?: string;
 	}
 
@@ -51148,11 +51294,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -51245,11 +51391,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -51399,11 +51545,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -51412,11 +51558,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -51497,11 +51643,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -51546,11 +51692,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -51629,11 +51775,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -52287,11 +52433,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -52319,11 +52465,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -52350,11 +52496,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -52427,11 +52573,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"partialResults"?: boolean;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -52529,11 +52675,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -52706,11 +52852,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -52944,11 +53090,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -53039,11 +53185,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -53237,11 +53383,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -53250,11 +53396,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -53445,6 +53591,18 @@ declare namespace Models {
 		"metadata": Models.WfmVersionedEntityMetadata;
 		"agentIds"?: Array<string>;
 		"selfUri"?: string;
+	}
+
+	export interface OpportunityScheduleChangeConstraintEvaluation { 
+		"evaluationState": string;
+		"missingAssociationBehavior"?: string;
+		"outcome"?: string;
+	}
+
+	export interface OpportunityShiftActivityRuleEvaluation { 
+		"evaluationState": string;
+		"missingAssociationBehavior"?: string;
+		"outcome"?: string;
 	}
 
 	export interface OptInSettings { 
@@ -53642,11 +53800,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -53700,11 +53858,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -53789,11 +53947,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -53886,11 +54044,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -54470,11 +54628,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -54484,11 +54642,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -54760,6 +54918,19 @@ declare namespace Models {
 
 	export interface OverrideEscalationTarget { 
 		"integrationId": string;
+	}
+
+	export interface OwnedCallerId { 
+		"customNumber": string;
+		"owner": Models.CallerIdOwnerDomainEntityRef;
+	}
+
+	export interface OwnedCallerIdPagedEntityListing { 
+		"entities"?: Array<Models.OwnedCallerId>;
+		"pageSize"?: number;
+		"pageNumber"?: number;
+		"total"?: number;
+		"pageCount"?: number;
 	}
 
 	export interface PINConfiguration { 
@@ -55314,11 +55485,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -55419,11 +55590,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -55498,11 +55669,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -55524,11 +55695,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -55604,11 +55775,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -55791,11 +55962,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -56158,11 +56329,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -56196,11 +56367,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -56274,8 +56445,8 @@ declare namespace Models {
 		"entities"?: Array<Models.ListedProgram>;
 		"pageSize"?: number;
 		"total"?: number;
-		"nextUri"?: string;
 		"selfUri"?: string;
+		"nextUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -56346,11 +56517,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -56364,11 +56535,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -56779,6 +56950,8 @@ declare namespace Models {
 		"status": string;
 		"schedule"?: Models.BuScheduleReference;
 		"systemMessageCode"?: string;
+		"shiftActivityRuleEvaluation"?: Models.OpportunityShiftActivityRuleEvaluation;
+		"scheduleChangeConstraintEvaluation"?: Models.OpportunityScheduleChangeConstraintEvaluation;
 		"reviewNote"?: string;
 		"denialCode"?: string;
 		"metadata": Models.QueryOpportunityEnrollmentMetadata;
@@ -57007,11 +57180,11 @@ declare namespace Models {
 		"total"?: number;
 		"interval": string;
 		"timeZone": string;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -60062,11 +60235,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -60138,10 +60311,10 @@ declare namespace Models {
 		"entities"?: Array<Models.QueueMember>;
 		"pageNumber"?: number;
 		"pageSize"?: number;
-		"nextUri"?: string;
-		"previousUri"?: string;
 		"firstUri"?: string;
 		"selfUri"?: string;
+		"nextUri"?: string;
+		"previousUri"?: string;
 	}
 
 	export interface QueueMemberEntityListingV1 { 
@@ -60149,11 +60322,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -60405,11 +60578,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -60677,11 +60850,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -61012,11 +61185,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"partialResults"?: boolean;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -61151,11 +61324,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -61225,11 +61398,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -61418,11 +61591,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"queueTotal": number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -61785,11 +61958,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"pageCount"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 	}
 
 	export interface ResponseEntityListing { 
@@ -61797,11 +61970,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -61852,11 +62025,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -62235,11 +62408,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -62480,11 +62653,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -62494,11 +62667,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -62566,11 +62739,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -62580,11 +62753,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -63044,11 +63217,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -63109,8 +63282,8 @@ declare namespace Models {
 		"participantId"?: string;
 		"monitoringType": string;
 		"dateCreated": string;
-		"screenMonitoringId": string;
 		"selfUri"?: string;
+		"screenMonitoringId": string;
 	}
 
 	export interface ScreenMonitoringSessionEntityListing { 
@@ -63189,11 +63362,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"truncatedDivisions"?: boolean;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -63337,11 +63510,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -63424,11 +63597,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -63448,6 +63621,7 @@ declare namespace Models {
 	export interface SelectedColumns { 
 		"columnOrder"?: number;
 		"columnName"?: string;
+		"columnWidth"?: number;
 	}
 
 	export interface SelectedCustomCalculationColumns { 
@@ -63938,11 +64112,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -64429,11 +64603,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -64482,11 +64656,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -64507,11 +64681,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -64639,11 +64813,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -64727,11 +64901,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -64825,11 +64999,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -65035,11 +65209,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -65457,11 +65631,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -65596,11 +65770,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -65622,11 +65796,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -65902,11 +66076,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -65931,11 +66105,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -66052,11 +66226,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -66253,11 +66427,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -66266,11 +66440,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -66388,11 +66562,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -66401,11 +66575,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -66428,11 +66602,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -67380,11 +67554,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -67499,17 +67673,17 @@ declare namespace Models {
 		"entities"?: Array<Models.TopicsDefinitionsProgramMappings>;
 		"pageSize"?: number;
 		"total"?: number;
+		"selfUri"?: string;
 		"pageCount"?: number;
 		"nextUri"?: string;
-		"selfUri"?: string;
 	}
 
 	export interface TopicsEntityListing { 
 		"entities"?: Array<Models.ListedTopic>;
 		"pageSize"?: number;
 		"total"?: number;
-		"nextUri"?: string;
 		"selfUri"?: string;
+		"nextUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -67965,11 +68139,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68014,11 +68188,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68096,11 +68270,11 @@ declare namespace Models {
 		"pageNumber"?: number;
 		"total"?: number;
 		"totalNumberOfEntities"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68179,11 +68353,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68214,11 +68388,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68300,11 +68474,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68395,11 +68569,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68419,11 +68593,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68451,11 +68625,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68518,11 +68692,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68562,11 +68736,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68732,11 +68906,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -68767,9 +68941,9 @@ declare namespace Models {
 		"entities"?: Array<Models.Program>;
 		"pageSize"?: number;
 		"total"?: number;
+		"selfUri"?: string;
 		"pageCount"?: number;
 		"nextUri"?: string;
-		"selfUri"?: string;
 	}
 
 	export interface UnreadFields { 
@@ -68823,6 +68997,7 @@ declare namespace Models {
 		"lengthMinutes"?: number;
 		"metadata": Models.WfmVersionedEntityMetadata;
 		"reviewerNotes"?: string;
+		"submitterNotes"?: string;
 		"status"?: string;
 	}
 
@@ -69592,11 +69767,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -69797,11 +69972,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -69929,11 +70104,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -70106,11 +70281,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -70176,11 +70351,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -70204,11 +70379,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -70421,11 +70596,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -70612,11 +70787,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -70655,8 +70830,8 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"nextUri"?: string;
-		"previousUri"?: string;
 		"selfUri"?: string;
+		"previousUri"?: string;
 	}
 
 	export interface UsersRulesQueryRuleRequest { 
@@ -70686,11 +70861,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -70739,11 +70914,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -72420,11 +72595,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -74978,11 +75153,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -75076,11 +75251,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -76679,11 +76854,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -76704,11 +76879,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 
@@ -76939,11 +77114,11 @@ declare namespace Models {
 		"pageSize"?: number;
 		"pageNumber"?: number;
 		"total"?: number;
+		"firstUri"?: string;
+		"selfUri"?: string;
 		"nextUri"?: string;
 		"previousUri"?: string;
 		"lastUri"?: string;
-		"firstUri"?: string;
-		"selfUri"?: string;
 		"pageCount"?: number;
 	}
 

@@ -847,7 +847,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 
 	/**
 	 * @module purecloud-platform-client-v2/ApiClient
-	 * @version 268.0.0
+	 * @version 268.1.0
 	 */
 	class ApiClient {
 		/**
@@ -3071,7 +3071,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AIStudio service.
 		 * @module purecloud-platform-client-v2/api/AIStudioApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -4516,7 +4516,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AgentAssistants service.
 		 * @module purecloud-platform-client-v2/api/AgentAssistantsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -5321,7 +5321,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AgentCopilot service.
 		 * @module purecloud-platform-client-v2/api/AgentCopilotApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -5433,7 +5433,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AgentUI service.
 		 * @module purecloud-platform-client-v2/api/AgentUIApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -5584,7 +5584,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Alerting service.
 		 * @module purecloud-platform-client-v2/api/AlertingApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -6045,7 +6045,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Analytics service.
 		 * @module purecloud-platform-client-v2/api/AnalyticsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -10560,7 +10560,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AnomalyDetection service.
 		 * @module purecloud-platform-client-v2/api/AnomalyDetectionApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -10937,7 +10937,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Architect service.
 		 * @module purecloud-platform-client-v2/api/ArchitectApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -15982,7 +15982,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * AssistantCopilotVariations service.
 		 * @module purecloud-platform-client-v2/api/AssistantCopilotVariationsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -16178,7 +16178,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Audit service.
 		 * @module purecloud-platform-client-v2/api/AuditApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -16405,7 +16405,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Authorization service.
 		 * @module purecloud-platform-client-v2/api/AuthorizationApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -18462,7 +18462,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * BackgroundAssistant service.
 		 * @module purecloud-platform-client-v2/api/BackgroundAssistantApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -18536,7 +18536,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Billing service.
 		 * @module purecloud-platform-client-v2/api/BillingApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -18853,7 +18853,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * BusinessRules service.
 		 * @module purecloud-platform-client-v2/api/BusinessRulesApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -20483,7 +20483,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * CarrierServices service.
 		 * @module purecloud-platform-client-v2/api/CarrierServicesApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -20560,7 +20560,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * CaseManagement service.
 		 * @module purecloud-platform-client-v2/api/CaseManagementApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -22416,7 +22416,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Chat service.
 		 * @module purecloud-platform-client-v2/api/ChatApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -23555,7 +23555,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Coaching service.
 		 * @module purecloud-platform-client-v2/api/CoachingApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -24269,7 +24269,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ContentManagement service.
 		 * @module purecloud-platform-client-v2/api/ContentManagementApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -25464,7 +25464,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Conversations service.
 		 * @module purecloud-platform-client-v2/api/ConversationsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -36365,7 +36365,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * DataExtensions service.
 		 * @module purecloud-platform-client-v2/api/DataExtensionsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -36466,7 +36466,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * DataPrivacy service.
 		 * @module purecloud-platform-client-v2/api/DataPrivacyApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -36663,7 +36663,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Dependencies service.
 		 * @module purecloud-platform-client-v2/api/DependenciesApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -36799,7 +36799,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Downloads service.
 		 * @module purecloud-platform-client-v2/api/DownloadsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -36853,7 +36853,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Emails service.
 		 * @module purecloud-platform-client-v2/api/EmailsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -37001,7 +37001,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * EmployeeEngagement service.
 		 * @module purecloud-platform-client-v2/api/EmployeeEngagementApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -37205,7 +37205,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Events service.
 		 * @module purecloud-platform-client-v2/api/EventsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -37346,7 +37346,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ExternalContacts service.
 		 * @module purecloud-platform-client-v2/api/ExternalContactsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -37965,7 +37965,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * List contact exports for organization
 		 * 
 		 * @param {Object} opts Optional parameters
-		 * @param {Array.<String>} opts.divisionIds Division IDs of entities
+		 * @param {Array.<String>} opts.divisionIds Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
 		 * @param {String} opts.after The cursor that points to the end of the set of entities
 		 * @param {Number} opts.pageSize Number of entities to return
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
@@ -38754,7 +38754,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * List note exports for organization
 		 * 
 		 * @param {Object} opts Optional parameters
-		 * @param {Array.<String>} opts.divisionIds Division IDs of entities
+		 * @param {Array.<String>} opts.divisionIds Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
 		 * @param {String} opts.after The cursor that points to the end of the set of entities
 		 * @param {Number} opts.pageSize Number of entities to return
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
@@ -39046,7 +39046,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * List organization exports for organization
 		 * 
 		 * @param {Object} opts Optional parameters
-		 * @param {Array.<String>} opts.divisionIds Division IDs of entities
+		 * @param {Array.<String>} opts.divisionIds Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
 		 * @param {String} opts.after The cursor that points to the end of the set of entities
 		 * @param {Number} opts.pageSize Number of entities to return
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
@@ -39335,7 +39335,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		 * List relationship exports for organization
 		 * 
 		 * @param {Object} opts Optional parameters
-		 * @param {Array.<String>} opts.divisionIds Division IDs of entities
+		 * @param {Array.<String>} opts.divisionIds Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
 		 * @param {String} opts.after The cursor that points to the end of the set of entities
 		 * @param {Number} opts.pageSize Number of entities to return
 		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
@@ -41862,7 +41862,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Fax service.
 		 * @module purecloud-platform-client-v2/api/FaxApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -42141,7 +42141,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Flows service.
 		 * @module purecloud-platform-client-v2/api/FlowsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -42375,7 +42375,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Gamification service.
 		 * @module purecloud-platform-client-v2/api/GamificationApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -45227,7 +45227,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * GeneralDataProtectionRegulation service.
 		 * @module purecloud-platform-client-v2/api/GeneralDataProtectionRegulationApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -45371,7 +45371,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Geolocation service.
 		 * @module purecloud-platform-client-v2/api/GeolocationApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -45522,7 +45522,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Greetings service.
 		 * @module purecloud-platform-client-v2/api/GreetingsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -46138,7 +46138,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Groups service.
 		 * @module purecloud-platform-client-v2/api/GroupsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -46729,7 +46729,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * IdentityProvider service.
 		 * @module purecloud-platform-client-v2/api/IdentityProviderApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -47780,7 +47780,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * InfrastructureAsCode service.
 		 * @module purecloud-platform-client-v2/api/InfrastructureAsCodeApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -47960,7 +47960,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Integrations service.
 		 * @module purecloud-platform-client-v2/api/IntegrationsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -50901,7 +50901,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Intents service.
 		 * @module purecloud-platform-client-v2/api/IntentsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -51527,7 +51527,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Journey service.
 		 * @module purecloud-platform-client-v2/api/JourneyApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -54348,7 +54348,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Knowledge service.
 		 * @module purecloud-platform-client-v2/api/KnowledgeApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -58958,7 +58958,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * LanguageUnderstanding service.
 		 * @module purecloud-platform-client-v2/api/LanguageUnderstandingApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -60332,7 +60332,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Languages service.
 		 * @module purecloud-platform-client-v2/api/LanguagesApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -60591,7 +60591,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Learning service.
 		 * @module purecloud-platform-client-v2/api/LearningApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -61837,7 +61837,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * License service.
 		 * @module purecloud-platform-client-v2/api/LicenseApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -62135,7 +62135,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Locations service.
 		 * @module purecloud-platform-client-v2/api/LocationsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -62402,7 +62402,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * LogCapture service.
 		 * @module purecloud-platform-client-v2/api/LogCaptureApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -62624,7 +62624,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Messaging service.
 		 * @module purecloud-platform-client-v2/api/MessagingApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -63042,7 +63042,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Notifications service.
 		 * @module purecloud-platform-client-v2/api/NotificationsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -63303,7 +63303,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * OAuth service.
 		 * @module purecloud-platform-client-v2/api/OAuthApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -63722,7 +63722,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Objects service.
 		 * @module purecloud-platform-client-v2/api/ObjectsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -64181,7 +64181,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * OperationalEvents service.
 		 * @module purecloud-platform-client-v2/api/OperationalEventsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -64312,7 +64312,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Organization service.
 		 * @module purecloud-platform-client-v2/api/OrganizationApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -64873,7 +64873,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * OrganizationAuthorization service.
 		 * @module purecloud-platform-client-v2/api/OrganizationAuthorizationApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -66477,7 +66477,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Outbound service.
 		 * @module purecloud-platform-client-v2/api/OutboundApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -72192,7 +72192,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Presence service.
 		 * @module purecloud-platform-client-v2/api/PresenceApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -73050,7 +73050,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ProcessAutomation service.
 		 * @module purecloud-platform-client-v2/api/ProcessAutomationApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -73471,7 +73471,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Quality service.
 		 * @module purecloud-platform-client-v2/api/QualityApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -75954,7 +75954,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Recording service.
 		 * @module purecloud-platform-client-v2/api/RecordingApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -77857,7 +77857,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ResponseManagement service.
 		 * @module purecloud-platform-client-v2/api/ResponseManagementApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -78295,6 +78295,38 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Query libraries using criteria.
+		 * 
+		 * @param {Object} body Query libraries.
+		 * @param {Object} opts Optional parameters
+		 * @param {Number} opts.pageNumber Page number (default to 1)
+		 * @param {Number} opts.pageSize Page size (default to 25)
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		postResponsemanagementLibrariesDivisionviewsQuery(body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling postResponsemanagementLibrariesDivisionviewsQuery';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/responsemanagement/libraries/divisionviews/query', 
+				'POST', 
+				{  },
+				{ 'pageNumber': opts['pageNumber'],'pageSize': opts['pageSize'] },
+				{  },
+				{  },
+				body, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Query libraries using criteria. Users can set DivisionId parameter as '*' to fetch libraries that aren't associated with any divisions.
 		 * 
 		 * @param {Object} body Query criteria
@@ -78620,7 +78652,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Routing service.
 		 * @module purecloud-platform-client-v2/api/RoutingApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -84178,7 +84210,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * SCIM service.
 		 * @module purecloud-platform-client-v2/api/SCIMApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -85143,7 +85175,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * ScreenMonitoring service.
 		 * @module purecloud-platform-client-v2/api/ScreenMonitoringApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -85519,7 +85551,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Scripts service.
 		 * @module purecloud-platform-client-v2/api/ScriptsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -86028,7 +86060,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Search service.
 		 * @module purecloud-platform-client-v2/api/SearchApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -86932,7 +86964,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Settings service.
 		 * @module purecloud-platform-client-v2/api/SettingsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -87429,7 +87461,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * SocialMedia service.
 		 * @module purecloud-platform-client-v2/api/SocialMediaApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -89414,7 +89446,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * SpeechTextAnalytics service.
 		 * @module purecloud-platform-client-v2/api/SpeechTextAnalyticsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -91549,7 +91581,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Stations service.
 		 * @module purecloud-platform-client-v2/api/StationsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -91663,7 +91695,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Suggest service.
 		 * @module purecloud-platform-client-v2/api/SuggestApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -91810,7 +91842,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * TaskManagement service.
 		 * @module purecloud-platform-client-v2/api/TaskManagementApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -94342,7 +94374,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Teams service.
 		 * @module purecloud-platform-client-v2/api/TeamsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -94685,7 +94717,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Telephony service.
 		 * @module purecloud-platform-client-v2/api/TelephonyApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -94699,6 +94731,36 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 			this.apiClient = apiClient || ApiClient.instance;
 		}
 
+
+		/**
+		 * Deletes a caller id group.
+		 * 
+		 * @param {String} callerIdGroupId caller id group id
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		deleteTelephonyCalleridgroup(callerIdGroupId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'callerIdGroupId' is set
+			if (callerIdGroupId === undefined || callerIdGroupId === null || callerIdGroupId === '') {
+				throw 'Missing the required parameter "callerIdGroupId" when calling deleteTelephonyCalleridgroup';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/telephony/calleridgroups/{callerIdGroupId}', 
+				'DELETE', 
+				{ 'callerIdGroupId': callerIdGroupId },
+				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
 
 		/**
 		 * Delete a link
@@ -94775,6 +94837,91 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'GET', 
 				{  },
 				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Gets a caller id group.
+		 * 
+		 * @param {String} callerIdGroupId caller id group id
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		getTelephonyCalleridgroup(callerIdGroupId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'callerIdGroupId' is set
+			if (callerIdGroupId === undefined || callerIdGroupId === null || callerIdGroupId === '') {
+				throw 'Missing the required parameter "callerIdGroupId" when calling getTelephonyCalleridgroup';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/telephony/calleridgroups/{callerIdGroupId}', 
+				'GET', 
+				{ 'callerIdGroupId': callerIdGroupId },
+				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Lists caller id groups.
+		 * 
+		 * @param {Object} opts Optional parameters
+		 * @param {Number} opts.pageSize Page size (default to 100)
+		 * @param {Number} opts.pageNumber Page number (default to 1)
+		 * @param {Array.<String>} opts.divisionId List of divisionIds on which to filter.
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		getTelephonyCalleridgroups(opts) { 
+			opts = opts || {};
+			
+
+			return this.apiClient.callApi(
+				'/api/v2/telephony/calleridgroups', 
+				'GET', 
+				{  },
+				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'],'divisionId': this.apiClient.buildCollectionParam(opts['divisionId'], 'multi') },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Gets current user's effective list of caller ids.
+		 * Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the includeGroupNumberInUserCallerIdLists property set to true
+		 * @param {Object} opts Optional parameters
+		 * @param {Number} opts.pageSize Page size (default to 100)
+		 * @param {Number} opts.pageNumber Page number (default to 1)
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		getTelephonyCalleridgroupsEffectiveMe(opts) { 
+			opts = opts || {};
+			
+
+			return this.apiClient.callApi(
+				'/api/v2/telephony/calleridgroups/effective/me', 
+				'GET', 
+				{  },
+				{ 'pageSize': opts['pageSize'],'pageNumber': opts['pageNumber'] },
 				{  },
 				{  },
 				null, 
@@ -95173,6 +95320,67 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Creates a caller id group.
+		 * 
+		 * @param {Object} body Caller ID Group
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		postTelephonyCalleridgroups(body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling postTelephonyCalleridgroups';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/telephony/calleridgroups', 
+				'POST', 
+				{  },
+				{  },
+				{  },
+				{  },
+				body, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Searches caller id groups.
+		 * 
+		 * @param {Object} body Search request options
+		 * @param {Object} opts Optional parameters
+		 * @param {Array.<String>} opts.divisionId List of divisionIds on which to filter.
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		postTelephonyCalleridgroupsSearch(body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling postTelephonyCalleridgroupsSearch';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/telephony/calleridgroups/search', 
+				'POST', 
+				{  },
+				{ 'divisionId': this.apiClient.buildCollectionParam(opts['divisionId'], 'multi') },
+				{  },
+				{  },
+				body, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Update the routing of numbers for one or multiple organizations
 		 * 
 		 * @param {Array.<Object>} body drRoutingList
@@ -95418,6 +95626,41 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Updates a caller id group.
+		 * 
+		 * @param {String} callerIdGroupId caller id group id
+		 * @param {Object} body Caller ID Group
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		putTelephonyCalleridgroup(callerIdGroupId, body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'callerIdGroupId' is set
+			if (callerIdGroupId === undefined || callerIdGroupId === null || callerIdGroupId === '') {
+				throw 'Missing the required parameter "callerIdGroupId" when calling putTelephonyCalleridgroup';
+			}
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling putTelephonyCalleridgroup';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/telephony/calleridgroups/{callerIdGroupId}', 
+				'PUT', 
+				{ 'callerIdGroupId': callerIdGroupId },
+				{  },
+				{  },
+				{  },
+				body, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Update the global telephony configuration.
 		 * 
 		 * @param {Object} body Telephony
@@ -95453,7 +95696,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * TelephonyProvidersEdge service.
 		 * @module purecloud-platform-client-v2/api/TelephonyProvidersEdgeApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -99620,7 +99863,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Textbots service.
 		 * @module purecloud-platform-client-v2/api/TextbotsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -99766,7 +100009,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Tokens service.
 		 * @module purecloud-platform-client-v2/api/TokensApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -99944,7 +100187,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Uploads service.
 		 * @module purecloud-platform-client-v2/api/UploadsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -100315,7 +100558,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Usage service.
 		 * @module purecloud-platform-client-v2/api/UsageApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -100700,7 +100943,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * UserRecordings service.
 		 * @module purecloud-platform-client-v2/api/UserRecordingsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -100902,7 +101145,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Users service.
 		 * @module purecloud-platform-client-v2/api/UsersApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -105228,7 +105471,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * UsersRules service.
 		 * @module purecloud-platform-client-v2/api/UsersRulesApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -105545,7 +105788,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Utilities service.
 		 * @module purecloud-platform-client-v2/api/UtilitiesApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -105673,7 +105916,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * VirtualAgents service.
 		 * @module purecloud-platform-client-v2/api/VirtualAgentsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -106078,7 +106321,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * Voicemail service.
 		 * @module purecloud-platform-client-v2/api/VoicemailApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -106908,7 +107151,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * WebDeployments service.
 		 * @module purecloud-platform-client-v2/api/WebDeploymentsApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -107586,7 +107829,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * WebMessaging service.
 		 * @module purecloud-platform-client-v2/api/WebMessagingApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -107749,7 +107992,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		/**
 		 * WorkforceManagement service.
 		 * @module purecloud-platform-client-v2/api/WorkforceManagementApi
-		 * @version 268.0.0
+		 * @version 268.1.0
 		 */
 
 		/**
@@ -107783,6 +108026,41 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'/api/v2/workforcemanagement/adherence/adjustments/{adjustmentId}', 
 				'DELETE', 
 				{ 'adjustmentId': adjustmentId },
+				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Delete an adherence adjustment for the requested agent
+		 * 
+		 * @param {String} agentId The ID of the agent
+		 * @param {String} adjustmentId The ID of the adherence adjustment
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		deleteWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'agentId' is set
+			if (agentId === undefined || agentId === null || agentId === '') {
+				throw 'Missing the required parameter "agentId" when calling deleteWorkforcemanagementAgentAdherenceAdjustment';
+			}
+			// verify the required parameter 'adjustmentId' is set
+			if (adjustmentId === undefined || adjustmentId === null || adjustmentId === '') {
+				throw 'Missing the required parameter "adjustmentId" when calling deleteWorkforcemanagementAgentAdherenceAdjustment';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId}', 
+				'DELETE', 
+				{ 'agentId': agentId,'adjustmentId': adjustmentId },
 				{  },
 				{  },
 				{  },
@@ -107849,6 +108127,41 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 				'DELETE', 
 				{ 'businessUnitId': businessUnitId,'activityCodeId': activityCodeId },
 				{  },
+				{  },
+				{  },
+				null, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
+		 * Delete adherence adjustments in bulk for a business unit
+		 * 
+		 * @param {String} businessUnitId The ID of the business unit
+		 * @param {Array.<String>} adjustmentIds The IDs of the adherence adjustments to delete
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, adjustmentIds, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'businessUnitId' is set
+			if (businessUnitId === undefined || businessUnitId === null || businessUnitId === '') {
+				throw 'Missing the required parameter "businessUnitId" when calling deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk';
+			}
+			// verify the required parameter 'adjustmentIds' is set
+			if (adjustmentIds === undefined || adjustmentIds === null) {
+				throw 'Missing the required parameter "adjustmentIds" when calling deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk', 
+				'DELETE', 
+				{ 'businessUnitId': businessUnitId },
+				{ 'adjustmentIds': this.apiClient.buildCollectionParam(adjustmentIds, 'multi') },
 				{  },
 				{  },
 				null, 
@@ -116422,6 +116735,41 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 		}
 
 		/**
+		 * Submit an adherence adjustment on behalf of the requested agent
+		 * 
+		 * @param {String} agentId The ID of the agent
+		 * @param {Object} body body
+		 * @param {Object} opts Optional parameters
+		 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+		 */
+		postWorkforcemanagementAgentAdherenceAdjustments(agentId, body, opts) { 
+			opts = opts || {};
+			
+			// verify the required parameter 'agentId' is set
+			if (agentId === undefined || agentId === null || agentId === '') {
+				throw 'Missing the required parameter "agentId" when calling postWorkforcemanagementAgentAdherenceAdjustments';
+			}
+			// verify the required parameter 'body' is set
+			if (body === undefined || body === null) {
+				throw 'Missing the required parameter "body" when calling postWorkforcemanagementAgentAdherenceAdjustments';
+			}
+
+			return this.apiClient.callApi(
+				'/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments', 
+				'POST', 
+				{ 'agentId': agentId },
+				{  },
+				{  },
+				{  },
+				body, 
+				['PureCloud OAuth'], 
+				['application/json'],
+				['application/json'],
+				opts['customHeaders']
+			);
+		}
+
+		/**
 		 * Query adherence adjustments for the requested agent
 		 * 
 		 * @param {String} agentId The ID of the agent
@@ -121902,7 +122250,7 @@ ${this.formatValue('Status', statusCode)}${this.formatValue('Headers', this.form
 	 * </pre>
 	 * </p>
 	 * @module purecloud-platform-client-v2/index
-	 * @version 268.0.0
+	 * @version 268.1.0
 	 */
 	class platformClient {
 		constructor() {

@@ -492,6 +492,7 @@ docs/deleteTaskmanagementWorktypeFlowsOncreateRule-example.txt
 docs/deleteTaskmanagementWorktypeStatus-example.txt
 docs/deleteTeam-example.txt
 docs/deleteTeamMembers-example.txt
+docs/deleteTelephonyCalleridgroup-example.txt
 docs/deleteTelephonyOrganizationLinkTargetOrganizationId-example.txt
 docs/deleteTelephonyProvidersEdge-example.txt
 docs/deleteTelephonyProvidersEdgeLogicalinterface-example.txt
@@ -534,8 +535,10 @@ docs/deleteWebdeploymentsDeploymentCobrowseSessionId-example.txt
 docs/deleteWebdeploymentsTokenRevoke-example.txt
 docs/deleteWebmessagingDeploymentPushdevice-example.txt
 docs/deleteWorkforcemanagementAdherenceAdjustment-example.txt
+docs/deleteWorkforcemanagementAgentAdherenceAdjustment-example.txt
 docs/deleteWorkforcemanagementBusinessunit-example.txt
 docs/deleteWorkforcemanagementBusinessunitActivitycode-example.txt
+docs/deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk-example.txt
 docs/deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncode-example.txt
 docs/deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsReasoncodesBulk-example.txt
 docs/deleteWorkforcemanagementBusinessunitCapacityplanStaffinggroupallocationshistory-example.txt
@@ -1852,6 +1855,9 @@ docs/getTeamMembers-example.txt
 docs/getTeams-example.txt
 docs/getTelephonyAgentGreetings-example.txt
 docs/getTelephonyAgentsGreetingsMe-example.txt
+docs/getTelephonyCalleridgroup-example.txt
+docs/getTelephonyCalleridgroups-example.txt
+docs/getTelephonyCalleridgroupsEffectiveMe-example.txt
 docs/getTelephonyCallsMetrics-example.txt
 docs/getTelephonyMediaregions-example.txt
 docs/getTelephonyNumbersRouting-example.txt
@@ -3153,6 +3159,7 @@ docs/postRecordingsScreensessionsAcknowledge-example.txt
 docs/postRecordingsScreensessionsMetadata-example.txt
 docs/postResponsemanagementLibraries-example.txt
 docs/postResponsemanagementLibrariesBulk-example.txt
+docs/postResponsemanagementLibrariesDivisionviewsQuery-example.txt
 docs/postResponsemanagementLibrariesQuery-example.txt
 docs/postResponsemanagementResponseassetsBulk-example.txt
 docs/postResponsemanagementResponseassetsSearch-example.txt
@@ -3249,6 +3256,8 @@ docs/postTeamMembers-example.txt
 docs/postTeams-example.txt
 docs/postTeamsSearch-example.txt
 docs/postTeamsSearch-example.txt
+docs/postTelephonyCalleridgroups-example.txt
+docs/postTelephonyCalleridgroupsSearch-example.txt
 docs/postTelephonyNumbersRouting-example.txt
 docs/postTelephonyNumbersRoutingAll-example.txt
 docs/postTelephonyNumbersRoutingReset-example.txt
@@ -3338,6 +3347,7 @@ docs/postWorkforcemanagementAdherenceAdjustmentsQuery-example.txt
 docs/postWorkforcemanagementAdherenceExplanations-example.txt
 docs/postWorkforcemanagementAdherenceExplanationsQuery-example.txt
 docs/postWorkforcemanagementAdherenceHistoricalBulk-example.txt
+docs/postWorkforcemanagementAgentAdherenceAdjustments-example.txt
 docs/postWorkforcemanagementAgentAdherenceAdjustmentsQuery-example.txt
 docs/postWorkforcemanagementAgentAdherenceExplanations-example.txt
 docs/postWorkforcemanagementAgentAdherenceExplanationsQuery-example.txt
@@ -3722,6 +3732,7 @@ docs/putTaskmanagementWorkitemAccessattributes-example.txt
 docs/putTaskmanagementWorkitemsSchema-example.txt
 docs/putTelephonyAgentGreetings-example.txt
 docs/putTelephonyAgentsGreetingsMe-example.txt
+docs/putTelephonyCalleridgroup-example.txt
 docs/putTelephonyProvidersEdge-example.txt
 docs/putTelephonyProvidersEdgeLogicalinterface-example.txt
 docs/putTelephonyProvidersEdgesAlertablepresences-example.txt

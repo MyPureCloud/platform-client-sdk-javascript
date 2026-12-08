@@ -20399,7 +20399,7 @@
       }
     ],
     "return": "ContactsExportListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ExternalContactsApi();\n\nlet opts = { \n  \"divisionIds\": [\"divisionIds_example\"], // [String] | Division IDs of entities\n  \"after\": \"after_example\", // String | The cursor that points to the end of the set of entities\n  \"pageSize\": 3.4, // Number | Number of entities to return\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// List contact exports for organization\napiInstance.getExternalcontactsContactsExports(opts)\n  .then((data) => {\n    console.log(`getExternalcontactsContactsExports success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getExternalcontactsContactsExports\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ExternalContactsApi();\n\nlet opts = { \n  \"divisionIds\": [\"divisionIds_example\"], // [String] | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division\n  \"after\": \"after_example\", // String | The cursor that points to the end of the set of entities\n  \"pageSize\": 3.4, // Number | Number of entities to return\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// List contact exports for organization\napiInstance.getExternalcontactsContactsExports(opts)\n  .then((data) => {\n    console.log(`getExternalcontactsContactsExports success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getExternalcontactsContactsExports\");\n    console.error(err);\n  });"
   },
   "getexternalcontactscontactsschema": {
     "operationId": "getexternalcontactscontactsschema",
@@ -20862,7 +20862,7 @@
       }
     ],
     "return": "NotesExportListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ExternalContactsApi();\n\nlet opts = { \n  \"divisionIds\": [\"divisionIds_example\"], // [String] | Division IDs of entities\n  \"after\": \"after_example\", // String | The cursor that points to the end of the set of entities\n  \"pageSize\": 3.4, // Number | Number of entities to return\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// List note exports for organization\napiInstance.getExternalcontactsNotesExports(opts)\n  .then((data) => {\n    console.log(`getExternalcontactsNotesExports success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getExternalcontactsNotesExports\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ExternalContactsApi();\n\nlet opts = { \n  \"divisionIds\": [\"divisionIds_example\"], // [String] | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division\n  \"after\": \"after_example\", // String | The cursor that points to the end of the set of entities\n  \"pageSize\": 3.4, // Number | Number of entities to return\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// List note exports for organization\napiInstance.getExternalcontactsNotesExports(opts)\n  .then((data) => {\n    console.log(`getExternalcontactsNotesExports success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getExternalcontactsNotesExports\");\n    console.error(err);\n  });"
   },
   "getexternalcontactsorganization": {
     "operationId": "getexternalcontactsorganization",
@@ -21118,7 +21118,7 @@
       }
     ],
     "return": "OrganizationsExportListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ExternalContactsApi();\n\nlet opts = { \n  \"divisionIds\": [\"divisionIds_example\"], // [String] | Division IDs of entities\n  \"after\": \"after_example\", // String | The cursor that points to the end of the set of entities\n  \"pageSize\": 3.4, // Number | Number of entities to return\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// List organization exports for organization\napiInstance.getExternalcontactsOrganizationsExports(opts)\n  .then((data) => {\n    console.log(`getExternalcontactsOrganizationsExports success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getExternalcontactsOrganizationsExports\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ExternalContactsApi();\n\nlet opts = { \n  \"divisionIds\": [\"divisionIds_example\"], // [String] | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division\n  \"after\": \"after_example\", // String | The cursor that points to the end of the set of entities\n  \"pageSize\": 3.4, // Number | Number of entities to return\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// List organization exports for organization\napiInstance.getExternalcontactsOrganizationsExports(opts)\n  .then((data) => {\n    console.log(`getExternalcontactsOrganizationsExports success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getExternalcontactsOrganizationsExports\");\n    console.error(err);\n  });"
   },
   "getexternalcontactsorganizationsschema": {
     "operationId": "getexternalcontactsorganizationsschema",
@@ -21257,7 +21257,7 @@
       }
     ],
     "return": "RelationshipsExportListing",
-    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ExternalContactsApi();\n\nlet opts = { \n  \"divisionIds\": [\"divisionIds_example\"], // [String] | Division IDs of entities\n  \"after\": \"after_example\", // String | The cursor that points to the end of the set of entities\n  \"pageSize\": 3.4, // Number | Number of entities to return\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// List relationship exports for organization\napiInstance.getExternalcontactsRelationshipsExports(opts)\n  .then((data) => {\n    console.log(`getExternalcontactsRelationshipsExports success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getExternalcontactsRelationshipsExports\");\n    console.error(err);\n  });"
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ExternalContactsApi();\n\nlet opts = { \n  \"divisionIds\": [\"divisionIds_example\"], // [String] | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division\n  \"after\": \"after_example\", // String | The cursor that points to the end of the set of entities\n  \"pageSize\": 3.4, // Number | Number of entities to return\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// List relationship exports for organization\napiInstance.getExternalcontactsRelationshipsExports(opts)\n  .then((data) => {\n    console.log(`getExternalcontactsRelationshipsExports success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getExternalcontactsRelationshipsExports\");\n    console.error(err);\n  });"
   },
   "getexternalcontactsreversewhitepageslookup": {
     "operationId": "getexternalcontactsreversewhitepageslookup",
@@ -44279,6 +44279,30 @@
     "return": "LibraryEntityListing",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ResponseManagementApi();\n\nlet body = {}; // Object | LibraryIDs (max allowed 50)\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get response libraries.\napiInstance.postResponsemanagementLibrariesBulk(body, opts)\n  .then((data) => {\n    console.log(`postResponsemanagementLibrariesBulk success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postResponsemanagementLibrariesBulk\");\n    console.error(err);\n  });"
   },
+  "postresponsemanagementlibrariesdivisionviewsquery": {
+    "operationId": "postresponsemanagementlibrariesdivisionviewsquery",
+    "functionName": "postResponsemanagementLibrariesDivisionviewsQuery",
+    "signature": "postResponsemanagementLibrariesDivisionviewsQuery(body, pageNumber, pageSize)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      },
+      {
+        "name": "pageNumber",
+        "type": "Number",
+        "required": "false"
+      },
+      {
+        "name": "pageSize",
+        "type": "Number",
+        "required": "false"
+      }
+    ],
+    "return": "LibraryDivisionViewEntityListing",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.ResponseManagementApi();\n\nlet body = {}; // Object | Query libraries.\nlet opts = { \n  \"pageNumber\": 1, // Number | Page number\n  \"pageSize\": 25, // Number | Page size\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Query libraries using criteria.\napiInstance.postResponsemanagementLibrariesDivisionviewsQuery(body, opts)\n  .then((data) => {\n    console.log(`postResponsemanagementLibrariesDivisionviewsQuery success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postResponsemanagementLibrariesDivisionviewsQuery\");\n    console.error(err);\n  });"
+  },
   "postresponsemanagementlibrariesquery": {
     "operationId": "postresponsemanagementlibrariesquery",
     "functionName": "postResponsemanagementLibrariesQuery",
@@ -53665,6 +53689,19 @@
     "return": "Team",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TeamsApi();\n\nlet body = {}; // Object | Team\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Create a team\napiInstance.postTeams(body, opts)\n  .then((data) => {\n    console.log(`postTeams success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postTeams\");\n    console.error(err);\n  });"
   },
+  "deletetelephonycalleridgroup": {
+    "operationId": "deletetelephonycalleridgroup",
+    "functionName": "deleteTelephonyCalleridgroup",
+    "signature": "deleteTelephonyCalleridgroup(callerIdGroupId)",
+    "parameters": [
+      {
+        "name": "callerIdGroupId",
+        "type": "String",
+        "required": "true"
+      }
+    ],
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\n\nlet callerIdGroupId = \"callerIdGroupId_example\"; // String | caller id group id\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Deletes a caller id group.\napiInstance.deleteTelephonyCalleridgroup(callerIdGroupId, opts)\n  .then(() => {\n    console.log(\"deleteTelephonyCalleridgroup returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling deleteTelephonyCalleridgroup\");\n    console.error(err);\n  });"
+  },
   "deletetelephonyorganizationlinktargetorganizationid": {
     "operationId": "deletetelephonyorganizationlinktargetorganizationid",
     "functionName": "deleteTelephonyOrganizationLinkTargetOrganizationId",
@@ -53698,6 +53735,63 @@
     "signature": "getTelephonyAgentsGreetingsMe()",
     "return": "SelfAgentGreeting",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Get the agent's own greetings.\napiInstance.getTelephonyAgentsGreetingsMe(opts)\n  .then((data) => {\n    console.log(`getTelephonyAgentsGreetingsMe success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getTelephonyAgentsGreetingsMe\");\n    console.error(err);\n  });"
+  },
+  "gettelephonycalleridgroup": {
+    "operationId": "gettelephonycalleridgroup",
+    "functionName": "getTelephonyCalleridgroup",
+    "signature": "getTelephonyCalleridgroup(callerIdGroupId)",
+    "parameters": [
+      {
+        "name": "callerIdGroupId",
+        "type": "String",
+        "required": "true"
+      }
+    ],
+    "return": "CallerIdGroup",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\n\nlet callerIdGroupId = \"callerIdGroupId_example\"; // String | caller id group id\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Gets a caller id group.\napiInstance.getTelephonyCalleridgroup(callerIdGroupId, opts)\n  .then((data) => {\n    console.log(`getTelephonyCalleridgroup success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getTelephonyCalleridgroup\");\n    console.error(err);\n  });"
+  },
+  "gettelephonycalleridgroups": {
+    "operationId": "gettelephonycalleridgroups",
+    "functionName": "getTelephonyCalleridgroups",
+    "signature": "getTelephonyCalleridgroups(pageSize, pageNumber, divisionId)",
+    "parameters": [
+      {
+        "name": "pageSize",
+        "type": "Number",
+        "required": "false"
+      },
+      {
+        "name": "pageNumber",
+        "type": "Number",
+        "required": "false"
+      },
+      {
+        "name": "divisionId",
+        "type": "[String]",
+        "required": "false"
+      }
+    ],
+    "return": "CallerIdGroupEntityListing",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\n\nlet opts = { \n  \"pageSize\": 100, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"divisionId\": [\"divisionId_example\"], // [String] | List of divisionIds on which to filter.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Lists caller id groups.\napiInstance.getTelephonyCalleridgroups(opts)\n  .then((data) => {\n    console.log(`getTelephonyCalleridgroups success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getTelephonyCalleridgroups\");\n    console.error(err);\n  });"
+  },
+  "gettelephonycalleridgroupseffectiveme": {
+    "operationId": "gettelephonycalleridgroupseffectiveme",
+    "functionName": "getTelephonyCalleridgroupsEffectiveMe",
+    "signature": "getTelephonyCalleridgroupsEffectiveMe(pageSize, pageNumber)",
+    "parameters": [
+      {
+        "name": "pageSize",
+        "type": "Number",
+        "required": "false"
+      },
+      {
+        "name": "pageNumber",
+        "type": "Number",
+        "required": "false"
+      }
+    ],
+    "return": "OwnedCallerIdPagedEntityListing",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\n\nlet opts = { \n  \"pageSize\": 100, // Number | Page size\n  \"pageNumber\": 1, // Number | Page number\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Gets current user's effective list of caller ids.\napiInstance.getTelephonyCalleridgroupsEffectiveMe(opts)\n  .then((data) => {\n    console.log(`getTelephonyCalleridgroupsEffectiveMe success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling getTelephonyCalleridgroupsEffectiveMe\");\n    console.error(err);\n  });"
   },
   "gettelephonycallsmetrics": {
     "operationId": "gettelephonycallsmetrics",
@@ -53937,6 +54031,39 @@
     ],
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\n\nlet requestingOrganizationId = \"requestingOrganizationId_example\"; // String | requestingOrganizationId\nlet body = {}; // Object | Approval request body\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Approving a requested link\napiInstance.patchTelephonyOrganizationLinkApproveRequestingOrganizationId(requestingOrganizationId, body, opts)\n  .then(() => {\n    console.log(\"patchTelephonyOrganizationLinkApproveRequestingOrganizationId returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling patchTelephonyOrganizationLinkApproveRequestingOrganizationId\");\n    console.error(err);\n  });"
   },
+  "posttelephonycalleridgroups": {
+    "operationId": "posttelephonycalleridgroups",
+    "functionName": "postTelephonyCalleridgroups",
+    "signature": "postTelephonyCalleridgroups(body)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      }
+    ],
+    "return": "CallerIdGroup",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\n\nlet body = {}; // Object | Caller ID Group\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Creates a caller id group.\napiInstance.postTelephonyCalleridgroups(body, opts)\n  .then((data) => {\n    console.log(`postTelephonyCalleridgroups success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postTelephonyCalleridgroups\");\n    console.error(err);\n  });"
+  },
+  "posttelephonycalleridgroupssearch": {
+    "operationId": "posttelephonycalleridgroupssearch",
+    "functionName": "postTelephonyCalleridgroupsSearch",
+    "signature": "postTelephonyCalleridgroupsSearch(body, divisionId)",
+    "parameters": [
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      },
+      {
+        "name": "divisionId",
+        "type": "[String]",
+        "required": "false"
+      }
+    ],
+    "return": "CallerIdGroupsSearchResponse",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\n\nlet body = {}; // Object | Search request options\nlet opts = { \n  \"divisionId\": [\"divisionId_example\"], // [String] | List of divisionIds on which to filter.\n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Searches caller id groups.\napiInstance.postTelephonyCalleridgroupsSearch(body, opts)\n  .then((data) => {\n    console.log(`postTelephonyCalleridgroupsSearch success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postTelephonyCalleridgroupsSearch\");\n    console.error(err);\n  });"
+  },
   "posttelephonynumbersrouting": {
     "operationId": "posttelephonynumbersrouting",
     "functionName": "postTelephonyNumbersRouting",
@@ -54050,6 +54177,25 @@
     ],
     "return": "SelfAgentGreeting",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\n\nlet body = {}; // Object | Agent Greeting\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Updates the agent's own greetings.\napiInstance.putTelephonyAgentsGreetingsMe(body, opts)\n  .then((data) => {\n    console.log(`putTelephonyAgentsGreetingsMe success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling putTelephonyAgentsGreetingsMe\");\n    console.error(err);\n  });"
+  },
+  "puttelephonycalleridgroup": {
+    "operationId": "puttelephonycalleridgroup",
+    "functionName": "putTelephonyCalleridgroup",
+    "signature": "putTelephonyCalleridgroup(callerIdGroupId, body)",
+    "parameters": [
+      {
+        "name": "callerIdGroupId",
+        "type": "String",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      }
+    ],
+    "return": "CallerIdGroup",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.TelephonyApi();\n\nlet callerIdGroupId = \"callerIdGroupId_example\"; // String | caller id group id\nlet body = {}; // Object | Caller ID Group\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Updates a caller id group.\napiInstance.putTelephonyCalleridgroup(callerIdGroupId, body, opts)\n  .then((data) => {\n    console.log(`putTelephonyCalleridgroup success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling putTelephonyCalleridgroup\");\n    console.error(err);\n  });"
   },
   "puttelephonysettings": {
     "operationId": "puttelephonysettings",
@@ -59679,6 +59825,24 @@
     ],
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.WorkforceManagementApi();\n\nlet adjustmentId = \"adjustmentId_example\"; // String | The ID of the adherence adjustment to delete\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Delete an adherence adjustment for the current user\napiInstance.deleteWorkforcemanagementAdherenceAdjustment(adjustmentId, opts)\n  .then(() => {\n    console.log(\"deleteWorkforcemanagementAdherenceAdjustment returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling deleteWorkforcemanagementAdherenceAdjustment\");\n    console.error(err);\n  });"
   },
+  "deleteworkforcemanagementagentadherenceadjustment": {
+    "operationId": "deleteworkforcemanagementagentadherenceadjustment",
+    "functionName": "deleteWorkforcemanagementAgentAdherenceAdjustment",
+    "signature": "deleteWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId)",
+    "parameters": [
+      {
+        "name": "agentId",
+        "type": "String",
+        "required": "true"
+      },
+      {
+        "name": "adjustmentId",
+        "type": "String",
+        "required": "true"
+      }
+    ],
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.WorkforceManagementApi();\n\nlet agentId = \"agentId_example\"; // String | The ID of the agent\nlet adjustmentId = \"adjustmentId_example\"; // String | The ID of the adherence adjustment\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Delete an adherence adjustment for the requested agent\napiInstance.deleteWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId, opts)\n  .then(() => {\n    console.log(\"deleteWorkforcemanagementAgentAdherenceAdjustment returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling deleteWorkforcemanagementAgentAdherenceAdjustment\");\n    console.error(err);\n  });"
+  },
   "deleteworkforcemanagementbusinessunit": {
     "operationId": "deleteworkforcemanagementbusinessunit",
     "functionName": "deleteWorkforcemanagementBusinessunit",
@@ -59709,6 +59873,24 @@
       }
     ],
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.WorkforceManagementApi();\n\nlet businessUnitId = \"businessUnitId_example\"; // String | The ID of the business unit, or 'mine' for the business unit of the logged-in user.\nlet activityCodeId = \"activityCodeId_example\"; // String | The ID of the activity code to delete\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Deletes an activity code\napiInstance.deleteWorkforcemanagementBusinessunitActivitycode(businessUnitId, activityCodeId, opts)\n  .then(() => {\n    console.log(\"deleteWorkforcemanagementBusinessunitActivitycode returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling deleteWorkforcemanagementBusinessunitActivitycode\");\n    console.error(err);\n  });"
+  },
+  "deleteworkforcemanagementbusinessunitadherenceadjustmentsbulk": {
+    "operationId": "deleteworkforcemanagementbusinessunitadherenceadjustmentsbulk",
+    "functionName": "deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk",
+    "signature": "deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, adjustmentIds)",
+    "parameters": [
+      {
+        "name": "businessUnitId",
+        "type": "String",
+        "required": "true"
+      },
+      {
+        "name": "adjustmentIds",
+        "type": "[String]",
+        "required": "true"
+      }
+    ],
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.WorkforceManagementApi();\n\nlet businessUnitId = \"businessUnitId_example\"; // String | The ID of the business unit\nlet adjustmentIds = [\"adjustmentIds_example\"]; // [String] | The IDs of the adherence adjustments to delete\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Delete adherence adjustments in bulk for a business unit\napiInstance.deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, adjustmentIds, opts)\n  .then(() => {\n    console.log(\"deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk returned successfully.\");\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk\");\n    console.error(err);\n  });"
   },
   "deleteworkforcemanagementbusinessunitadherenceadjustmentsreasoncode": {
     "operationId": "deleteworkforcemanagementbusinessunitadherenceadjustmentsreasoncode",
@@ -64486,6 +64668,25 @@
     ],
     "return": "WfmHistoricalAdherenceBulkResponse",
     "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.WorkforceManagementApi();\n\nlet body = {}; // Object | body\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Request a historical adherence report in bulk\napiInstance.postWorkforcemanagementAdherenceHistoricalBulk(body, opts)\n  .then((data) => {\n    console.log(`postWorkforcemanagementAdherenceHistoricalBulk success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postWorkforcemanagementAdherenceHistoricalBulk\");\n    console.error(err);\n  });"
+  },
+  "postworkforcemanagementagentadherenceadjustments": {
+    "operationId": "postworkforcemanagementagentadherenceadjustments",
+    "functionName": "postWorkforcemanagementAgentAdherenceAdjustments",
+    "signature": "postWorkforcemanagementAgentAdherenceAdjustments(agentId, body)",
+    "parameters": [
+      {
+        "name": "agentId",
+        "type": "String",
+        "required": "true"
+      },
+      {
+        "name": "body",
+        "type": "Object",
+        "required": "true"
+      }
+    ],
+    "return": "AdherenceAdjustment",
+    "example": "const platformClient = require(\"purecloud-platform-client-v2\");\n\nconst client = platformClient.ApiClient.instance;\nclient.setEnvironment(platformClient.PureCloudRegionHosts.us_east_1); // Genesys Cloud region\n\n// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)\nclient.setAccessToken(\"your_access_token\");\n\nlet apiInstance = new platformClient.WorkforceManagementApi();\n\nlet agentId = \"agentId_example\"; // String | The ID of the agent\nlet body = {}; // Object | body\nlet opts = { \n  \"customHeaders\": {  // Object.<string, string> | Request Custom Headers\n    'X-Service-Name': 'customer-service',\n    'X-Request-ID': 'req-12345'\n  }\n};\n\n// Submit an adherence adjustment on behalf of the requested agent\napiInstance.postWorkforcemanagementAgentAdherenceAdjustments(agentId, body, opts)\n  .then((data) => {\n    console.log(`postWorkforcemanagementAgentAdherenceAdjustments success! data: ${JSON.stringify(data, null, 2)}`);\n  })\n  .catch((err) => {\n    console.log(\"There was a failure calling postWorkforcemanagementAgentAdherenceAdjustments\");\n    console.error(err);\n  });"
   },
   "postworkforcemanagementagentadherenceadjustmentsquery": {
     "operationId": "postworkforcemanagementagentadherenceadjustmentsquery",

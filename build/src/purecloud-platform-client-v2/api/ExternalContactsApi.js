@@ -5,7 +5,7 @@ class ExternalContactsApi {
 	/**
 	 * ExternalContacts service.
 	 * @module purecloud-platform-client-v2/api/ExternalContactsApi
-	 * @version 268.0.0
+	 * @version 268.1.0
 	 */
 
 	/**
@@ -624,7 +624,7 @@ class ExternalContactsApi {
 	 * List contact exports for organization
 	 * 
 	 * @param {Object} opts Optional parameters
-	 * @param {Array.<String>} opts.divisionIds Division IDs of entities
+	 * @param {Array.<String>} opts.divisionIds Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
 	 * @param {String} opts.after The cursor that points to the end of the set of entities
 	 * @param {Number} opts.pageSize Number of entities to return
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
@@ -1413,7 +1413,7 @@ class ExternalContactsApi {
 	 * List note exports for organization
 	 * 
 	 * @param {Object} opts Optional parameters
-	 * @param {Array.<String>} opts.divisionIds Division IDs of entities
+	 * @param {Array.<String>} opts.divisionIds Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
 	 * @param {String} opts.after The cursor that points to the end of the set of entities
 	 * @param {Number} opts.pageSize Number of entities to return
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
@@ -1705,7 +1705,7 @@ class ExternalContactsApi {
 	 * List organization exports for organization
 	 * 
 	 * @param {Object} opts Optional parameters
-	 * @param {Array.<String>} opts.divisionIds Division IDs of entities
+	 * @param {Array.<String>} opts.divisionIds Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
 	 * @param {String} opts.after The cursor that points to the end of the set of entities
 	 * @param {Number} opts.pageSize Number of entities to return
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
@@ -1994,7 +1994,7 @@ class ExternalContactsApi {
 	 * List relationship exports for organization
 	 * 
 	 * @param {Object} opts Optional parameters
-	 * @param {Array.<String>} opts.divisionIds Division IDs of entities
+	 * @param {Array.<String>} opts.divisionIds Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
 	 * @param {String} opts.after The cursor that points to the end of the set of entities
 	 * @param {Number} opts.pageSize Number of entities to return
 	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers

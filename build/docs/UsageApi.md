@@ -715,4 +715,4 @@ apiInstance.postUsageSimplesearch(body, opts)
 **UsageExecutionResult**
 
 
-_purecloud-platform-client-v2@268.0.0_
+_purecloud-platform-client-v2@268.1.0_

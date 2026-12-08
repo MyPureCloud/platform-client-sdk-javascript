@@ -6,9 +6,13 @@ All URIs are relative to *https://api.mypurecloud.com*
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+[**deleteTelephonyCalleridgroup**](TelephonyApi#deleteTelephonyCalleridgroup) | **DELETE** /api/v2/telephony/calleridgroups/{callerIdGroupId} | Deletes a caller id group.
 [**deleteTelephonyOrganizationLinkTargetOrganizationId**](TelephonyApi#deleteTelephonyOrganizationLinkTargetOrganizationId) | **DELETE** /api/v2/telephony/organization/link/{targetOrganizationId} | Delete a link
 [**getTelephonyAgentGreetings**](TelephonyApi#getTelephonyAgentGreetings) | **GET** /api/v2/telephony/agents/{agentId}/greetings | Get an agent's greetings.
 [**getTelephonyAgentsGreetingsMe**](TelephonyApi#getTelephonyAgentsGreetingsMe) | **GET** /api/v2/telephony/agents/greetings/me | Get the agent's own greetings.
+[**getTelephonyCalleridgroup**](TelephonyApi#getTelephonyCalleridgroup) | **GET** /api/v2/telephony/calleridgroups/{callerIdGroupId} | Gets a caller id group.
+[**getTelephonyCalleridgroups**](TelephonyApi#getTelephonyCalleridgroups) | **GET** /api/v2/telephony/calleridgroups | Lists caller id groups.
+[**getTelephonyCalleridgroupsEffectiveMe**](TelephonyApi#getTelephonyCalleridgroupsEffectiveMe) | **GET** /api/v2/telephony/calleridgroups/effective/me | Gets current user's effective list of caller ids.
 [**getTelephonyCallsMetrics**](TelephonyApi#getTelephonyCallsMetrics) | **GET** /api/v2/telephony/calls/metrics | Get the concurrent call metrics for a given organization.
 [**getTelephonyMediaregions**](TelephonyApi#getTelephonyMediaregions) | **GET** /api/v2/telephony/mediaregions | Retrieve the list of AWS regions media can stream through.
 [**getTelephonyNumbersRouting**](TelephonyApi#getTelephonyNumbersRouting) | **GET** /api/v2/telephony/numbers/routing | Get Number Routings by organizationId
@@ -22,6 +26,8 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**getTelephonySiptraces**](TelephonyApi#getTelephonySiptraces) | **GET** /api/v2/telephony/siptraces | Fetch SIP metadata
 [**getTelephonySiptracesDownloadDownloadId**](TelephonyApi#getTelephonySiptracesDownloadDownloadId) | **GET** /api/v2/telephony/siptraces/download/{downloadId} | Get signed S3 URL for a pcap download
 [**patchTelephonyOrganizationLinkApproveRequestingOrganizationId**](TelephonyApi#patchTelephonyOrganizationLinkApproveRequestingOrganizationId) | **PATCH** /api/v2/telephony/organization/link/approve/{requestingOrganizationId} | Approving a requested link
+[**postTelephonyCalleridgroups**](TelephonyApi#postTelephonyCalleridgroups) | **POST** /api/v2/telephony/calleridgroups | Creates a caller id group.
+[**postTelephonyCalleridgroupsSearch**](TelephonyApi#postTelephonyCalleridgroupsSearch) | **POST** /api/v2/telephony/calleridgroups/search | Searches caller id groups.
 [**postTelephonyNumbersRouting**](TelephonyApi#postTelephonyNumbersRouting) | **POST** /api/v2/telephony/numbers/routing | Update the routing of numbers for one or multiple organizations
 [**postTelephonyNumbersRoutingAll**](TelephonyApi#postTelephonyNumbersRoutingAll) | **POST** /api/v2/telephony/numbers/routing/all | Re-route all numbers on an organization
 [**postTelephonyNumbersRoutingReset**](TelephonyApi#postTelephonyNumbersRoutingReset) | **POST** /api/v2/telephony/numbers/routing/reset | Reset routing for organization
@@ -30,8 +36,66 @@ All URIs are relative to *https://api.mypurecloud.com*
 [**postTelephonySiptracesDownload**](TelephonyApi#postTelephonySiptracesDownload) | **POST** /api/v2/telephony/siptraces/download | Request a download of a pcap file to S3
 [**putTelephonyAgentGreetings**](TelephonyApi#putTelephonyAgentGreetings) | **PUT** /api/v2/telephony/agents/{agentId}/greetings | Updates an agent's greetings.
 [**putTelephonyAgentsGreetingsMe**](TelephonyApi#putTelephonyAgentsGreetingsMe) | **PUT** /api/v2/telephony/agents/greetings/me | Updates the agent's own greetings.
+[**putTelephonyCalleridgroup**](TelephonyApi#putTelephonyCalleridgroup) | **PUT** /api/v2/telephony/calleridgroups/{callerIdGroupId} | Updates a caller id group.
 [**putTelephonySettings**](TelephonyApi#putTelephonySettings) | **PUT** /api/v2/telephony/settings | Update the global telephony configuration.
 
+
+
+## deleteTelephonyCalleridgroup
+
+> void deleteTelephonyCalleridgroup(callerIdGroupId, opts)
+
+
+DELETE /api/v2/telephony/calleridgroups/{callerIdGroupId}
+
+Deletes a caller id group.
+
+Requires ANY permissions:
+
+* telephony:callerIdGroup:delete
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.TelephonyApi();
+
+let callerIdGroupId = "callerIdGroupId_example"; // String | caller id group id
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.deleteTelephonyCalleridgroup(callerIdGroupId, opts)
+  .then(() => {
+    console.log('deleteTelephonyCalleridgroup returned successfully.');
+  })
+  .catch((err) => {
+    console.log('There was a failure calling deleteTelephonyCalleridgroup');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **callerIdGroupId** | **String** | caller id group id |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+void (no response body)
 
 
 ## deleteTelephonyOrganizationLinkTargetOrganizationId
@@ -200,6 +264,185 @@ apiInstance.getTelephonyAgentsGreetingsMe(opts)
 ### Return type
 
 **SelfAgentGreeting**
+
+
+## getTelephonyCalleridgroup
+
+> CallerIdGroup getTelephonyCalleridgroup(callerIdGroupId, opts)
+
+
+GET /api/v2/telephony/calleridgroups/{callerIdGroupId}
+
+Gets a caller id group.
+
+Requires ANY permissions:
+
+* telephony:callerIdGroup:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.TelephonyApi();
+
+let callerIdGroupId = "callerIdGroupId_example"; // String | caller id group id
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getTelephonyCalleridgroup(callerIdGroupId, opts)
+  .then((data) => {
+    console.log(`getTelephonyCalleridgroup success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getTelephonyCalleridgroup');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **callerIdGroupId** | **String** | caller id group id |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**CallerIdGroup**
+
+
+## getTelephonyCalleridgroups
+
+> CallerIdGroupEntityListing getTelephonyCalleridgroups(opts)
+
+
+GET /api/v2/telephony/calleridgroups
+
+Lists caller id groups.
+
+Requires ANY permissions:
+
+* telephony:callerIdGroup:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.TelephonyApi();
+
+let opts = { 
+  'pageSize': 100, // Number | Page size
+  'pageNumber': 1, // Number | Page number
+  'divisionId': ["divisionId_example"], // [String] | List of divisionIds on which to filter.
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getTelephonyCalleridgroups(opts)
+  .then((data) => {
+    console.log(`getTelephonyCalleridgroups success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getTelephonyCalleridgroups');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **pageSize** | **Number** | Page size | [optional] [default to 100] |
+ **pageNumber** | **Number** | Page number | [optional] [default to 1] |
+ **divisionId** | **[String]** | List of divisionIds on which to filter. | [optional]  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**CallerIdGroupEntityListing**
+
+
+## getTelephonyCalleridgroupsEffectiveMe
+
+> OwnedCallerIdPagedEntityListing getTelephonyCalleridgroupsEffectiveMe(opts)
+
+
+GET /api/v2/telephony/calleridgroups/effective/me
+
+Gets current user's effective list of caller ids.
+
+Caller IDs are aggregated from all assigned caller ID groups, DIDs, and extensions, as well as all directory groups the user is a member of that have the includeGroupNumberInUserCallerIdLists property set to true
+
+Requires ANY permissions:
+
+* telephony:selfCallerIdGroup:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.TelephonyApi();
+
+let opts = { 
+  'pageSize': 100, // Number | Page size
+  'pageNumber': 1, // Number | Page number
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.getTelephonyCalleridgroupsEffectiveMe(opts)
+  .then((data) => {
+    console.log(`getTelephonyCalleridgroupsEffectiveMe success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling getTelephonyCalleridgroupsEffectiveMe');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **pageSize** | **Number** | Page size | [optional] [default to 100] |
+ **pageNumber** | **Number** | Page number | [optional] [default to 1] |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**OwnedCallerIdPagedEntityListing**
 
 
 ## getTelephonyCallsMetrics
@@ -971,6 +1214,122 @@ apiInstance.patchTelephonyOrganizationLinkApproveRequestingOrganizationId(reques
 void (no response body)
 
 
+## postTelephonyCalleridgroups
+
+> CallerIdGroup postTelephonyCalleridgroups(body, opts)
+
+
+POST /api/v2/telephony/calleridgroups
+
+Creates a caller id group.
+
+Requires ANY permissions:
+
+* telephony:callerIdGroup:add
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.TelephonyApi();
+
+let body = {}; // Object | Caller ID Group
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postTelephonyCalleridgroups(body, opts)
+  .then((data) => {
+    console.log(`postTelephonyCalleridgroups success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postTelephonyCalleridgroups');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **body** | **Object** | Caller ID Group |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**CallerIdGroup**
+
+
+## postTelephonyCalleridgroupsSearch
+
+> CallerIdGroupsSearchResponse postTelephonyCalleridgroupsSearch(body, opts)
+
+
+POST /api/v2/telephony/calleridgroups/search
+
+Searches caller id groups.
+
+Requires ANY permissions:
+
+* telephony:callerIdGroup:view
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.TelephonyApi();
+
+let body = {}; // Object | Search request options
+let opts = { 
+  'divisionId': ["divisionId_example"], // [String] | List of divisionIds on which to filter.
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.postTelephonyCalleridgroupsSearch(body, opts)
+  .then((data) => {
+    console.log(`postTelephonyCalleridgroupsSearch success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling postTelephonyCalleridgroupsSearch');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **body** | **Object** | Search request options |  |
+ **divisionId** | **[String]** | List of divisionIds on which to filter. | [optional]  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**CallerIdGroupsSearchResponse**
+
+
 ## postTelephonyNumbersRouting
 
 > void postTelephonyNumbersRouting(body, opts)
@@ -1429,6 +1788,65 @@ apiInstance.putTelephonyAgentsGreetingsMe(body, opts)
 **SelfAgentGreeting**
 
 
+## putTelephonyCalleridgroup
+
+> CallerIdGroup putTelephonyCalleridgroup(callerIdGroupId, body, opts)
+
+
+PUT /api/v2/telephony/calleridgroups/{callerIdGroupId}
+
+Updates a caller id group.
+
+Requires ALL permissions:
+
+* telephony:callerIdGroup:edit
+
+### Example Usage
+
+```{"language":"javascript"}
+// Browser
+const platformClient = require('platformClient');
+// Node
+const platformClient = require('purecloud-platform-client-v2');
+
+// Manually set auth token or use loginImplicitGrant(...) or loginClientCredentialsGrant(...) or loginPKCEGrant(...)
+platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
+
+let apiInstance = new platformClient.TelephonyApi();
+
+let callerIdGroupId = "callerIdGroupId_example"; // String | caller id group id
+let body = {}; // Object | Caller ID Group
+let opts = { 
+  'customHeaders': {  // Object.<string, string> | Request Custom Headers
+    'X-Service-Name': 'customer-service',
+    'X-Request-ID': 'req-12345'
+  }
+};
+
+apiInstance.putTelephonyCalleridgroup(callerIdGroupId, body, opts)
+  .then((data) => {
+    console.log(`putTelephonyCalleridgroup success! data: ${JSON.stringify(data, null, 2)}`);
+  })
+  .catch((err) => {
+    console.log('There was a failure calling putTelephonyCalleridgroup');
+    console.error(err);
+  });
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+ **callerIdGroupId** | **String** | caller id group id |  |
+ **body** | **Object** | Caller ID Group |  |
+ **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
+
+### Return type
+
+**CallerIdGroup**
+
+
 ## putTelephonySettings
 
 > TelephonySettings putTelephonySettings(body, opts)
@@ -1486,4 +1904,4 @@ apiInstance.putTelephonySettings(body, opts)
 **TelephonySettings**
 
 
-_purecloud-platform-client-v2@268.0.0_
+_purecloud-platform-client-v2@268.1.0_

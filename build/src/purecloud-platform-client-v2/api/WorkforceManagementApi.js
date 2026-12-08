@@ -5,7 +5,7 @@ class WorkforceManagementApi {
 	/**
 	 * WorkforceManagement service.
 	 * @module purecloud-platform-client-v2/api/WorkforceManagementApi
-	 * @version 268.0.0
+	 * @version 268.1.0
 	 */
 
 	/**
@@ -39,6 +39,41 @@ class WorkforceManagementApi {
 			'/api/v2/workforcemanagement/adherence/adjustments/{adjustmentId}', 
 			'DELETE', 
 			{ 'adjustmentId': adjustmentId },
+			{  },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Delete an adherence adjustment for the requested agent
+	 * 
+	 * @param {String} agentId The ID of the agent
+	 * @param {String} adjustmentId The ID of the adherence adjustment
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	deleteWorkforcemanagementAgentAdherenceAdjustment(agentId, adjustmentId, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'agentId' is set
+		if (agentId === undefined || agentId === null || agentId === '') {
+			throw 'Missing the required parameter "agentId" when calling deleteWorkforcemanagementAgentAdherenceAdjustment';
+		}
+		// verify the required parameter 'adjustmentId' is set
+		if (adjustmentId === undefined || adjustmentId === null || adjustmentId === '') {
+			throw 'Missing the required parameter "adjustmentId" when calling deleteWorkforcemanagementAgentAdherenceAdjustment';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments/{adjustmentId}', 
+			'DELETE', 
+			{ 'agentId': agentId,'adjustmentId': adjustmentId },
 			{  },
 			{  },
 			{  },
@@ -105,6 +140,41 @@ class WorkforceManagementApi {
 			'DELETE', 
 			{ 'businessUnitId': businessUnitId,'activityCodeId': activityCodeId },
 			{  },
+			{  },
+			{  },
+			null, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Delete adherence adjustments in bulk for a business unit
+	 * 
+	 * @param {String} businessUnitId The ID of the business unit
+	 * @param {Array.<String>} adjustmentIds The IDs of the adherence adjustments to delete
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk(businessUnitId, adjustmentIds, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'businessUnitId' is set
+		if (businessUnitId === undefined || businessUnitId === null || businessUnitId === '') {
+			throw 'Missing the required parameter "businessUnitId" when calling deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk';
+		}
+		// verify the required parameter 'adjustmentIds' is set
+		if (adjustmentIds === undefined || adjustmentIds === null) {
+			throw 'Missing the required parameter "adjustmentIds" when calling deleteWorkforcemanagementBusinessunitAdherenceAdjustmentsBulk';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/workforcemanagement/businessunits/{businessUnitId}/adherence/adjustments/bulk', 
+			'DELETE', 
+			{ 'businessUnitId': businessUnitId },
+			{ 'adjustmentIds': this.apiClient.buildCollectionParam(adjustmentIds, 'multi') },
 			{  },
 			{  },
 			null, 
@@ -8666,6 +8736,41 @@ class WorkforceManagementApi {
 			'/api/v2/workforcemanagement/adherence/historical/bulk', 
 			'POST', 
 			{  },
+			{  },
+			{  },
+			{  },
+			body, 
+			['PureCloud OAuth'], 
+			['application/json'],
+			['application/json'],
+			opts['customHeaders']
+		);
+	}
+
+	/**
+	 * Submit an adherence adjustment on behalf of the requested agent
+	 * 
+	 * @param {String} agentId The ID of the agent
+	 * @param {Object} body body
+	 * @param {Object} opts Optional parameters
+	 * @param {Object.<string, string>} opts.customHeaders Per-request HTTP headers
+	 */
+	postWorkforcemanagementAgentAdherenceAdjustments(agentId, body, opts) { 
+		opts = opts || {};
+		
+		// verify the required parameter 'agentId' is set
+		if (agentId === undefined || agentId === null || agentId === '') {
+			throw 'Missing the required parameter "agentId" when calling postWorkforcemanagementAgentAdherenceAdjustments';
+		}
+		// verify the required parameter 'body' is set
+		if (body === undefined || body === null) {
+			throw 'Missing the required parameter "body" when calling postWorkforcemanagementAgentAdherenceAdjustments';
+		}
+
+		return this.apiClient.callApi(
+			'/api/v2/workforcemanagement/agents/{agentId}/adherence/adjustments', 
+			'POST', 
+			{ 'agentId': agentId },
 			{  },
 			{  },
 			{  },
