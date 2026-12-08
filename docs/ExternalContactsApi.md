@@ -1319,7 +1319,7 @@ platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
 let apiInstance = new platformClient.ExternalContactsApi();
 
 let opts = { 
-  'divisionIds': ["divisionIds_example"], // [String] | Division IDs of entities
+  'divisionIds': ["divisionIds_example"], // [String] | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
   'after': "after_example", // String | The cursor that points to the end of the set of entities
   'pageSize': 3.4, // Number | Number of entities to return
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
@@ -1343,7 +1343,7 @@ apiInstance.getExternalcontactsContactsExports(opts)
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
- **divisionIds** | **[String]** | Division IDs of entities | [optional]  |
+ **divisionIds** | **[String]** | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division | [optional]  |
  **after** | **String** | The cursor that points to the end of the set of entities | [optional]  |
  **pageSize** | **Number** | Number of entities to return | [optional]  |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
@@ -2899,7 +2899,7 @@ platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
 let apiInstance = new platformClient.ExternalContactsApi();
 
 let opts = { 
-  'divisionIds': ["divisionIds_example"], // [String] | Division IDs of entities
+  'divisionIds': ["divisionIds_example"], // [String] | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
   'after': "after_example", // String | The cursor that points to the end of the set of entities
   'pageSize': 3.4, // Number | Number of entities to return
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
@@ -2923,7 +2923,7 @@ apiInstance.getExternalcontactsNotesExports(opts)
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
- **divisionIds** | **[String]** | Division IDs of entities | [optional]  |
+ **divisionIds** | **[String]** | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division | [optional]  |
  **after** | **String** | The cursor that points to the end of the set of entities | [optional]  |
  **pageSize** | **Number** | Number of entities to return | [optional]  |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
@@ -3472,7 +3472,7 @@ platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
 let apiInstance = new platformClient.ExternalContactsApi();
 
 let opts = { 
-  'divisionIds': ["divisionIds_example"], // [String] | Division IDs of entities
+  'divisionIds': ["divisionIds_example"], // [String] | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
   'after': "after_example", // String | The cursor that points to the end of the set of entities
   'pageSize': 3.4, // Number | Number of entities to return
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
@@ -3496,7 +3496,7 @@ apiInstance.getExternalcontactsOrganizationsExports(opts)
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
- **divisionIds** | **[String]** | Division IDs of entities | [optional]  |
+ **divisionIds** | **[String]** | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division | [optional]  |
  **after** | **String** | The cursor that points to the end of the set of entities | [optional]  |
  **pageSize** | **Number** | Number of entities to return | [optional]  |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
@@ -4044,7 +4044,7 @@ platformClient.ApiClient.instance.setAccessToken(yourAccessToken);
 let apiInstance = new platformClient.ExternalContactsApi();
 
 let opts = { 
-  'divisionIds': ["divisionIds_example"], // [String] | Division IDs of entities
+  'divisionIds': ["divisionIds_example"], // [String] | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division
   'after': "after_example", // String | The cursor that points to the end of the set of entities
   'pageSize': 3.4, // Number | Number of entities to return
   'customHeaders': {  // Object.<string, string> | Request Custom Headers
@@ -4068,7 +4068,7 @@ apiInstance.getExternalcontactsRelationshipsExports(opts)
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
- **divisionIds** | **[String]** | Division IDs of entities | [optional]  |
+ **divisionIds** | **[String]** | Division IDs of entities. If omitted or empty, the caller's divisions are used. * means the Unassigned division | [optional]  |
  **after** | **String** | The cursor that points to the end of the set of entities | [optional]  |
  **pageSize** | **Number** | Number of entities to return | [optional]  |
  **customHeaders** | **Object.<string, string>** | Request Custom Headers | [optional] |
@@ -8735,4 +8735,4 @@ apiInstance.putExternalcontactsRelationship(relationshipId, body, opts)
 **Relationship**
 
 
-_purecloud-platform-client-v2@268.0.0_
+_purecloud-platform-client-v2@268.1.0_
